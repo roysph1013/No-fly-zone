@@ -1411,7 +1411,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v41；手機要展開面板才看得到）是目前版本；有更新時，打開網站會在歡迎卡上列出更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v42；手機要展開面板才看得到）是目前版本；有更新時，打開網站會在歡迎卡上列出更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1577,10 +1577,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v41';
+    const APP_VERSION = 'v42';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v42', items: ['GARS 涵蓋格清單只顯示「幾個編號」，拿掉「原幾個 5\' 格」的說明，畫面更簡潔。'] },
         { version: 'v41', items: [
             '點地圖上的禁航區會跳出小視窗：可以選度-分、度分秒、十進位或 NOTAM 格式，一鍵複製這個禁航區的所有端點座標（幾個點就複製幾組），也可以隱藏或刪除這個禁航區。',
             '禁航區 #1 也有「刪除」按鈕了；只剩一張卡片時按刪除會清空內容。刪除後可以按「復原」。',
@@ -6523,12 +6524,10 @@ ${coords}
         const codes = cells.map(c => c.code);
         return garsMergeCodes(codes);
     }
-    // 清單摘要文字，例如「12 個編號（原 42 個 5' 格）」或「5' 格・42 格」
+    // 清單摘要文字，例如「21 個編號」
     function garsCoverSummary(cov, codes) {
         if (!cov.level) return '範圍太大，無法計算';
-        const lv = GARS_LV_NAME[cov.level];
-        if (codes.length !== cov.cells.length) return `${codes.length} 個編號・原 ${cov.cells.length} 個 ${lv} 格`;
-        return `${lv} 格・${cov.cells.length} 格`;
+        return `${codes.length} 個編號`;
     }
 
     // 一行裡是一串 GARS 碼（逗號、頓號、空白分隔；前面可以有「禁航區 #1（…）：」這類標題）
