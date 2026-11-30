@@ -118,6 +118,9 @@
         .modal-btn-danger:hover { background: #c53030; }
         .app-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 4500; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); background: #2d3748; color: #ffffff; padding: 10px 14px 10px 18px; border-radius: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); font-size: 14px; font-weight: bold; }
         .app-toast[hidden] { display: none; }
+        .app-toast { animation: toastIn 0.2s ease-out; transition: opacity 0.35s ease; }
+        .app-toast.toast-out { opacity: 0; }
+        @keyframes toastIn { from { opacity: 0; } to { opacity: 1; } }
         .app-toast .app-toast-action { background: #ffffff; color: #2b6cb0; padding: 6px 14px; border-radius: 16px; font-size: 13px; }
         .app-toast .app-toast-action[hidden] { display: none; }
 
@@ -1308,7 +1311,7 @@
                 <ul>
                     <li><b>切換：</b>標題列和「說明」「外觀」同一排的小按鈕「禁航區｜GARS」可以切換功能，目前使用中的一邊會亮青藍色（手機收合面板時在標題列最右邊；說明和外觀要展開面板才看得到）。切到 GARS 時，禁航區的卡片和按鈕會先收起來，地圖上已畫好的禁航區仍會顯示（只是不能編輯），切回「禁航區」就恢復。每次打開網站都會先進入「禁航區」；網址後面加 <code>#gars</code> 可以直接打開 GARS。</li>
                     <li><b>GARS 碼怎麼看：</b>GARS 是把地圖切成格子的編碼，例如 <code>603KM39</code>：前 3 碼數字是經度帶、2 個字母是緯度帶（5 碼＝30 分的格子），第 6 碼 1–4 是四等分的象限（15 分），第 7 碼 1–9 是九宮格的鍵位（5 分，1 在左上、9 在右下）。</li>
-                    <li><b>地圖：</b>進入 GARS 時底圖會換成灰色電子地圖，並自動開啟防空識別區和海峽中線；切回禁航區時，底圖和這兩個開關會回到原本的樣子。</li>
+                    <li><b>地圖：</b>進入 GARS 時底圖會換成灰色電子地圖，自動開啟防空識別區和海峽中線，並自動隱藏禁航區的尺寸標籤（避免擋住格子，會跳出提示，幾秒後淡出；要看可以在圖層選單打開「顯示禁航區尺寸」）；切回禁航區時，底圖和這些開關都會回到原本的樣子。</li>
                     <li><b>查格子（不用點）：</b>地圖左上角會直接顯示 GARS 碼。手機看地圖正中央的半透明紅色十字，滑動地圖時左上角就顯示十字對到的格子；電腦滑鼠移到哪一格，左上角就顯示那一格（滑鼠離開地圖時改顯示地圖中心），在格子上點一下就直接複製那一格的編碼。GARS 碼下方用小字同時顯示十進位和度分秒（六十進位）座標。點一下左上角的 GARS 碼就能複製。地圖越放大，編碼越細（5 碼→6 碼→7 碼）。</li>
                     <li><b>搜尋：</b>輸入 GARS 碼（例如 <code>603KM39</code>）會框出那一格；輸入座標（例如 <code>23.5 121</code>、<code>2330N12100E</code>）會放一根圖釘。按「定位」或 Enter 鍵。點圖釘可以看到十進位、度分秒、NOTAM 寫法和 GARS 碼。</li>
                     <li><b>禁航區涵蓋的 GARS 格：</b>先在「禁航區」畫好禁航區，切到 GARS 後，面板會列出每個禁航區涵蓋幾格。「標出格子」會在地圖上用青藍色框出這些格子（再按一次隱藏），「複製」複製該禁航區的全部 GARS 碼，清單會自動合併成大格：某個 15' 象限的 9 個 5' 小格都涵蓋到，就寫成 1 個 6 碼；某個 30' 大格的 4 個象限都齊了，就寫成 1 個 5 碼（例如 603KM），範圍完全一樣、清單比較短，這也是實務上常見的寫法。最上面的「一鍵複製全部」會把所有禁航區涵蓋的格子合併成一份清單（重複的只算一次）一次複製；有兩個以上禁航區時，也可以按「按禁航區分行複製」，每個禁航區一行。在地圖上點禁航區也會跳出清單。只算目前顯示中的禁航區；範圍太大會自動改用較粗的格子。圓形用多邊形近似計算，邊緣格子可能略有出入。</li>
@@ -1584,7 +1587,8 @@
             '點禁航區的小視窗也可以「隱藏禁航區」，或只「隱藏尺寸標籤」。',
             '度分秒的秒改成整數（例如 23°32\'18"N），NOTAM 格式的經緯度之間加一個空格（例如 215800N 1214000E）。',
             '修正：座標剛好接近整數度時，偶爾會顯示成「119-60.00E」，現在會正確進位成「120-00.00E」。',
-            '電腦版 GARS：滑鼠在格子上點一下，就直接複製那一格的編碼。'
+            '電腦版 GARS：滑鼠在格子上點一下，就直接複製那一格的編碼。',
+            '切到 GARS 時會自動隱藏禁航區的尺寸標籤，避免擋住格子；切回禁航區就恢復。'
         ] },
         { version: 'v40', items: ['條列式的多區域航警（例如「1.…四點連線；2.…四點連線；…」）現在可以自動拆成多張卡片分別畫出。', '時間只寫兩位數小時（例如「12月30日08时至18时」）時，簡報文字也能正確帶出時間。'] },
         { version: 'v39', items: ['GARS 的粉紅色 5 分小格提早一級出現（大約一個 15 分格占手機半個畫面寬時就看得到），左上角也同時顯示 7 碼編號。'] },
@@ -5802,6 +5806,7 @@ ${coords}
 
     // ===================== 提示列（幾秒後自動消失，可附一個按鈕，例如「復原」） =====================
     let toastTimer = null;
+    let toastFadeTimer = null;
 
     function showToast(text, actionText, onAction, durationMs) {
         const toast = document.getElementById('appToast');
@@ -5815,14 +5820,21 @@ ${coords}
             actionBtn.hidden = true;
             actionBtn.onclick = null;
         }
+        clearTimeout(toastFadeTimer);
+        toast.classList.remove('toast-out');
         toast.hidden = false;
         clearTimeout(toastTimer);
         toastTimer = setTimeout(hideToast, durationMs || (onAction ? 10000 : 2500));
     }
 
+    // 提示列淡出後再隱藏
     function hideToast() {
         clearTimeout(toastTimer);
-        document.getElementById('appToast').hidden = true;
+        const toast = document.getElementById('appToast');
+        if (toast.hidden) return;
+        toast.classList.add('toast-out');
+        clearTimeout(toastFadeTimer);
+        toastFadeTimer = setTimeout(() => { toast.hidden = true; toast.classList.remove('toast-out'); }, 350);
     }
 
     // ===================== 專案備份：匯出成檔案／從檔案匯入 =====================
@@ -6255,7 +6267,7 @@ ${coords}
 
     try { localStorage.removeItem('nofly-app-mode'); } catch (e) {}   // 舊版會記住上次的模式；現在每次打開都從「禁航區」開始
     let appMode = 'zone';
-    const garsSaved = { base: null, adiz: false, median: false };
+    const garsSaved = { base: null, adiz: false, median: false, labels: true };
     let garsCursorOnMap = false;
     let garsRafPending = false;
     const garsCoverStore = new Map();
@@ -6784,6 +6796,13 @@ ${coords}
         adiz.checked = true; toggleADIZVisibility();
         median.checked = true; toggleMedianLineVisibility();
 
+        // 禁航區尺寸標籤會擋住格子，進入 GARS 時自動隱藏，切回禁航區再恢復
+        const labelsToggle = document.getElementById('toggleLabels');
+        garsSaved.labels = labelsToggle.checked;
+        const hadVisibleLabels = labelsToggle.checked && Object.values(areaMapObjects).some(o => o.labels.some(m => map.hasLayer(m)));
+        labelsToggle.checked = false; toggleLabelVisibility();
+        if (hadVisibleLabels) showToast('已自動隱藏禁航區尺寸標籤（圖層選單「顯示禁航區尺寸」可以再打開）', null, null, 3500);
+
         [garsGridLayer, garsEdgeLayer, garsSearchLayer, garsTargetsLayer, garsZoneCellLayer].forEach(l => l.addTo(map));
         garsRenderZoneList();
         garsHud.addTo(map);
@@ -6815,6 +6834,7 @@ ${coords}
         // ADIZ 與中線恢復成進入前的狀態
         document.getElementById('toggleADIZ').checked = garsSaved.adiz; toggleADIZVisibility();
         document.getElementById('toggleMedian').checked = garsSaved.median; toggleMedianLineVisibility();
+        document.getElementById('toggleLabels').checked = garsSaved.labels; toggleLabelVisibility();
 
         document.getElementById('garsPanel').hidden = true;
         [measureToggleControl, measureSubmenuControl].forEach(c => c.getContainer().classList.remove('gars-hide-ctrl'));
