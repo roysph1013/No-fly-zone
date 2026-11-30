@@ -938,6 +938,22 @@
             html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle { width: 44px !important; height: 44px !important; line-height: 44px !important; }
         }
 
+        /* 點禁航區跳出的小視窗：座標格式切換、複製、刪除 */
+        .zone-pop { font-size: 13px; line-height: 1.5; min-width: 220px; }
+        .zone-pop small { color: #718096; }
+        .zp-fmts { display: flex; gap: 2px; margin: 8px 0 6px; padding: 2px; border: 1px solid #cbd5e0; border-radius: 10px; }
+        .zp-fmt { flex: 1 1 0; min-width: 0; min-height: 32px; padding: 4px 1px; border: none; border-radius: 8px; background: transparent; color: #4a5568; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+        .zp-fmt.on { background: #0b7285; color: #fff; }
+        @media (max-width: 400px) { .zp-fmt { font-size: 11px; letter-spacing: -0.02em; } .zone-pop { min-width: 0; } }
+        .zp-list { margin: 0 0 8px; padding: 6px 8px 6px 26px; max-height: 150px; overflow: auto; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+        .zp-btn { display: block; width: 100%; min-height: 38px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        .zp-copy { background: #ff9f0a; color: #1b1203; border: none; }
+        .zp-row { display: flex; gap: 6px; margin-top: 6px; }
+        .zp-sub { flex: 1; background: transparent; color: #2d3748; border: 1px solid #cbd5e0; font-size: 12px; }
+        .zp-sub:hover { background: #f7fafc; }
+        .zp-del { margin-top: 6px; background: transparent; color: #c53030; border: 1px solid #feb2b2; }
+        .zp-del:hover { background: #fff5f5; }
+
         /* ===================== GARS 模式 ===================== */
         .tactical-gray-map { filter: grayscale(100%) brightness(115%) contrast(90%); }
         .gars-mode-switch, .gars-panel, .gars-center-cross { display: none; }
@@ -1203,7 +1219,7 @@
                 <b>🔎 GARS 3 步驟快速上手</b>
                 <ol>
                     <li>按標題列的小按鈕「禁航區｜GARS」，選「GARS」（手機在下方標題列最右邊）。</li>
-                    <li>查格子：手機滑動地圖，讓中央的紅色十字對準目標；電腦把滑鼠移到目標上。地圖左上角會直接顯示那一格的 GARS 碼，點一下就能複製。</li>
+                    <li>查格子：手機滑動地圖，讓中央的紅色十字對準目標；電腦把滑鼠移到目標上。地圖左上角會直接顯示那一格的 GARS 碼，點一下就能複製；電腦也可以直接在格子上點一下複製。</li>
                     <li>找位置：在面板的「搜尋」輸入 GARS 碼（例如 603KM39）或座標按「定位」；要一次標好幾個點，貼到「目標標定」按「標定」。</li>
                 </ol>
                 <div class="guide-note">詳細說明請看下方「🔎 GARS 網格查詢」。要回到畫禁航區，按「禁航區」切回來。</div>
@@ -1245,7 +1261,7 @@
             <details class="guide-section">
                 <summary>🗂️ 禁航區卡片</summary>
                 <ul>
-                    <li>＋ 新增禁航區：多一張卡片，一張卡片放一個區域。第 2 張起有「刪除」按鈕。</li>
+                    <li>＋ 新增禁航區：多一張卡片，一張卡片放一個區域。每張卡片都有「刪除」按鈕；只剩一張時，按「刪除」會清空它的內容。刪除後提示列上可以按「復原」。</li>
                     <li>A− 12 A+：調整這個禁航區邊長標籤（幾浬）的字體大小，地圖會立即更新。</li>
                     <li>顏色小圓點：點一下打開顏色面板，選常用顏色；按「自訂顏色…」可以在色盤上拖曳挑色、拉滑桿選色相，或輸入色碼（例如 #FF6600），再按「套用」。</li>
                     <li>👁 顯示／🙈 隱藏：暫時在地圖上隱藏這個禁航區。</li>
@@ -1281,6 +1297,7 @@
                     <li>圖層：底圖預設是 Google 衛星圖，也可以改選「Esri 衛星圖（備用）」、OpenStreetMap 或「灰調電子地圖」（GARS 模式預設，灰色、看格線比較清楚）；Google 衛星圖載不出來時，會自動改用 Esri 並跳出提示。也可以開啟 Google 中文地名標籤，或 Esri 英文地名／國界標籤。</li>
                     <li>圖層裡的「地圖顯示」：顯示禁航區尺寸（邊長標籤）、防空識別區 (ADIZ)、海峽中線（紅色細線，預設關閉）、發射場位置；GARS 模式另外多了「顯示 GARS 網格」「顯示邊緣經緯度尺規」。</li>
                     <li>滑鼠移到禁航區上會顯示「禁航區 #N」。</li>
+                    <li>點地圖上畫好的禁航區會跳出小視窗：上方選座標格式（度-分、度分秒、十進位、NOTAM），下方列出端點座標（圓形、扇形是圓心和半徑），按「複製座標」一次複製全部（一行一組）；「隱藏禁航區」暫時把它從地圖上拿掉（要再顯示，按提示列的「取消隱藏」或卡片上的「🙈 隱藏」）；「隱藏尺寸標籤」只收起這個禁航區的邊長標籤，再點禁航區按「顯示尺寸標籤」就回來（重新整理網頁後會恢復顯示）。按「刪除這個禁航區」會連同卡片一起刪掉，可以按提示列的「復原」救回來。格式選擇會記在這台裝置上。GARS 模式時點禁航區則是顯示它涵蓋的 GARS 格。</li>
                     <li>邊長標籤可以拖曳移位；點一下標籤可以刪除（電腦也可以按 Delete 鍵）。</li>
                     <li>電腦版可按左上角 ◀ 收合側邊欄，讓地圖更大。</li>
                 </ul>
@@ -1292,7 +1309,7 @@
                     <li><b>切換：</b>標題列和「說明」「外觀」同一排的小按鈕「禁航區｜GARS」可以切換功能，目前使用中的一邊會亮青藍色（手機收合面板時在標題列最右邊；說明和外觀要展開面板才看得到）。切到 GARS 時，禁航區的卡片和按鈕會先收起來，地圖上已畫好的禁航區仍會顯示（只是不能編輯），切回「禁航區」就恢復。每次打開網站都會先進入「禁航區」；網址後面加 <code>#gars</code> 可以直接打開 GARS。</li>
                     <li><b>GARS 碼怎麼看：</b>GARS 是把地圖切成格子的編碼，例如 <code>603KM39</code>：前 3 碼數字是經度帶、2 個字母是緯度帶（5 碼＝30 分的格子），第 6 碼 1–4 是四等分的象限（15 分），第 7 碼 1–9 是九宮格的鍵位（5 分，1 在左上、9 在右下）。</li>
                     <li><b>地圖：</b>進入 GARS 時底圖會換成灰色電子地圖，並自動開啟防空識別區和海峽中線；切回禁航區時，底圖和這兩個開關會回到原本的樣子。</li>
-                    <li><b>查格子（不用點）：</b>地圖左上角會直接顯示 GARS 碼。手機看地圖正中央的半透明紅色十字，滑動地圖時左上角就顯示十字對到的格子；電腦滑鼠移到哪一格，左上角就顯示那一格（滑鼠離開地圖時改顯示地圖中心）。GARS 碼下方用小字同時顯示十進位和度分秒（六十進位）座標。點一下左上角的 GARS 碼就能複製。地圖越放大，編碼越細（5 碼→6 碼→7 碼）。</li>
+                    <li><b>查格子（不用點）：</b>地圖左上角會直接顯示 GARS 碼。手機看地圖正中央的半透明紅色十字，滑動地圖時左上角就顯示十字對到的格子；電腦滑鼠移到哪一格，左上角就顯示那一格（滑鼠離開地圖時改顯示地圖中心），在格子上點一下就直接複製那一格的編碼。GARS 碼下方用小字同時顯示十進位和度分秒（六十進位）座標。點一下左上角的 GARS 碼就能複製。地圖越放大，編碼越細（5 碼→6 碼→7 碼）。</li>
                     <li><b>搜尋：</b>輸入 GARS 碼（例如 <code>603KM39</code>）會框出那一格；輸入座標（例如 <code>23.5 121</code>、<code>2330N12100E</code>）會放一根圖釘。按「定位」或 Enter 鍵。點圖釘可以看到十進位、度分秒、NOTAM 寫法和 GARS 碼。</li>
                     <li><b>禁航區涵蓋的 GARS 格：</b>先在「禁航區」畫好禁航區，切到 GARS 後，面板會列出每個禁航區涵蓋幾格。「標出格子」會在地圖上用青藍色框出這些格子（再按一次隱藏），「複製」複製該禁航區的全部 GARS 碼，清單會自動合併成大格：某個 15' 象限的 9 個 5' 小格都涵蓋到，就寫成 1 個 6 碼；某個 30' 大格的 4 個象限都齊了，就寫成 1 個 5 碼（例如 603KM），範圍完全一樣、清單比較短，這也是實務上常見的寫法。最上面的「一鍵複製全部」會把所有禁航區涵蓋的格子合併成一份清單（重複的只算一次）一次複製；有兩個以上禁航區時，也可以按「按禁航區分行複製」，每個禁航區一行。在地圖上點禁航區也會跳出清單。只算目前顯示中的禁航區；範圍太大會自動改用較粗的格子。圓形用多邊形近似計算，邊緣格子可能略有出入。</li>
                     <li><b>目標標定：</b>每行一筆座標或 GARS 碼。1 點放圖釘；2 點畫線並顯示距離（公里／浬）；3 點以上畫成區域，算出區域涵蓋的 GARS 格（範圍太大會自動改用較粗的格子），點區域打開清單（一樣自動合併成大格），按「複製完整清單」複製全部格子。GARS 碼那一行會畫出那一格；也可以直接貼上一串 GARS 碼（逗號、頓號或空白分隔，例如別人用「一鍵複製」傳來的清單，前面帶「禁航區 #1（…）：」也可以），每一格都會框出來，格式錯誤的編號會被略過並提示。「搜尋」框也能貼一串 GARS 碼，一次框出全部。看不懂的行會跳過並告訴你是第幾行。按「清除標定」全部清掉。</li>
@@ -1391,7 +1408,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v40；手機要展開面板才看得到）是目前版本；有更新時，打開網站會在歡迎卡上列出更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v41；手機要展開面板才看得到）是目前版本；有更新時，打開網站會在歡迎卡上列出更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1557,10 +1574,16 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v40';
+    const APP_VERSION = 'v41';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v41', items: [
+            '點地圖上的禁航區會跳出小視窗：可以選度-分、度分秒、十進位或 NOTAM 格式，一鍵複製所有端點座標，也可以隱藏或刪除這個禁航區。',
+            '禁航區 #1 也有「刪除」按鈕了；只剩一張卡片時按刪除會清空內容。刪除後可以按「復原」。',
+            '點禁航區的小視窗也可以「隱藏禁航區」，或只「隱藏尺寸標籤」。',
+            '電腦版 GARS：滑鼠在格子上點一下，就直接複製那一格的編碼。'
+        ] },
         { version: 'v40', items: ['條列式的多區域航警（例如「1.…四點連線；2.…四點連線；…」）現在可以自動拆成多張卡片分別畫出。', '時間只寫兩位數小時（例如「12月30日08时至18时」）時，簡報文字也能正確帶出時間。'] },
         { version: 'v39', items: ['GARS 的粉紅色 5 分小格提早一級出現（大約一個 15 分格占手機半個畫面寬時就看得到），左上角也同時顯示 7 碼編號。'] },
         { version: 'v38', items: ['使用說明全面檢查更新：外觀、說明按鈕的新位置，以及 GARS 模式下的復原、截圖、測量差異都補上說明。'] },
@@ -2738,7 +2761,7 @@
                         <input type="color" class="area-color-picker" id="color-${cardId}" value="#ff0000" title="選擇這個禁航區的顏色" onchange="processAllData()" oninput="syncColorButtons()">
                         <button class="zx-color-btn" id="colorbtn-${cardId}" onclick="openColorPopover('${cardId}', this)" title="選擇這個禁航區的顏色" aria-label="選擇禁航區顏色" style="--swatch:#ff0000"></button>
                         <button class="btn-vis" id="btn-vis-${cardId}" onclick="toggleAreaVisibility('${cardId}')">👁 顯示</button>
-                        ${cardCount > 1 ? `<button class="btn-del" onclick="removeAreaCard('${cardId}')">刪除</button>` : ''}
+                        <button class="btn-del" onclick="removeAreaCard('${cardId}')">刪除</button>
                     </div>
                 </div>
                 <textarea class="area-input" placeholder="請貼入航警或 FAA / ICAO NOTAM 原始文字..."></textarea>
@@ -2922,16 +2945,142 @@
     if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (colorPopoverCardId && isTypingHex()) positionColorPopover(); });
     document.getElementById('sidebar').addEventListener('scroll', () => { if (colorPopoverCardId && !isTypingHex()) closeColorPopover(); });
 
-    function removeAreaCard(cardId) {
+    // 刪除禁航區卡片（含地圖上的圖形）。只剩最後一張時改成清空內容，面板上永遠留一張可以貼原文。
+    function removeAreaCard(cardId, fromMap) {
         const card = document.getElementById(cardId);
-        if (card) card.remove();
+        if (!card) return;
+        const area = allParsedAreas.find(a => a.cardId === cardId);
+        const name = `禁航區 #${card.dataset.num}`;
+        map.closePopup();
         if (areaMapObjects[cardId]) {
             removeAreaFromMap(cardId);
             delete areaMapObjects[cardId];
         }
         delete cardParsedResults[cardId];
-        delete labelFontSizes[cardId];
-        scheduleWorkspaceSave();
+        hiddenLabelCards.delete(cardId);
+        allParsedAreas = allParsedAreas.filter(a => a.cardId !== cardId);
+        const lastCard = document.querySelectorAll('.area-card').length <= 1;
+        if (lastCard) {
+            card.querySelector('.area-input').value = '';
+            const status = document.getElementById(`status-${cardId}`);
+            if (status) { status.style.display = 'none'; status.innerHTML = ''; }
+        } else {
+            card.remove();
+            delete labelFontSizes[cardId];
+        }
+        renderAreaOutputs();
+        if (!allParsedAreas.length) document.getElementById('output-section').style.display = 'none';
+        saveWorkspaceNow();
+        if (fromMap || area) showToast(lastCard ? `已清空${name}` : `已刪除${name}`, '復原', undoWorkspace, 6000);
+    }
+
+    // ===================== 點地圖上的禁航區：複製端點座標（可選格式）、刪除 =====================
+    const ZONE_COORD_FMT_KEY = 'nofly-zone-coord-fmt';
+    const ZONE_COORD_FORMATS = [
+        ['dm', '度-分', (la, lo) => { const f = formatCoordString(la, lo); return `${f.latStr} ${f.lonStr}`; }],
+        ['dms', '度分秒', (la, lo) => garsFmtDM(la, lo).replace('　', ' ')],
+        ['dec', '十進位', (la, lo) => `${la.toFixed(4)}, ${lo.toFixed(4)}`],
+        ['notam', 'NOTAM', (la, lo) => garsFmtNotam(la, lo)]
+    ];
+    let zoneCoordFmt = 'dm';
+    try { const v = localStorage.getItem(ZONE_COORD_FMT_KEY); if (ZONE_COORD_FORMATS.some(f => f[0] === v)) zoneCoordFmt = v; } catch (e) {}
+
+    // 依禁航區形狀整理要複製的座標：多邊形／線段＝各端點；圓形、扇形＝圓心（另附半徑）
+    function zoneCoordLines(area) {
+        const fmt = ZONE_COORD_FORMATS.find(f => f[0] === zoneCoordFmt)[2];
+        if (area.type === 'circle' || area.type === 'sector') {
+            const c = area.type === 'circle' ? area.points[0] : area.center;
+            return { lines: [fmt(c.lat, c.lon)], note: `圓心（半徑 ${area.radiusNM} 浬）` };
+        }
+        return { lines: area.points.map(p => fmt(p.lat, p.lon)), note: `${area.points.length} 個端點` };
+    }
+
+    function zoneActionPopupHtml(cardId) {
+        const area = allParsedAreas.find(a => a.cardId === cardId);
+        if (!area) return '';
+        const { lines, note } = zoneCoordLines(area);
+        const tabs = ZONE_COORD_FORMATS.map(([k, label]) =>
+            `<button type="button" class="zp-fmt${k === zoneCoordFmt ? ' on' : ''}" data-fmt="${k}" aria-pressed="${k === zoneCoordFmt}" onclick="setZoneCoordFmt('${cardId}', '${k}')">${label}</button>`).join('');
+        const labelsHidden = hiddenLabelCards.has(cardId);
+        return `<div class="zone-pop" data-card="${cardId}"><b>禁航區 #${escapeHtml(String(area.num))}</b>　<small>${note}</small>` +
+            `<div class="zp-fmts" role="group" aria-label="座標格式">${tabs}</div>` +
+            `<ol class="zp-list">${zoneCoordListHtml(lines)}</ol>` +
+            `<button type="button" class="zp-btn zp-copy" onclick="copyZoneCoords('${cardId}')">複製座標</button>` +
+            `<div class="zp-row"><button type="button" class="zp-btn zp-sub" onclick="hideZoneFromPopup('${cardId}')">隱藏禁航區</button>` +
+            `<button type="button" class="zp-btn zp-sub zp-lbl" onclick="toggleZoneLabels('${cardId}')">${labelsHidden ? '顯示尺寸標籤' : '隱藏尺寸標籤'}</button></div>` +
+            `<button type="button" class="zp-btn zp-del" onclick="removeAreaCard('${cardId}', true)">刪除這個禁航區</button></div>`;
+    }
+
+    function zoneCoordListHtml(lines) { return lines.map(l => `<li>${escapeHtml(l)}</li>`).join(''); }
+
+    // 個別禁航區的尺寸標籤隱藏（地圖顯示裡的「顯示禁航區尺寸」是全部一起開關）
+    const hiddenLabelCards = new Set();
+    function toggleZoneLabels(cardId) {
+        const obj = areaMapObjects[cardId];
+        if (!obj) return;
+        const hide = !hiddenLabelCards.has(cardId);
+        if (hide) hiddenLabelCards.add(cardId); else hiddenLabelCards.delete(cardId);
+        obj.labels.forEach(m => {
+            if (hide || !showLabels || obj.visible === false) { if (map.hasLayer(m)) map.removeLayer(m); }
+            else if (!map.hasLayer(m)) m.addTo(map);
+        });
+        const box = currentZonePopBox(cardId);
+        const btn = box && box.querySelector('.zp-lbl');
+        if (btn) btn.textContent = hide ? '顯示尺寸標籤' : '隱藏尺寸標籤';
+        const area = allParsedAreas.find(a => a.cardId === cardId);
+        showToast(hide ? `已隱藏禁航區 #${area ? area.num : ''} 的尺寸標籤` : `已顯示禁航區 #${area ? area.num : ''} 的尺寸標籤`);
+    }
+
+    function hideZoneFromPopup(cardId) {
+        map.closePopup();
+        const obj = areaMapObjects[cardId];
+        if (obj && obj.visible !== false) toggleAreaVisibility(cardId);
+        const area = allParsedAreas.find(a => a.cardId === cardId);
+        showToast(`已隱藏禁航區 #${area ? area.num : ''}`, '取消隱藏', () => { const o = areaMapObjects[cardId]; if (o && o.visible === false) toggleAreaVisibility(cardId); }, 6000);
+    }
+
+    // 手機點地圖開小視窗時，小視窗可能剛好出現在手指下面；瀏覽器補送的「點擊」會誤按到裡面的按鈕（例如刪除），
+    // 所以小視窗打開後 0.45 秒內的點擊一律忽略
+    let lastPopupOpenAt = 0, lastPointerType = 'mouse';
+    document.addEventListener('pointerdown', e => { lastPointerType = e.pointerType; }, true);
+    map.on('popupopen', () => { lastPopupOpenAt = lastPointerType === 'mouse' ? 0 : Date.now(); });
+    document.addEventListener('click', e => {
+        if (Date.now() - lastPopupOpenAt < 450 && e.target.closest && e.target.closest('.leaflet-popup')) {
+            e.stopPropagation(); e.preventDefault();
+        }
+    }, true);
+
+    let zoneActionPopup = null;
+    // 目前開著的小視窗（剛關掉的舊視窗淡出時還留在畫面上，不能用它）
+    function currentZonePopBox(cardId) {
+        if (!zoneActionPopup || !map.hasLayer(zoneActionPopup)) return null;
+        const el = zoneActionPopup.getElement();
+        return el ? el.querySelector(`.zone-pop[data-card="${cardId}"]`) : null;
+    }
+    function openZoneActionPopup(cardId, latlng) {
+        if (activeDrawHandler || document.body.classList.contains('shot-mode')) return;   // 正在測量或截圖時不打擾
+        const html = zoneActionPopupHtml(cardId);
+        if (!html) return;
+        zoneActionPopup = L.popup({ maxWidth: Math.min(300, window.innerWidth - 70), className: 'zone-pop-wrap', autoPanPaddingTopLeft: L.point(10, 80), autoPanPaddingBottomRight: L.point(10, 20) }).setLatLng(latlng).setContent(html).openOn(map);
+    }
+
+    function setZoneCoordFmt(cardId, fmt) {
+        zoneCoordFmt = fmt;
+        try { localStorage.setItem(ZONE_COORD_FMT_KEY, fmt); } catch (e) {}
+        // 只更新清單和格式按鈕，不重畫整個小視窗
+        const box = currentZonePopBox(cardId);
+        const area = allParsedAreas.find(a => a.cardId === cardId);
+        if (!box || !area) return;
+        box.querySelectorAll('.zp-fmt').forEach(b => { const on = b.dataset.fmt === fmt; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+        box.querySelector('.zp-list').innerHTML = zoneCoordListHtml(zoneCoordLines(area).lines);
+    }
+
+    function copyZoneCoords(cardId) {
+        const area = allParsedAreas.find(a => a.cardId === cardId);
+        if (!area) return;
+        const { lines } = zoneCoordLines(area);
+        const label = ZONE_COORD_FORMATS.find(f => f[0] === zoneCoordFmt)[1];
+        copyTextToClipboard(lines.join('\n'), `已複製禁航區 #${area.num} 的 ${lines.length} 組座標（${label}）`);
     }
 
     function toggleAreaVisibility(cardId) {
@@ -2943,7 +3092,7 @@
 
         if (obj.visible) {
             if (obj.shape && !map.hasLayer(obj.shape)) map.addLayer(obj.shape);
-            if (showLabels) {
+            if (showLabels && !hiddenLabelCards.has(cardId)) {
                 obj.labels.forEach(m => { if (!map.hasLayer(m)) map.addLayer(m); });
             }
             btn.innerText = '👁 顯示';
@@ -4244,7 +4393,7 @@
                     getLabelFontSize(cardId)
                 );
                 currentLabels.push(marker);
-                if (showLabels) marker.addTo(map);
+                if (showLabels && !hiddenLabelCards.has(cardId)) marker.addTo(map);
 
             } else if (result.type === 'line') {
                 const latLngs = result.points.map(p => [p.lat, p.lon]);
@@ -4269,7 +4418,7 @@
                         getLabelFontSize(cardId)
                     );
                     currentLabels.push(marker);
-                    if (showLabels) marker.addTo(map);
+                    if (showLabels && !hiddenLabelCards.has(cardId)) marker.addTo(map);
                 }
 
             } else {
@@ -4292,7 +4441,7 @@
                         getLabelFontSize(cardId)
                     );
                     currentLabels.push(marker);
-                    if (showLabels) marker.addTo(map);
+                    if (showLabels && !hiddenLabelCards.has(cardId)) marker.addTo(map);
                 } else {
                     const bboxCenter = computeBoundingBoxCenter(result.points);
 
@@ -4309,7 +4458,7 @@
                             getLabelFontSize(cardId)
                         );
                         currentLabels.push(marker);
-                        if (showLabels) marker.addTo(map);
+                        if (showLabels && !hiddenLabelCards.has(cardId)) marker.addTo(map);
                     }
                 }
             }
@@ -4322,7 +4471,10 @@
             });
 
             // GARS 模式：點禁航區可以看它涵蓋哪些 GARS 格
-            shapeLayer.on('click', e => { if (typeof appMode !== 'undefined' && appMode === 'gars') garsOpenZonePopup(cardId, e.latlng); });
+            shapeLayer.on('click', e => {
+                if (typeof appMode !== 'undefined' && appMode === 'gars') garsOpenZonePopup(cardId, e.latlng);
+                else openZoneActionPopup(cardId, e.latlng);
+            });
 
             areaMapObjects[cardId] = { shape: shapeLayer, labels: currentLabels, visible: true };
 
@@ -4510,7 +4662,7 @@
             const obj = areaMapObjects[cardId];
             if (obj.visible) {
                 obj.labels.forEach(m => {
-                    if (showLabels) {
+                    if (showLabels && !hiddenLabelCards.has(cardId)) {
                         if (!map.hasLayer(m)) m.addTo(map);
                     } else {
                         if (map.hasLayer(m)) map.removeLayer(m);
@@ -6247,6 +6399,16 @@ ${coords}
         garsShowInfo(lat, lng, 'cursor');
         garsShowHighlight(lat, lng);
     }
+    // 電腦：滑鼠點格子直接複製那一格的編碼（點到禁航區、標定圖形、彈出視窗或按鈕時不動作）
+    function garsOnMapClick(e) {
+        if (garsTouchInput) return;
+        const t = e.originalEvent && e.originalEvent.target;
+        if (t && t.closest && t.closest('.leaflet-interactive, .leaflet-popup, .leaflet-control, .leaflet-marker-icon')) return;
+        const { lat, lng } = e.latlng;
+        if (lat < -90 || lat > 90) return;
+        const code = latLngToGars(lat, normLng(lng), garsLevelForZoom(map.getZoom()));
+        copyTextToClipboard(code, `已複製 ${code}`);
+    }
     function garsOnMouseOut() { garsCursorOnMap = false; garsUpdateCenterInfo(); }
     function garsOnMove() {
         if (garsRafPending) return;
@@ -6619,6 +6781,7 @@ ${coords}
         garsHud.addTo(map);
         map.on('mousemove', garsOnMouseMove);
         map.on('mouseout', garsOnMouseOut);
+        map.on('click', garsOnMapClick);
         map.on('move', garsOnMove);
         map.on('moveend', garsOnMoveEnd);
     }
@@ -6626,6 +6789,7 @@ ${coords}
     function exitGarsMode() {
         map.off('mousemove', garsOnMouseMove);
         map.off('mouseout', garsOnMouseOut);
+        map.off('click', garsOnMapClick);
         map.off('move', garsOnMove);
         map.off('moveend', garsOnMoveEnd);
         garsCursorOnMap = false;
