@@ -1297,7 +1297,7 @@
                     <li>圖層：底圖預設是 Google 衛星圖，也可以改選「Esri 衛星圖（備用）」、OpenStreetMap 或「灰調電子地圖」（GARS 模式預設，灰色、看格線比較清楚）；Google 衛星圖載不出來時，會自動改用 Esri 並跳出提示。也可以開啟 Google 中文地名標籤，或 Esri 英文地名／國界標籤。</li>
                     <li>圖層裡的「地圖顯示」：顯示禁航區尺寸（邊長標籤）、防空識別區 (ADIZ)、海峽中線（紅色細線，預設關閉）、發射場位置；GARS 模式另外多了「顯示 GARS 網格」「顯示邊緣經緯度尺規」。</li>
                     <li>滑鼠移到禁航區上會顯示「禁航區 #N」。</li>
-                    <li>點地圖上畫好的禁航區會跳出小視窗：上方選座標格式（度-分、度分秒、十進位、NOTAM），下方列出端點座標（圓形、扇形是圓心和半徑），按「複製座標」一次複製全部（一行一組）；「隱藏禁航區」暫時把它從地圖上拿掉（要再顯示，按提示列的「取消隱藏」或卡片上的「🙈 隱藏」）；「隱藏尺寸標籤」只收起這個禁航區的邊長標籤，再點禁航區按「顯示尺寸標籤」就回來（重新整理網頁後會恢復顯示）。按「刪除這個禁航區」會連同卡片一起刪掉，可以按提示列的「復原」救回來。格式選擇會記在這台裝置上。GARS 模式時點禁航區則是顯示它涵蓋的 GARS 格。</li>
+                    <li>點地圖上畫好的禁航區會跳出小視窗：上方選座標格式（度-分、度分秒、十進位、NOTAM），下方列出這個禁航區的所有端點座標（幾個點就列幾組；圓形是圓心，扇形是圓心和弧線兩端），按「複製座標」一次複製全部（一行一組）；「隱藏禁航區」暫時把它從地圖上拿掉（要再顯示，按提示列的「取消隱藏」或卡片上的「🙈 隱藏」）；「隱藏尺寸標籤」只收起這個禁航區的邊長標籤，再點禁航區按「顯示尺寸標籤」就回來（重新整理網頁後會恢復顯示）。按「刪除這個禁航區」會連同卡片一起刪掉，可以按提示列的「復原」救回來。格式選擇會記在這台裝置上。GARS 模式時點禁航區則是顯示它涵蓋的 GARS 格。</li>
                     <li>邊長標籤可以拖曳移位；點一下標籤可以刪除（電腦也可以按 Delete 鍵）。</li>
                     <li>電腦版可按左上角 ◀ 收合側邊欄，讓地圖更大。</li>
                 </ul>
@@ -1579,9 +1579,10 @@
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
         { version: 'v41', items: [
-            '點地圖上的禁航區會跳出小視窗：可以選度-分、度分秒、十進位或 NOTAM 格式，一鍵複製所有端點座標，也可以隱藏或刪除這個禁航區。',
+            '點地圖上的禁航區會跳出小視窗：可以選度-分、度分秒、十進位或 NOTAM 格式，一鍵複製這個禁航區的所有端點座標（幾個點就複製幾組），也可以隱藏或刪除這個禁航區。',
             '禁航區 #1 也有「刪除」按鈕了；只剩一張卡片時按刪除會清空內容。刪除後可以按「復原」。',
             '點禁航區的小視窗也可以「隱藏禁航區」，或只「隱藏尺寸標籤」。',
+            '修正：座標剛好接近整數度時，偶爾會顯示成「119-60.00E」，現在會正確進位成「120-00.00E」。',
             '電腦版 GARS：滑鼠在格子上點一下，就直接複製那一格的編碼。'
         ] },
         { version: 'v40', items: ['條列式的多區域航警（例如「1.…四點連線；2.…四點連線；…」）現在可以自動拆成多張卡片分別畫出。', '時間只寫兩位數小時（例如「12月30日08时至18时」）時，簡報文字也能正確帶出時間。'] },
@@ -2985,12 +2986,17 @@
     let zoneCoordFmt = 'dm';
     try { const v = localStorage.getItem(ZONE_COORD_FMT_KEY); if (ZONE_COORD_FORMATS.some(f => f[0] === v)) zoneCoordFmt = v; } catch (e) {}
 
-    // 依禁航區形狀整理要複製的座標：多邊形／線段＝各端點；圓形、扇形＝圓心（另附半徑）
+    // 依禁航區形狀整理要複製的座標：多邊形／線段＝全部端點（幾個點就幾組）；圓形＝圓心；扇形＝圓心＋弧線兩端
     function zoneCoordLines(area) {
         const fmt = ZONE_COORD_FORMATS.find(f => f[0] === zoneCoordFmt)[2];
-        if (area.type === 'circle' || area.type === 'sector') {
-            const c = area.type === 'circle' ? area.points[0] : area.center;
+        if (area.type === 'circle') {
+            const c = area.points[0];
             return { lines: [fmt(c.lat, c.lon)], note: `圓心（半徑 ${area.radiusNM} 浬）` };
+        }
+        if (area.type === 'sector') {
+            // 扇形的點是「圓心、弧線起點…弧線終點」，中間是畫弧用的點，只取圓心和兩端
+            const c = area.center || area.points[0], a = area.points[1], z = area.points[area.points.length - 1];
+            return { lines: [c, a, z].map(p => fmt(p.lat, p.lon)), note: `圓心＋弧線兩端（半徑 ${area.radiusNM} 浬）` };
         }
         return { lines: area.points.map(p => fmt(p.lat, p.lon)), note: `${area.points.length} 個端點` };
     }
@@ -3292,9 +3298,10 @@
 
     function formatCoordString(lat, lon) {
         function toDMM(val, isLat) {
-            const absVal = Math.abs(val);
-            const deg = Math.floor(absVal);
-            const min = ((absVal - deg) * 60).toFixed(2);
+            // 先四捨五入到 0.01 分再拆度、分，避免 119.99999° 顯示成「119-60.00」
+            const totalHundredths = Math.round(Math.abs(val) * 6000);
+            const deg = Math.floor(totalHundredths / 6000);
+            const min = ((totalHundredths - deg * 6000) / 100).toFixed(2);
             const minStr = min < 10 ? '0' + min : min;
             const dir = isLat ? (val >= 0 ? 'N' : 'S') : (val >= 0 ? 'E' : 'W');
             return `${deg}-${minStr}${dir}`;
