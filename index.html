@@ -945,7 +945,7 @@
         .zp-fmt { flex: 1 1 0; min-width: 0; min-height: 32px; padding: 4px 1px; border: none; border-radius: 8px; background: transparent; color: #4a5568; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
         .zp-fmt.on { background: #0b7285; color: #fff; }
         @media (max-width: 400px) { .zp-fmt { font-size: 11px; letter-spacing: -0.02em; } .zone-pop { min-width: 0; } }
-        .zp-list { margin: 0 0 8px; padding: 6px 8px 6px 26px; max-height: 150px; overflow: auto; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+        .zp-list { text-align: left; margin: 0 0 8px; padding: 6px 8px 6px 26px; max-height: 150px; overflow: auto; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace; }
         .zp-btn { display: block; width: 100%; min-height: 38px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .zp-copy { background: #ff9f0a; color: #1b1203; border: none; }
         .zp-row { display: flex; gap: 6px; margin-top: 6px; }
@@ -1582,6 +1582,7 @@
             '點地圖上的禁航區會跳出小視窗：可以選度-分、度分秒、十進位或 NOTAM 格式，一鍵複製這個禁航區的所有端點座標（幾個點就複製幾組），也可以隱藏或刪除這個禁航區。',
             '禁航區 #1 也有「刪除」按鈕了；只剩一張卡片時按刪除會清空內容。刪除後可以按「復原」。',
             '點禁航區的小視窗也可以「隱藏禁航區」，或只「隱藏尺寸標籤」。',
+            '度分秒的秒改成整數（例如 23°32\'18"N），NOTAM 格式的經緯度之間加一個空格（例如 215800N 1214000E）。',
             '修正：座標剛好接近整數度時，偶爾會顯示成「119-60.00E」，現在會正確進位成「120-00.00E」。',
             '電腦版 GARS：滑鼠在格子上點一下，就直接複製那一格的編碼。'
         ] },
@@ -6178,13 +6179,13 @@ ${coords}
     // ---------- 格式化（度分沿用禁航區的 formatCoordString；十進位、NOTAM 式、尺規另寫） ----------
     function garsHemi(v, isLat) { return isLat ? (v >= 0 ? 'N' : 'S') : (v >= 0 ? 'E' : 'W'); }
     function garsFmtDeg(lat, lng) { return `${Math.abs(lat).toFixed(4)}°${garsHemi(lat, true)}　${Math.abs(lng).toFixed(4)}°${garsHemi(lng, false)}`; }
-    // 六十進位：度分秒（秒到小數 1 位），例如 23°32'17.6"N　121°15'00.0"E
+    // 六十進位：度分秒（秒取整數），例如 23°32'18"N　121°15'00"E
     function garsFmtDM(lat, lng) {
         const f = (v, isLat) => {
-            let t = Math.round(Math.abs(v) * 36000);           // 0.1 秒為單位，避免 59.95 秒進位錯誤
-            const d = Math.floor(t / 36000); t -= d * 36000;
-            const m = Math.floor(t / 600); t -= m * 600;
-            return `${d}°${String(m).padStart(2, '0')}'${(t / 10).toFixed(1).padStart(4, '0')}"${garsHemi(v, isLat)}`;
+            let t = Math.round(Math.abs(v) * 3600);            // 先四捨五入到整秒再拆度分秒，避免出現 60 秒
+            const d = Math.floor(t / 3600); t -= d * 3600;
+            const m = Math.floor(t / 60); t -= m * 60;
+            return `${d}°${String(m).padStart(2, '0')}'${String(t).padStart(2, '0')}"${garsHemi(v, isLat)}`;
         };
         return `${f(lat, true)}　${f(lng, false)}`;
     }
@@ -6193,7 +6194,7 @@ ${coords}
             const t = Math.round(Math.abs(v) * 3600);
             return String(Math.floor(t / 3600)).padStart(dw, '0') + String(Math.floor((t % 3600) / 60)).padStart(2, '0') + String(t % 60).padStart(2, '0');
         };
-        return `${f(lat, 2)}${garsHemi(lat, true)}${f(lng, 3)}${garsHemi(lng, false)}`;
+        return `${f(lat, 2)}${garsHemi(lat, true)} ${f(lng, 3)}${garsHemi(lng, false)}`;
     }
     function garsFmtGrat(v, isLat) {
         const t = Math.round(Math.abs(v) * 60), d = Math.floor(t / 60), m = t % 60;
