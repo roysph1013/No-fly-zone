@@ -673,7 +673,11 @@
         html[data-ui^="zx"] .sheet-title-peek .zx-sub { display: none; }
         html[data-ui^="zx"] .sheet-title-peek { color: var(--zx-ink); }
         html[data-ui^="zx"] .sheet-grip { background: var(--zx-line-strong); }
+        .app-version-btn { background: none; border: none; box-shadow: none; padding: 0; cursor: pointer; line-height: 1.6; }
+        .app-version-btn:hover { text-decoration: underline; }
         html[data-ui^="zx"] .app-version { font-family: monospace; font-size: 11px; color: var(--zx-ink-3); border: 1px solid var(--zx-line-strong); border-radius: 999px; padding: 0 7px; margin-left: 8px; }
+        html[data-ui^="zx"] .app-version-btn:hover { text-decoration: none; color: var(--zx-ink); border-color: var(--zx-ink-3); }
+        @media (max-width: 768px) { html[data-ui^="zx"] .app-version-btn { min-height: 28px; padding: 2px 10px; font-size: 12px; } }
         html[data-ui^="zx"] .btn-help, html[data-ui^="zx"] .btn-theme { background: transparent; color: var(--zx-ink-2); border: 1px solid var(--zx-line-strong); }
         html[data-ui^="zx"] .btn-help:hover, html[data-ui^="zx"] .btn-theme:hover { background: var(--zx-sunken); }
         html[data-ui^="zx"] #toggle-sidebar-btn { background: var(--zx-panel); color: var(--zx-ink); border: 1px solid var(--zx-line-strong); }
@@ -1089,9 +1093,9 @@
 <div id="sidebar">
     <div id="sheetHandle" onclick="toggleMobileSheet()">
         <div class="sheet-grip"></div>
-        <span class="sheet-title-peek"><span class="classic-title">禁航區繪製小工具</span><span class="zx-brand"><img class="zx-logo zx-logo-dark" src="icons/icon-192.png?v=2" alt=""><img class="zx-logo zx-logo-light" src="icons/logo-globe-light.png" alt=""><span class="zx-text"><span class="zx-wordmark">ZONE <span class="zx-x">X</span></span><span class="zx-sub">禁航區繪製小工具</span></span><span class="zx-beta">BETA</span></span><span class="app-version"></span><span class="gars-mode-switch" role="group" aria-label="切換功能"><button class="gms-btn" data-mode="zone" onclick="event.stopPropagation(); setAppMode('zone')" aria-pressed="true">禁航區</button><button class="gms-btn" data-mode="gars" onclick="event.stopPropagation(); setAppMode('gars')" aria-pressed="false">GARS</button></span><button class="btn-help" onclick="event.stopPropagation(); openModal('guideModal')" aria-label="使用說明"><span>❓<span class="narrow-hide"> 說明</span></span></button><button class="btn-theme" onclick="event.stopPropagation(); openThemePicker()" title="切換外觀" aria-label="切換外觀">🎨</button></span>
+        <span class="sheet-title-peek"><span class="classic-title">禁航區繪製小工具</span><span class="zx-brand"><img class="zx-logo zx-logo-dark" src="icons/icon-192.png?v=2" alt=""><img class="zx-logo zx-logo-light" src="icons/logo-globe-light.png" alt=""><span class="zx-text"><span class="zx-wordmark">ZONE <span class="zx-x">X</span></span><span class="zx-sub">禁航區繪製小工具</span></span><span class="zx-beta">BETA</span></span><button type="button" class="app-version app-version-btn" onclick="event.stopPropagation(); openChangelog()" title="看歷次更新重點"></button><span class="gars-mode-switch" role="group" aria-label="切換功能"><button class="gms-btn" data-mode="zone" onclick="event.stopPropagation(); setAppMode('zone')" aria-pressed="true">禁航區</button><button class="gms-btn" data-mode="gars" onclick="event.stopPropagation(); setAppMode('gars')" aria-pressed="false">GARS</button></span><button class="btn-help" onclick="event.stopPropagation(); openModal('guideModal')" aria-label="使用說明"><span>❓<span class="narrow-hide"> 說明</span></span></button><button class="btn-theme" onclick="event.stopPropagation(); openThemePicker()" title="切換外觀" aria-label="切換外觀">🎨</button></span>
     </div>
-    <h2><span class="classic-title">禁航區繪製小工具</span><span class="zx-brand"><img class="zx-logo zx-logo-dark" src="icons/icon-192.png?v=2" alt=""><img class="zx-logo zx-logo-light" src="icons/logo-globe-light.png" alt=""><span class="zx-text"><span class="zx-wordmark">ZONE <span class="zx-x">X</span></span><span class="zx-sub">禁航區繪製小工具</span></span><span class="zx-beta">BETA</span></span><span class="app-version"></span><span class="gars-mode-switch" role="group" aria-label="切換功能"><button class="gms-btn" data-mode="zone" onclick="setAppMode('zone')" aria-pressed="true">禁航區</button><button class="gms-btn" data-mode="gars" onclick="setAppMode('gars')" aria-pressed="false">GARS</button></span><button class="btn-help" onclick="openModal('guideModal')"><span>❓ <span class="narrow-hide">使用</span>說明</span></button><button class="btn-theme" onclick="openThemePicker()" title="切換外觀" aria-label="切換外觀"><span>🎨<span class="narrow-hide"> 外觀</span></span></button></h2>
+    <h2><span class="classic-title">禁航區繪製小工具</span><span class="zx-brand"><img class="zx-logo zx-logo-dark" src="icons/icon-192.png?v=2" alt=""><img class="zx-logo zx-logo-light" src="icons/logo-globe-light.png" alt=""><span class="zx-text"><span class="zx-wordmark">ZONE <span class="zx-x">X</span></span><span class="zx-sub">禁航區繪製小工具</span></span><span class="zx-beta">BETA</span></span><button type="button" class="app-version app-version-btn" onclick="openChangelog()" title="看歷次更新重點"></button><span class="gars-mode-switch" role="group" aria-label="切換功能"><button class="gms-btn" data-mode="zone" onclick="setAppMode('zone')" aria-pressed="true">禁航區</button><button class="gms-btn" data-mode="gars" onclick="setAppMode('gars')" aria-pressed="false">GARS</button></span><button class="btn-help" onclick="openModal('guideModal')"><span>❓ <span class="narrow-hide">使用</span>說明</span></button><button class="btn-theme" onclick="openThemePicker()" title="切換外觀" aria-label="切換外觀"><span>🎨<span class="narrow-hide"> 外觀</span></span></button></h2>
 
     <details class="project-panel" id="projectPanel">
         <summary>📁 專案：<span id="currentProjectName">未命名</span><span class="project-save-status" id="projectSaveStatus"></span></summary>
@@ -1431,7 +1435,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v44；手機要展開面板才看得到）是目前版本；有更新時，打開網站會在歡迎卡上列出更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v45；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1610,10 +1614,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v44';
+    const APP_VERSION = 'v45';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v45', items: ['點標題旁的版本號，就能看到歷次所有的更新重點。'] },
         { version: 'v44', items: ['新增製作人與版權資訊：使用說明最下面的「關於 Zone X」，面板最下方也有一行小字，點一下就能看。'] },
         { version: 'v43', items: ['GARS 模式地圖左上角的 GARS 碼改用和下方經緯度相同的字體，看起來更一致。'] },
         { version: 'v42', items: ['GARS 涵蓋格清單只顯示「幾個編號」，拿掉「原幾個 5\' 格」的說明，畫面更簡潔。'] },
@@ -5444,7 +5449,16 @@ ${coords}
         }
     });
 
-    function renderWhatsNew(lastSeenVersion) {
+    // 點標題旁的版本號：列出歷次全部更新重點
+    function openChangelog() {
+        renderWhatsNew('v0', true);
+        openModal('whatsNewModal');
+    }
+
+    function renderWhatsNew(lastSeenVersion, all) {
+        document.getElementById('whatsNewTitle').innerHTML = all
+            ? `📄 歷次更新重點<span class="app-version">${APP_VERSION}</span>`
+            : `🎉 已更新到<span class="app-version">${APP_VERSION}</span>`;
         const since = versionNumber(lastSeenVersion);
         const body = document.getElementById('whatsNewBody');
         body.innerHTML = '';
