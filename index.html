@@ -1,7 +1,16 @@
 <!DOCTYPE html>
+<!--
+    Zone X — 禁航區繪製小工具
+    Copyright (c) 2026 Roy C. All rights reserved. 保留所有權利。
+    未經作者書面同意，不得複製、修改、散布或用於其他用途。
+    聯絡：roysph1013@gmail.com
+    本網站使用的第三方元件（Leaflet、Leaflet.draw、Zen Dots 字體）依各自授權使用，見 vendor/README.md。
+-->
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
+    <meta name="author" content="Roy C">
+    <meta name="copyright" content="© 2026 Roy C. All rights reserved.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>禁航區繪製小工具</title>
     <!-- 安裝成 App（PWA）：圖示、名稱與主題色 -->
@@ -877,6 +886,8 @@
         .welcome-opt .wo-text small { font-size: 12px; color: #718096; }
         .welcome-news { border-left: 3px solid #ff9f0a; padding: 4px 0 4px 10px; margin: 12px 0 4px; font-size: 13px; color: #4a5568; }
         .welcome-news b { color: #b85f00; }
+        .welcome-credit { margin-top: 12px; font-size: 12px; color: #718096; text-align: center; }
+        .welcome-credit a { color: inherit; }
         .welcome-news ul { padding-left: 18px; margin: 4px 0; }
         .welcome-link { background: none; color: #2b6cb0; padding: 4px 0; font-size: 13px; text-decoration: underline; }
         html[data-ui^="zx"] .welcome-opt { background: var(--zx-card); color: var(--zx-ink); border-color: var(--zx-line); }
@@ -939,6 +950,13 @@
             html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-bar a,
             html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle { width: 44px !important; height: 44px !important; line-height: 44px !important; }
         }
+
+        /* 面板最下方的製作人與版權小字 */
+        .app-credit { display: block; margin: 14px auto 4px; padding: 6px 10px; background: none; border: none; box-shadow: none; font-size: 11px; font-weight: normal; color: #a0aec0; cursor: pointer; }
+        html[data-ui^="zx"] .app-credit { color: var(--zx-ink-3); }
+        .app-credit:hover { text-decoration: underline; }
+        @media (max-width: 768px) { .app-credit { min-height: 36px; font-size: 12px; } }
+        body.shot-mode .app-credit { display: none; }
 
         /* 點禁航區跳出的小視窗：座標格式切換、複製、刪除 */
         .zone-pop { font-size: 13px; line-height: 1.5; min-width: 220px; }
@@ -1168,6 +1186,9 @@
             </div>
         </section>
     </div>
+
+    <!-- 製作人與版權（點一下打開使用說明的「關於 Zone X」） -->
+    <button type="button" class="app-credit" onclick="openAbout()">© 2026 Roy C・關於 Zone X</button>
 
     <!-- Beta：固定在面板底部的操作列（繪製、飛行路徑、清空），KML 收進「⋯ 更多」 -->
     <div class="zx-actionbar">
@@ -1410,9 +1431,22 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v43；手機要展開面板才看得到）是目前版本；有更新時，打開網站會在歡迎卡上列出更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v44；手機要展開面板才看得到）是目前版本；有更新時，打開網站會在歡迎卡上列出更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
+                </ul>
+            </details>
+
+            <details class="guide-section" id="guideAbout">
+                <summary>ℹ️ 關於 Zone X</summary>
+                <ul>
+                    <li>製作：Roy C</li>
+                    <li>聯絡：<a href="mailto:roysph1013@gmail.com">roysph1013@gmail.com</a>（問題回報、建議都歡迎）</li>
+                    <li>版權：© 2026 Roy C，保留所有權利。本網站的程式碼、介面設計與文字內容，未經作者書面同意，不得複製、修改、散布或用於其他用途。</li>
+                    <li>免責聲明：解析結果、圖資與航路點資料僅供參考，不是官方航行資料；使用前請對照原始航警或 NOTAM 確認。</li>
+                    <li>第三方元件依各自授權使用：Leaflet（BSD-2-Clause）、Leaflet.draw（MIT）、Zen Dots 字體（SIL Open Font License 1.1）。</li>
+                    <li>底圖版權屬於各自提供者：Google 地圖、Esri（Maxar、Earthstar Geographics）、OpenStreetMap 貢獻者。</li>
+                    <li>面板最下方的「© 2026 Roy C」小字，點一下也會打開這一節。</li>
                 </ul>
             </details>
         </div>
@@ -1576,10 +1610,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v43';
+    const APP_VERSION = 'v44';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v44', items: ['新增製作人與版權資訊：使用說明最下面的「關於 Zone X」，面板最下方也有一行小字，點一下就能看。'] },
         { version: 'v43', items: ['GARS 模式地圖左上角的 GARS 碼改用和下方經緯度相同的字體，看起來更一致。'] },
         { version: 'v42', items: ['GARS 涵蓋格清單只顯示「幾個編號」，拿掉「原幾個 5\' 格」的說明，畫面更簡潔。'] },
         { version: 'v41', items: [
@@ -5372,6 +5407,13 @@ ${coords}
         return parseInt(String(v || '').replace(/\D/g, ''), 10) || 0;
     }
 
+    function openAbout() {
+        openModal('guideModal');
+        const about = document.getElementById('guideAbout');
+        about.open = true;
+        setTimeout(() => about.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50);
+    }
+
     function openModal(id) {
         const el = document.getElementById(id);
         if (!el) return;
@@ -5764,6 +5806,7 @@ ${coords}
                 <button class="welcome-link" onclick="renderWhatsNew('${esc(lastSeen)}'); openModal('whatsNewModal')">看全部更新重點</button></div>`;
         }
         document.getElementById('welcomeTitle').textContent = isFirstVisit ? '歡迎使用 Zone X' : '歡迎回來';
+        if (isFirstVisit) html += '<div class="welcome-credit">Zone X 由 Roy C 製作・<a href="mailto:roysph1013@gmail.com">roysph1013@gmail.com</a></div>';
         document.getElementById('welcomeBody').innerHTML = html;
         document.getElementById('welcomeModal').hidden = false;
     }

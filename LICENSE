@@ -1,0 +1,16 @@
+Zone X — 禁航區繪製小工具
+Copyright (c) 2026 Roy C. All rights reserved.
+
+保留所有權利。本專案的程式碼、介面設計與文字內容，未經作者書面同意，
+不得複製、修改、散布或用於其他用途。
+All rights reserved. No part of this project (source code, interface design
+and text) may be copied, modified, distributed or used for any other purpose
+without the prior written permission of the author.
+
+聯絡 Contact: roysph1013@gmail.com
+
+第三方元件 Third-party components
+本專案包含的第三方元件依各自授權使用，不在上述保留範圍內，詳見 vendor/README.md：
+- Leaflet 1.9.4 — BSD-2-Clause（vendor/leaflet-1.9.4/LICENSE）
+- Leaflet.draw 1.0.4 — MIT
+- Zen Dots 字體 — SIL Open Font License 1.1（vendor/zen-dots/LICENSE）
