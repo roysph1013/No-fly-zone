@@ -232,8 +232,8 @@
             .btn-help { padding: 6px 12px; font-size: 13px; }
             .guide-section > summary { padding: 12px; }
             /* 更新重點、確認視窗在手機上維持置中的小視窗，不佔滿全螢幕 */
-            #whatsNewModal, #confirmModal { padding: 20px 16px; }
-            #whatsNewModal .modal-panel, #confirmModal .modal-panel { height: auto; max-height: 80dvh; border-radius: 12px; }
+            #whatsNewModal, #confirmModal, #contactModal { padding: 20px 16px; }
+            #contactModal .modal-panel, #whatsNewModal .modal-panel, #confirmModal .modal-panel { height: auto; max-height: 80dvh; border-radius: 12px; }
             /* 手機的提示列放在上方，避免被底部控制面板蓋住 */
             .app-toast { top: calc(12px + env(safe-area-inset-top)); bottom: auto; }
             .app-toast .app-toast-action { min-height: 36px; }
@@ -958,6 +958,8 @@
         /* 面板最下方的製作人與版權小字 */
         .app-credit-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px; margin: 14px 0 4px; }
         .app-credit-sep { font-size: 11px; color: #cbd5e0; }
+        .contact-mail { margin: 8px 0 10px; padding: 10px 12px; border-radius: 8px; background: #f7fafc; border: 1px solid #e2e8f0; font: bold 15px/1.4 ui-monospace, Menlo, Consolas, monospace; text-align: center; user-select: all; overflow-wrap: anywhere; }
+        html[data-ui^="zx"] .contact-mail { background: var(--zx-sunken); border-color: var(--zx-line); color: var(--zx-ink); }
         a.app-credit { text-decoration: none; }
         .app-credit { display: inline-flex; align-items: center; margin: 0; padding: 6px 10px; background: none; border: none; box-shadow: none; font-size: 11px; font-weight: normal; color: #a0aec0; cursor: pointer; }
         html[data-ui^="zx"] .app-credit { color: var(--zx-ink-3); }
@@ -1198,7 +1200,7 @@
     <div class="app-credit-row">
         <button type="button" class="app-credit" onclick="openAbout()">© 2026 Roy C・關於 Zone X</button>
         <span class="app-credit-sep" aria-hidden="true">|</span>
-        <a class="app-credit" id="contactDevLink" href="mailto:roysph1013@gmail.com" onclick="this.href = contactDevMailto()">聯絡開發者</a>
+        <a class="app-credit" id="contactDevLink" href="mailto:roysph1013@gmail.com" onclick="contactDev(this)">聯絡開發者</a>
     </div>
 
     <!-- Beta：固定在面板底部的操作列（繪製、飛行路徑、清空），KML 收進「⋯ 更多」 -->
@@ -1444,7 +1446,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v50；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v51；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1459,7 +1461,7 @@
                     <li>免責聲明：解析結果、圖資與航路點資料僅供參考，不是官方航行資料；使用前請對照原始航警或 NOTAM 確認。</li>
                     <li>第三方元件依各自授權使用：Leaflet（BSD-2-Clause）、Leaflet.draw（MIT）、Zen Dots 字體（SIL Open Font License 1.1）。</li>
                     <li>底圖版權屬於各自提供者：Google 地圖、Esri（Maxar、Earthstar Geographics）、OpenStreetMap 貢獻者。</li>
-                    <li>面板最下方的「© 2026 Roy C・關於 Zone X」小字，點一下也會打開這一節；旁邊的「聯絡開發者」會直接開啟郵件寫信給開發者（主旨會自動帶上目前版本號）。</li>
+                    <li>面板最下方的「© 2026 Roy C・關於 Zone X」小字，點一下也會打開這一節；旁邊的「聯絡開發者」會直接開啟郵件寫信給開發者，主旨會自動帶上目前版本號和你用的裝置（手機、平板或電腦）；如果裝置沒有設定郵件程式、點了沒反應，會跳出視窗顯示信箱，可以按「複製信箱」「複製主旨」自己寄信。</li>
                 </ul>
             </details>
         </div>
@@ -1579,6 +1581,25 @@
 <button id="shotExitBtn" class="shot-exit-btn" onclick="exitScreenshotMode()" hidden>← 返回</button>
 
 <!-- ===================== 網頁內的確認視窗（取代瀏覽器的系統確認框） ===================== -->
+<!-- 聯絡開發者：點了沒有開啟郵件程式時，改顯示信箱（信箱取自面板最下方「聯絡開發者」連結） -->
+<div id="contactModal" class="modal-overlay" hidden onclick="if (event.target === this) closeModal('contactModal')">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+        <div class="modal-header">
+            <h3 id="contactTitle">📮 聯絡開發者</h3>
+            <button class="modal-close" onclick="closeModal('contactModal')" aria-label="關閉">✕</button>
+        </div>
+        <div class="modal-body">
+            <p>沒有自動開啟郵件程式的話，請用你的信箱寄信到：</p>
+            <div class="contact-mail" id="contactMail"></div>
+            <p class="guide-note">主旨可以寫：<span id="contactSubject"></span></p>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn-secondary" onclick="copyTextToClipboard(contactSubjectText(), '已複製主旨')">複製主旨</button>
+            <button class="modal-btn-primary" onclick="copyTextToClipboard(devEmail(), '已複製信箱')">複製信箱</button>
+        </div>
+    </div>
+</div>
+
 <div id="confirmModal" class="modal-overlay" hidden onclick="if (event.target === this) closeConfirmDialog(false)">
     <div class="modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
         <div class="modal-header">
@@ -1623,10 +1644,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v50';
+    const APP_VERSION = 'v51';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v51', items: ['「聯絡開發者」點了沒開啟郵件程式時，會跳出開發者信箱，可以一鍵複製信箱和主旨；信件主旨會自動註明你用的是手機、平板還是電腦。'] },
         { version: 'v50', items: ['面板最下方「關於 Zone X」旁邊新增「聯絡開發者」，點一下就能寫信回報問題或建議。'] },
         { version: 'v49', items: ['使用說明的「3 步驟快速上手」補充：只想看形狀時，只貼幾行經緯度也可以。'] },
         { version: 'v48', items: ['只貼幾行經緯度也能直接畫：新增支援一行一點、只用空白分隔的寫法，例如「27 120.83」或「27 00 00 120 50 00」。'] },
@@ -5452,10 +5474,36 @@ ${coords}
         return parseInt(String(v || '').replace(/\D/g, ''), 10) || 0;
     }
 
-    // 聯絡開發者：開啟郵件，主旨帶上版本號，方便回報問題
-    function contactDevMailto() {
-        const subject = encodeURIComponent(`Zone X 意見回饋（${APP_VERSION}）`);
-        return `mailto:roysph1013@gmail.com?subject=${subject}`;
+    // 聯絡開發者：開啟郵件，主旨帶上版本號和裝置（手機／平板／電腦），方便回報問題
+    const CONTACT_LINK_HREF = document.getElementById('contactDevLink').getAttribute('href');   // 信箱只寫在連結上一處
+    function devEmail() { return CONTACT_LINK_HREF.replace(/^mailto:/, '').split('?')[0]; }
+    function devicePlatformLabel() {
+        const ua = navigator.userAgent || '';
+        const isIPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        if (isIPad || (/Android/.test(ua) && !/Mobile/.test(ua))) return '平板';
+        if (/iPhone|iPod|Android|Mobile/i.test(ua)) return '手機';
+        return '電腦';
+    }
+    function contactSubjectText() { return `Zone X 意見回饋（${APP_VERSION}・${devicePlatformLabel()}）`; }
+    function contactDevMailto() { return `mailto:${devEmail()}?subject=${encodeURIComponent(contactSubjectText())}`; }
+    // 點了以後 1.5 秒內畫面沒有切到郵件程式（沒失焦、沒切到背景），就當作沒反應，改顯示信箱
+    function contactDev(link) {
+        link.href = contactDevMailto();
+        let left = false;
+        const mark = () => { left = true; };
+        window.addEventListener('blur', mark, { once: true });
+        document.addEventListener('visibilitychange', mark, { once: true });
+        window.addEventListener('pagehide', mark, { once: true });
+        setTimeout(() => {
+            window.removeEventListener('blur', mark);
+            document.removeEventListener('visibilitychange', mark);
+            window.removeEventListener('pagehide', mark);
+            if (!left) {
+                document.getElementById('contactMail').textContent = devEmail();
+                document.getElementById('contactSubject').textContent = contactSubjectText();
+                openModal('contactModal');
+            }
+        }, 1500);
     }
 
     function openAbout() {
