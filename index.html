@@ -1260,6 +1260,7 @@
                     <li>中文：<code>北緯35度58分00秒、東經121度34分00秒</code></li>
                     <li>FAA／ICAO：<code>390000N1200000E</code>、<code>N390000.50E1200000.25</code></li>
                     <li>十進位：<code>30.5, 125.0</code></li>
+                    <li>只貼經緯度也可以：一行一個點，3 點以上會畫成多邊形、2 點畫成線。上面幾種寫法都行，也可以只用空白分隔，例如 <code>27 120.83</code>（十進位）、<code>27 00 00 120 50 00</code>（度 分 秒 度 分 秒）、<code>27 00 120 50</code>（度 分 度 分）。只有 1 個點無法畫成禁航區。</li>
                     <li>形狀：多邊形（幾點連線）、圓形（以…為中心、半徑…海里或公里；寫成「海浬」「海裡」「海哩」也可以）、扇形、兩點連線的航段管制。</li>
                     <li>不支援：只有航路點代號（例如 PANDI、NOBEN）、沒有經緯度的原文，請改貼經緯度。</li>
                 </ul>
@@ -1436,7 +1437,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v47；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v48；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1615,10 +1616,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v47';
+    const APP_VERSION = 'v48';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v48', items: ['只貼幾行經緯度也能直接畫：新增支援一行一點、只用空白分隔的寫法，例如「27 120.83」或「27 00 00 120 50 00」。'] },
         { version: 'v47', items: ['貼上別人已經整理好的簡報內容（不是航警原文）時，一樣能畫出禁航區，「複製簡報文字」會直接沿用原文，不會變成一堆 XX。'] },
         { version: 'v46', items: ['修正：座標前後各寫一次「點連線」的航警（例如「在以下四點連線設置管制區：…諸點連線範圍」），不會再被誤判成多個禁航區。', '簡報文字抓不到用途時，會改用原文「(初判：…)」裡寫的內容。'] },
         { version: 'v45', items: ['點標題旁的版本號，就能看到歷次所有的更新重點。'] },
@@ -3424,6 +3426,17 @@
         text = fixLetterOAsZero(text);
         // 「海裡」「海哩」是「海里」的常見錯字／異體，統一成「海里」才抓得到半徑單位
         text = text.replace(/海[裡哩]/g, '海里');
+        // 只貼了幾行純數字座標（一行一點，例如「27 120.83」「27 00 00 120 50 00」，沒有 N／E）：
+        // 用點位的簡易輸入規則逐行解析，2 點畫線、3 點以上畫多邊形
+        const plainLines = text.split(/\r?\n/).map(l => l.trim().replace(/^[（(]\d{1,2}[)）]\s*|^\d{1,2}、\s*/, '')).filter(Boolean);
+        if (plainLines.length >= 2 && plainLines.every(l => /^[-+\d.\s,，]+$/.test(l))) {
+            const parsed = plainLines.map(l => parseLatLonInput(l));
+            if (parsed.every(Boolean)) {
+                const points = parsed.map(q => ({ lat: q.lat, lon: q.lon }));
+                if (points.length === 2) return { type: 'line', points, radiusNM: 0, invalidCount: 0, hasSelfIntersection: false };
+                return { type: 'polygon', points, radiusNM: 0, invalidCount: 0, hasSelfIntersection: checkSelfIntersection(points) };
+            }
+        }
         // 先移除 ICAO NOTAM 的 Q) 行：這行內含壓縮座標格式（例如 3112N12342E011，省略秒、精度較低），
         // 如果不排除，可能會被座標擷取規則誤抓成主要座標，蓋掉 E) 行裡真正精確的座標。
         const textWithoutQLine = text.replace(/^\s*Q\)[^\r\n]*(\r?\n)?/im, '');
