@@ -955,6 +955,18 @@
             html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle { width: 44px !important; height: 44px !important; line-height: 44px !important; }
         }
 
+        /* 離線底圖 */
+        #map.offline-ocean { background: #cdd6e0; }
+        .ne-place { font: 12px/1.2 system-ui, "Microsoft JhengHei", sans-serif; color: #3a4350; white-space: nowrap; text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff; pointer-events: none; }
+        .ne-place i { display: inline-block; width: 5px; height: 5px; margin-right: 3px; border: 1px solid #56606c; border-radius: 50%; background: #fff; vertical-align: 1px; }
+        .offline-dl { border-top: 1px solid #ddd; margin-top: 6px; padding-top: 6px; display: grid; gap: 4px; }
+        .offline-dl-btn { min-height: 32px; padding: 4px 10px; border: 1px solid #cbd5e0; border-radius: 8px; background: #fff; color: #2d3748; font-size: 13px; font-weight: bold; cursor: pointer; text-align: left; box-shadow: none; }
+        .offline-dl-btn:disabled { opacity: 0.6; cursor: default; }
+        .offline-dl-status { font-size: 12px; color: #4a5568; min-height: 0; }
+        .offline-dl-status:empty { display: none; }
+        @media (max-width: 768px) { .offline-dl-btn { min-height: 40px; font-size: 14px; } }
+        #layerTogglePanel:not(.in-map) .offline-dl { display: none; }
+
         /* 面板最下方的製作人與版權小字 */
         .app-credit-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px; margin: 14px 0 4px; }
         .app-credit-sep { font-size: 11px; color: #cbd5e0; }
@@ -1140,6 +1152,11 @@
         <label class="switch-label gars-only">
             <input type="checkbox" id="garsRulerToggle" checked onchange="garsUpdateEdgeLabels()"> 顯示邊緣經緯度尺規
         </label>
+        <div class="offline-dl">
+            <div class="layer-toggle-title">離線地圖（試作）</div>
+            <button type="button" id="offlineMapBtn" class="offline-dl-btn" onclick="downloadOfflineMaps()">⬇️ 下載離線地圖</button>
+            <div class="offline-dl-status" id="offlineMapStatus"></div>
+        </div>
     </div>
 
     <div id="areaContainer"></div>
@@ -1333,6 +1350,7 @@
                 <ul>
                     <li>地圖右上角的工具列，由上到下是：圖層、📐 測量與標記、⛶ 截圖模式（GARS 模式沒有 📐）。</li>
                     <li>圖層：底圖預設是 Google 衛星圖，也可以改選「Esri 衛星圖（備用）」、OpenStreetMap 或「灰調電子地圖」（GARS 模式預設，灰色、看格線比較清楚）；Google 衛星圖載不出來時，會自動改用 Esri 並跳出提示。也可以開啟 Google 中文地名標籤，或 Esri 英文地名／國界標籤。</li>
+                    <li><b>離線地圖（試作）：</b>圖層選單最下面有「⬇️ 下載離線地圖（約 67 MB）」，建議連 Wi-Fi 下載一次，之後存在這台裝置上，沒有網路也能看地圖、打開網站（下載完會顯示「✅ 已下載」；按「🔄 重新下載」可以更新）。下載後底圖可以選「離線電子地圖（試作・臺海周邊）」：臺灣、金馬、澎湖、福建沿海，放大可以看到道路和中英文地名，範圍外是空白。另一個「離線簡易地圖（Natural Earth）」涵蓋整個東亞的陸地、海岸線、國界和主要城市，不用下載就能用（比較簡略）。網路斷線時會自動換成離線地圖並跳出提示（有下載用電子地圖，沒下載用簡易地圖）。目前是試作版，畫面細節可能和線上地圖不同。</li>
                     <li>圖層裡的「地圖顯示」：顯示禁航區尺寸（邊長標籤）、防空識別區 (ADIZ)、海峽中線（紅色細線，預設關閉）、發射場位置；GARS 模式另外多了「顯示 GARS 網格」「顯示邊緣經緯度尺規」。</li>
                     <li>滑鼠移到禁航區上會顯示「禁航區 #N」。</li>
                     <li>點地圖上畫好的禁航區會跳出小視窗：上方選座標格式（度-分、度分秒、十進位、NOTAM），下方列出這個禁航區的所有端點座標（幾個點就列幾組；圓形是圓心，扇形是圓心和弧線兩端），按「複製座標」一次複製全部（一行一組）；「隱藏禁航區」暫時把它從地圖上拿掉（要再顯示，按提示列的「取消隱藏」或卡片上的「🙈 隱藏」）；「隱藏尺寸標籤」只收起這個禁航區的邊長標籤，再點禁航區按「顯示尺寸標籤」就回來（重新整理網頁後會恢復顯示）。按「刪除這個禁航區」會連同卡片一起刪掉，可以按提示列的「復原」救回來。格式選擇會記在這台裝置上。GARS 模式時點禁航區則是顯示它涵蓋的 GARS 格。</li>
@@ -1346,7 +1364,7 @@
                 <ul>
                     <li><b>切換：</b>標題列和「說明」「外觀」同一排的小按鈕「禁航區｜GARS」可以切換功能，目前使用中的一邊會亮青藍色（手機收合面板時在標題列最右邊；說明和外觀要展開面板才看得到）。切到 GARS 時，禁航區的卡片和按鈕會先收起來，地圖上已畫好的禁航區仍會顯示（只是不能編輯），切回「禁航區」就恢復。每次打開網站都會先進入「禁航區」；網址後面加 <code>#gars</code> 可以直接打開 GARS。</li>
                     <li><b>GARS 碼怎麼看：</b>GARS 是把地圖切成格子的編碼，例如 <code>603KM39</code>：前 3 碼數字是經度帶、2 個字母是緯度帶（5 碼＝30 分的格子），第 6 碼 1–4 是四等分的象限（15 分），第 7 碼 1–9 是九宮格的鍵位（5 分，1 在左上、9 在右下）。</li>
-                    <li><b>地圖：</b>進入 GARS 時底圖會換成灰色電子地圖，自動開啟防空識別區和海峽中線，並自動隱藏禁航區的尺寸標籤（避免擋住格子，會跳出提示，幾秒後淡出；要看可以在圖層選單打開「顯示禁航區尺寸」）；切回禁航區時，底圖和這些開關都會回到原本的樣子。</li>
+                    <li><b>地圖：</b>進入 GARS 時底圖會換成灰色電子地圖，自動開啟防空識別區和海峽中線，並自動隱藏禁航區的尺寸標籤（避免擋住格子，會跳出提示，幾秒後淡出；要看可以在圖層選單打開「顯示禁航區尺寸」）；沒有網路時則改用離線地圖（見「地圖與圖層」）。切回禁航區時，底圖和這些開關都會回到原本的樣子。</li>
                     <li><b>查格子（不用點）：</b>地圖左上角會直接顯示 GARS 碼。手機看地圖正中央的半透明紅色十字，滑動地圖時左上角就顯示十字對到的格子；電腦滑鼠移到哪一格，左上角就顯示那一格（滑鼠離開地圖時改顯示地圖中心），在格子上點一下就直接複製那一格的編碼。GARS 碼下方用小字同時顯示十進位和度分秒（六十進位）座標。點一下左上角的 GARS 碼就能複製。地圖越放大，編碼越細（5 碼→6 碼→7 碼）。</li>
                     <li><b>搜尋：</b>輸入 GARS 碼（例如 <code>603KM39</code>）會框出那一格；輸入座標（例如 <code>23.5 121</code>、<code>2330N12100E</code>）會放一根圖釘。按「定位」或 Enter 鍵。點圖釘可以看到十進位、度分秒、NOTAM 寫法和 GARS 碼。</li>
                     <li><b>禁航區涵蓋的 GARS 格：</b>先在「禁航區」畫好禁航區，切到 GARS 後，面板會列出每個禁航區涵蓋幾格。「標出格子」會在地圖上用青藍色框出這些格子（再按一次隱藏），「複製」複製該禁航區的全部 GARS 碼，清單會自動合併成大格：某個 15' 象限的 9 個 5' 小格都涵蓋到，就寫成 1 個 6 碼；某個 30' 大格的 4 個象限都齊了，就寫成 1 個 5 碼（例如 603KM），範圍完全一樣、清單比較短，這也是實務上常見的寫法。最上面的「一鍵複製全部」會把所有禁航區涵蓋的格子合併成一份清單（重複的只算一次）一次複製；有兩個以上禁航區時，也可以按「按禁航區分行複製」，每個禁航區一行。在地圖上點禁航區也會跳出清單。只算目前顯示中的禁航區；範圍太大會自動改用較粗的格子。圓形用多邊形近似計算，邊緣格子可能略有出入。</li>
@@ -1437,7 +1455,7 @@
                     <li>手機打開網站時，歡迎卡上會有「📲 安裝成 App」，可以選「稍後再說」（3 天內不再提醒）或「不要再提醒」。</li>
                     <li>iPhone 注意：安裝後的 App 和 Safari 的專案資料是分開存的，不會互通；可以用專案的「匯出備份／匯入備份」搬過去。</li>
                     <li>App 改名或換圖示後，iPhone 要刪掉主畫面圖示再重新加入才會更新；Android 通常會自動更新。</li>
-                    <li>安裝後一樣會自動拿到最新版本；沒有網路時也能打開上次用過的畫面（但地圖底圖需要網路）。</li>
+                    <li>安裝後一樣會自動拿到最新版本；沒有網路時也能打開上次用過的畫面；線上底圖需要網路，想完全離線使用，請先在圖層選單「⬇️ 下載離線地圖」。</li>
                 </ul>
                 <button class="modal-btn-secondary" style="margin: 0 14px 10px;" onclick="closeModal('guideModal'); openInstallModal(true)">📲 查看我這台裝置的安裝方式</button>
             </details>
@@ -1446,9 +1464,10 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v51；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v52；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
+                    <li>離線電子地圖的資料來自 OpenStreetMap 貢獻者（ODbL 授權），經 OpenMapTiles／OpenFreeMap 處理；離線簡易地圖來自 Natural Earth（公有領域）。</li>
                 </ul>
             </details>
 
@@ -1459,7 +1478,7 @@
                     <li>聯絡：<a href="mailto:roysph1013@gmail.com">roysph1013@gmail.com</a>（問題回報、建議都歡迎）</li>
                     <li>版權：© 2026 Roy C，保留所有權利。本網站的程式碼、介面設計與文字內容，未經作者書面同意，不得複製、修改、散布或用於其他用途。</li>
                     <li>免責聲明：解析結果、圖資與航路點資料僅供參考，不是官方航行資料；使用前請對照原始航警或 NOTAM 確認。</li>
-                    <li>第三方元件依各自授權使用：Leaflet（BSD-2-Clause）、Leaflet.draw（MIT）、Zen Dots 字體（SIL Open Font License 1.1）。</li>
+                    <li>第三方元件依各自授權使用：Leaflet（BSD-2-Clause）、Leaflet.draw（MIT）、Zen Dots 字體（SIL Open Font License 1.1）、MapLibre GL JS（BSD-3-Clause）、maplibre-gl-leaflet（ISC）、PMTiles（BSD-3-Clause）、Noto Sans 字型（SIL Open Font License 1.1）。</li>
                     <li>底圖版權屬於各自提供者：Google 地圖、Esri（Maxar、Earthstar Geographics）、OpenStreetMap 貢獻者。</li>
                     <li>面板最下方的「© 2026 Roy C・關於 Zone X」小字，點一下也會打開這一節；旁邊的「聯絡開發者」會直接開啟郵件寫信給開發者，主旨會自動帶上目前版本號和你用的裝置（手機、平板或電腦）；如果裝置沒有設定郵件程式、點了沒反應，會跳出視窗顯示信箱，可以按「複製信箱」「複製主旨」自己寄信。</li>
                 </ul>
@@ -1644,10 +1663,15 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v51';
+    const APP_VERSION = 'v52';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v52', items: [
+            '試作：沒網路也能看地圖！地圖右上角圖層選單最下面有「⬇️ 下載離線地圖」（約 67 MB，建議連 Wi-Fi），下載一次就存在這台裝置上。',
+            '圖層新增「離線電子地圖（試作・臺海周邊）」：臺灣、金馬、福建沿海和澎湖，放大可以看到道路和中英文地名；以及「離線簡易地圖（Natural Earth）」：整個東亞的陸地、海岸線、國界和主要城市，不用下載就能用。',
+            '網路斷線時會自動換成離線地圖並跳出提示；GARS 模式沒網路時也會改用離線地圖。',
+        ] },
         { version: 'v51', items: ['「聯絡開發者」點了沒開啟郵件程式時，會跳出開發者信箱，可以一鍵複製信箱和主旨；信件主旨會自動註明你用的是手機、平板還是電腦。'] },
         { version: 'v50', items: ['面板最下方「關於 Zone X」旁邊新增「聯絡開發者」，點一下就能寫信回報問題或建議。'] },
         { version: 'v49', items: ['使用說明的「3 步驟快速上手」補充：只想看形狀時，只貼幾行經緯度也可以。'] },
@@ -1825,11 +1849,242 @@
     });
 
     // 設定底圖與疊加層選單
+    // ============================================================
+    // 離線底圖（試作）：
+    // 1. 離線簡易地圖（Natural Earth）：海陸、海岸線、國界、主要城市，檔案很小，網站內建
+    // 2. 離線電子地圖（OpenStreetMap）：臺海周邊向量地圖，第一次使用時下載一次存在裝置裡，之後沒網路也能看
+    // ============================================================
+    const OFFLINE_CACHE = 'zonex-offline-maps';
+    const OFFLINE_MAP = {
+        pmtiles: 'offline/taiwan-strait-z0-11.pmtiles',
+        style: 'offline/style-positron-offline.json',
+        ne: 'offline/ne-east-asia.geojson',
+        libs: ['vendor/maplibre-gl-4.7.1/maplibre-gl.css', 'vendor/maplibre-gl-4.7.1/maplibre-gl.js',
+               'vendor/pmtiles-3.2.1/pmtiles.js', 'vendor/maplibre-gl-leaflet-0.1.3/leaflet-maplibre-gl.js'],
+        sizeLabel: '約 67 MB'
+    };
+    const offlineBaseUrl = () => location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, '');
+
+    // --- 離線簡易地圖（Natural Earth，公眾領域） ---
+    map.createPane('offlineBasePane');
+    map.getPane('offlineBasePane').style.zIndex = 150;
+    const neRenderer = L.canvas({ pane: 'offlineBasePane', padding: 0.3 });
+    const neLayer = L.layerGroup();
+    let neLoaded = null;
+    function loadNaturalEarth() {
+        if (neLoaded) return neLoaded;
+        neLoaded = fetch(OFFLINE_MAP.ne).then(r => r.json()).then(fc => {
+            const place = [];
+            L.geoJSON(fc, {
+                filter: f => f.properties.k !== 'place',
+                style: f => f.properties.k === 'land'
+                    ? { renderer: neRenderer, pane: 'offlineBasePane', stroke: false, fillColor: '#f1f0ec', fillOpacity: 1, interactive: false }
+                    : f.properties.k === 'coast'
+                        ? { renderer: neRenderer, pane: 'offlineBasePane', color: '#8f98a3', weight: 0.8, fill: false, interactive: false }
+                        : { renderer: neRenderer, pane: 'offlineBasePane', color: '#9aa3ad', weight: 1, dashArray: '4,3', fill: false, interactive: false }
+            }).addTo(neLayer);
+            fc.features.filter(f => f.properties.k === 'place').forEach(f => {
+                const [x, y] = f.geometry.coordinates;
+                place.push({ r: f.properties.r, m: L.marker([y, x], { pane: 'offlineBasePane', interactive: false, keyboard: false,
+                    icon: L.divIcon({ className: 'ne-place', html: `<i></i>${escapeHtml(f.properties.n || '')}`, iconSize: null, iconAnchor: [3, 7] }) }) });
+            });
+            neLayer._places = place;
+            updateNePlaces();
+        }).catch(() => { neLoaded = null; showToast('離線簡易地圖載入失敗', null, null, 4000); });
+        return neLoaded;
+    }
+    // 城市名字依縮放顯示，避免擠成一團
+    function updateNePlaces() {
+        if (!neLayer._places || !map.hasLayer(neLayer)) return;
+        const z = map.getZoom(), maxRank = z <= 5 ? 1 : (z <= 6 ? 3 : (z <= 7 ? 5 : 6));
+        neLayer._places.forEach(p => {
+            const show = p.r <= maxRank;
+            if (show && !neLayer.hasLayer(p.m)) neLayer.addLayer(p.m);
+            else if (!show && neLayer.hasLayer(p.m)) neLayer.removeLayer(p.m);
+        });
+    }
+    const NE_ATTR = '<a href="https://www.naturalearthdata.com" target="_blank">Natural Earth</a>';
+    neLayer.on('add', () => { document.getElementById('map').classList.add('offline-ocean'); map.attributionControl.addAttribution(NE_ATTR); loadNaturalEarth(); });
+    neLayer.on('remove', () => { document.getElementById('map').classList.remove('offline-ocean'); map.attributionControl.removeAttribution(NE_ATTR); });
+    map.on('zoomend', updateNePlaces);
+
+    // --- 離線電子地圖（OpenStreetMap 向量圖，MapLibre 繪製） ---
+    function loadScriptOrCss(src) {
+        return new Promise((resolve, reject) => {
+            if (document.querySelector(`[data-offline-lib="${src}"]`)) return resolve();
+            const el = src.endsWith('.css') ? document.createElement('link') : document.createElement('script');
+            el.dataset.offlineLib = src;
+            if (src.endsWith('.css')) { el.rel = 'stylesheet'; el.href = src; } else { el.src = src; el.async = false; }
+            el.onload = () => resolve(); el.onerror = () => reject(new Error('load ' + src));
+            document.head.appendChild(el);
+        });
+    }
+    const OFFLINE_GLYPH_RANGES = ['0-255', '256-511', '8192-8447', '8448-8703'];
+    let offlineLibsReady = null;
+    function loadOfflineLibs() {
+        if (!offlineLibsReady) {
+            offlineLibsReady = OFFLINE_MAP.libs.reduce((p, src) => p.then(() => loadScriptOrCss(src)), Promise.resolve())
+                .then(() => {
+                    const protocol = new pmtiles.Protocol();
+                    maplibregl.addProtocol('pmtiles', protocol.tile);
+                    // 字型檔：離線包只帶常用字元範圍；缺的範圍回傳空字型，
+                    // 否則 MapLibre 會整塊地圖都不畫（例如有全形標點的地名）
+                    maplibregl.addProtocol('zxglyph', async (params, abortController) => {
+                        const m = params.url.match(/^zxglyph:\/\/(.+)\/(\d+-\d+)$/);
+                        if (m && OFFLINE_GLYPH_RANGES.includes(m[2])) {
+                            const url = `offline/fonts/${encodeURIComponent(decodeURIComponent(m[1]))}/${m[2]}.pbf`;
+                            try {
+                                const res = await fetch(url, { signal: abortController.signal });
+                                if (res.ok) return { data: await res.arrayBuffer() };
+                            } catch (e) { if (abortController.signal.aborted) throw e; }
+                        }
+                        return { data: new ArrayBuffer(0) };
+                    });
+                    return protocol;
+                })
+                .catch(e => { offlineLibsReady = null; throw e; });
+        }
+        return offlineLibsReady;
+    }
+
+    // 下載整個離線地圖檔（顯示進度），存進裝置的快取
+    async function fetchWithProgress(url, onProgress) {
+        const res = await fetch(url, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const total = +res.headers.get('content-length') || 0;
+        if (!res.body || !total) return res.blob();
+        const reader = res.body.getReader(), chunks = [];
+        let got = 0;
+        for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(value); got += value.length;
+            onProgress(got / total);
+        }
+        return new Blob(chunks);
+    }
+
+    async function offlineMapBlob(allowDownload) {
+        try {
+            const cache = await caches.open(OFFLINE_CACHE);
+            const hit = await cache.match(OFFLINE_MAP.pmtiles);
+            if (hit) return hit.blob();
+            if (!allowDownload) return null;
+            const blob = await fetchWithProgress(OFFLINE_MAP.pmtiles, f => setOfflineStatus(`下載中… ${Math.round(f * 100)}%`));
+            await cache.put(OFFLINE_MAP.pmtiles, new Response(blob, { headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(blob.size) } }));
+            return blob;
+        } catch (e) {
+            if (!allowDownload) return null;
+            // 沒有快取功能（例如私密瀏覽）時，直接下載來用
+            return fetchWithProgress(OFFLINE_MAP.pmtiles, f => setOfflineStatus(`下載中… ${Math.round(f * 100)}%`));
+        }
+    }
+
+    let offlineGlLayer = null;
+    let offlineStyleCache = null;
+    async function buildOfflineGlLayer() {
+        if (offlineStyleCache) return L.maplibreGL({ style: JSON.parse(JSON.stringify(offlineStyleCache)), pane: 'tilePane' });
+        const protocol = await loadOfflineLibs();
+        const blob = await offlineMapBlob(true);
+        if (!blob) throw new Error('no map');
+        const key = 'zonex-offline-map.pmtiles';
+        if (!protocol.tiles.has(key)) protocol.add(new pmtiles.PMTiles(new pmtiles.FileSource(new File([blob], key))));
+        const style = await (await fetch(OFFLINE_MAP.style)).json();
+        Object.values(style.sources).forEach(src => { if (src.type === 'vector') { delete src.url; src.url = 'pmtiles://' + key; } });
+        style.glyphs = 'zxglyph://{fontstack}/{range}';
+        delete style.sprite;
+        offlineStyleCache = JSON.parse(JSON.stringify(style));
+        refreshOfflineStatus();
+        return L.maplibreGL({ style, pane: 'tilePane' });
+    }
+
+    // 圖層選單裡的「離線電子地圖」：選了才載入（第一次會下載地圖檔）
+    const OFFLINE_VEC_ATTR = '© <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> © <a href="https://openmaptiles.org" target="_blank">OpenMapTiles</a> 資料 © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> 貢獻者';
+    const OfflineVectorLayer = L.Layer.extend({
+        onAdd(m) {
+            this._wanted = true;
+            m.attributionControl.addAttribution(OFFLINE_VEC_ATTR);
+            // 每次加入都建立新的 MapLibre 圖層（移除後的舊圖層不能重複使用）
+            if (!offlineStyleCache) setOfflineStatus('載入中…');
+            buildOfflineGlLayer().then(gl => {
+                if (!this._wanted) return;
+                if (offlineGlLayer && m.hasLayer(offlineGlLayer)) m.removeLayer(offlineGlLayer);
+                offlineGlLayer = gl;
+                gl.addTo(m);
+            }).catch(() => {
+                setOfflineStatus('');
+                showToast(navigator.onLine ? '離線電子地圖載入失敗，請稍後再試' : '這台裝置還沒下載離線電子地圖，先改用離線簡易地圖', null, null, 5000);
+                if (this._wanted) { m.removeLayer(this); neLayer.addTo(m); }
+            });
+        },
+        onRemove(m) { this._wanted = false; m.attributionControl.removeAttribution(OFFLINE_VEC_ATTR); if (offlineGlLayer && m.hasLayer(offlineGlLayer)) m.removeLayer(offlineGlLayer); offlineGlLayer = null; }
+    });
+    const offlineVectorLayer = new OfflineVectorLayer();
+
+    // --- 「下載離線地圖」：把離線電子地圖和需要的程式、字型一次存進裝置 ---
+    let offlineMapReady = false;   // 這台裝置是否已下載離線電子地圖（同步判斷用）
+    function setOfflineStatus(text) { const el = document.getElementById('offlineMapStatus'); if (el) el.textContent = text; }
+    async function isOfflineMapDownloaded() {
+        try { return !!(await (await caches.open(OFFLINE_CACHE)).match(OFFLINE_MAP.pmtiles)); } catch (e) { return false; }
+    }
+    async function refreshOfflineStatus() {
+        const ok = await isOfflineMapDownloaded();
+        offlineMapReady = ok;
+        const btn = document.getElementById('offlineMapBtn');
+        if (btn) btn.textContent = ok ? '🔄 重新下載離線地圖' : `⬇️ 下載離線地圖（${OFFLINE_MAP.sizeLabel}）`;
+        setOfflineStatus(ok ? '✅ 已下載，沒網路時也能用' : '');
+        return ok;
+    }
+    async function downloadOfflineMaps() {
+        if (!navigator.onLine) { showToast('目前沒有網路，等有網路時再下載', null, null, 4000); return; }
+        const btn = document.getElementById('offlineMapBtn');
+        btn.disabled = true;
+        try {
+            if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+            const cache = await caches.open(OFFLINE_CACHE);
+            await cache.delete(OFFLINE_MAP.pmtiles);
+            setOfflineStatus('下載程式與字型…');
+            const style = await (await fetch(OFFLINE_MAP.style, { cache: 'no-cache' })).json();
+            const fonts = new Set();
+            (style.layers || []).forEach(l => { const f = l.layout && l.layout['text-font']; if (Array.isArray(f) && f.every(x => typeof x === 'string')) fonts.add(f.join(',')); });
+            const glyphUrls = [...fonts].flatMap(f => OFFLINE_GLYPH_RANGES.map(r => `offline/fonts/${encodeURIComponent(f)}/${r}.pbf`));
+            // 網站本身（網頁、程式庫、字型、圖示）也一起存，確保第一次下載後就能完全離線打開
+            const appShell = [...document.querySelectorAll('script[src], link[href]')]
+                .map(el => el.getAttribute('src') || el.getAttribute('href'))
+                .filter(u => u && !/^(https?:|mailto:|data:|#)/.test(u));
+            const leafletImgs = ['layers.png', 'layers-2x.png', 'marker-icon.png', 'marker-icon-2x.png', 'marker-shadow.png'].map(f => 'vendor/leaflet-1.9.4/images/' + f)
+                .concat(['spritesheet.png', 'spritesheet-2x.png', 'spritesheet.svg'].map(f => 'vendor/leaflet-draw-1.0.4/images/' + f));
+            const small = [...new Set(['./', 'index.html', 'manifest.json', 'sw.js', 'waypoints-cn.json', 'vendor/zen-dots/zen-dots-latin-400-normal.woff2',
+                'icons/icon-192.png?v=2', 'icons/logo-globe-light.png', ...appShell, ...leafletImgs, OFFLINE_MAP.style, OFFLINE_MAP.ne, ...OFFLINE_MAP.libs, ...glyphUrls])];
+            for (const u of small) { try { await cache.add(new Request(u, { cache: 'no-cache' })); } catch (e) {} }
+            await offlineMapBlob(true);
+            await refreshOfflineStatus();
+            showToast('離線地圖下載完成。沒網路時，在圖層選單選「離線電子地圖」就能看', null, null, 5000);
+        } catch (e) {
+            setOfflineStatus('');
+            showToast('下載失敗，請確認網路後再試一次', null, null, 5000);
+        } finally { btn.disabled = false; }
+    }
+
+    // 沒網路時：已下載過離線地圖，就自動換成離線電子地圖；沒下載過就用離線簡易地圖
+    async function switchToOfflineBase(reason) {
+        if (typeof appMode !== 'undefined' && appMode === 'gars') return;   // GARS 模式在切換時另外處理
+        const downloaded = await isOfflineMapDownloaded();
+        const target = downloaded ? offlineVectorLayer : neLayer;
+        if (map.hasLayer(target)) return;
+        Object.values(baseMaps).forEach(l => { if (map.hasLayer(l)) map.removeLayer(l); });
+        target.addTo(map);
+        showToast(reason + (downloaded ? '，已改用離線電子地圖' : '，已改用離線簡易地圖（下載離線地圖後可以看得更細）'), null, null, 5000);
+    }
+    window.addEventListener('offline', () => switchToOfflineBase('網路已中斷'));
+
     const baseMaps = {
         "Google 衛星圖（預設）": googleSatLayer,
         "Esri 衛星圖（備用）": esriSatLayer,
         "OpenStreetMap": osmStandard,
-        "灰調電子地圖（GARS 預設）": garsGrayLayer
+        "灰調電子地圖（GARS 預設）": garsGrayLayer,
+        "離線電子地圖（試作・臺海周邊）": offlineVectorLayer,
+        "離線簡易地圖（Natural Earth）": neLayer
     };
 
     const overlayMaps = {
@@ -2585,6 +2840,7 @@
         if (getUiTheme() !== 'classic') {
             showWelcomeCard();
             applyAppMode(getInitialAppMode());
+            refreshOfflineStatus().then(() => { if (!navigator.onLine) switchToOfflineBase('目前沒有網路'); });
         } else {
             initProjects();
             showStartupNotes();
@@ -6936,8 +7192,10 @@ ${coords}
 
         // 底圖換成灰調電子地圖，記下原本的底圖
         garsSaved.base = currentBaseLayer();
-        Object.values(baseMaps).forEach(l => { if (l !== garsGrayLayer && map.hasLayer(l)) map.removeLayer(l); });
-        if (!map.hasLayer(garsGrayLayer)) garsGrayLayer.addTo(map);
+        // 沒網路時灰調電子地圖載不出來，改用離線地圖
+        const garsBase = navigator.onLine ? garsGrayLayer : (offlineMapReady ? offlineVectorLayer : neLayer);
+        Object.values(baseMaps).forEach(l => { if (l !== garsBase && map.hasLayer(l)) map.removeLayer(l); });
+        if (!map.hasLayer(garsBase)) garsBase.addTo(map);
 
         // ADIZ 與海峽中線自動開啟，記下原本的開關狀態
         const adiz = document.getElementById('toggleADIZ'), median = document.getElementById('toggleMedian');
