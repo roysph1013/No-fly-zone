@@ -15,4 +15,4 @@
 - `taiwan-strait-z0-11.pmtiles`：OpenStreetMap 資料 © OpenStreetMap 貢獻者（ODbL 1.0），經 OpenMapTiles／OpenFreeMap 產製。
 - `style-positron-offline.json`：OpenFreeMap Positron 樣式（BSD-3-Clause）。
 - `fonts/`：Noto Sans 字型（SIL Open Font License 1.1）。
-- `ne-east-asia.geojson`：Natural Earth 10m 資料（公有領域），裁切到東亞並簡化。
+- `ne/*.json`：Natural Earth 10m 資料（公有領域），裁切到中國全境＋臺灣＋南海（東經 73–136、北緯 3–54）並簡化，地名用 OpenCC 轉成繁體。產生方式見 `tools/natural-earth/`。
