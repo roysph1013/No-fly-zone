@@ -42,7 +42,6 @@ bathy=[]
 for k in ['K_200','J_1000','I_2000','H_3000','G_4000','F_5000','E_6000','D_7000','C_8000','B_9000','A_10000']:
     bathy.append({'d': int(k.split('_')[1]), 'p': polys(L('ne_10m_bathymetry_'+k), 0.02)})
 save('bathy', {'bands': bathy})
-save('reefs', {'lines': lines(L('ne_10m_reefs'), 0.004)})
 pts=[]
 for f in L('ne_10m_ports')['features']:
     p=f['properties']; c=pt(f)
@@ -55,7 +54,6 @@ for f in L('ne_10m_admin_1_states_provinces')['features']:
     c=[p.get('longitude'), p.get('latitude')] if p.get('longitude') is not None else pt(f)
     if c and inb(c) and zh(p): a1.append(lab(c, zh(p), max(5, num(p.get('min_label'),6)-1)))
 save('admin1', {'lines': lines(L('ne_10m_admin_1_states_provinces_lines'), 0.01), 'labels': a1})
-save('urban', {'polys': polys(L('ne_10m_urban_areas'), 0.005)})
 ap=[]
 for f in L('ne_10m_airports')['features']:
     p=f['properties']; c=pt(f)
@@ -69,23 +67,6 @@ for f in lk['features']:
     p=f['properties']; c=pt(f)
     if c and p.get('name'): ll.append(lab(c, zh(p), max(6, num(p.get('min_label'),7))))
 save('lakes', {'polys': polys(lk, 0.005), 'labels': ll})
-rg=[]
-for f in L('ne_10m_geography_regions_points')['features']:
-    p=f['properties']; c=pt(f)
-    if c and zh(p): rg.append(lab(c, zh(p), max(5, num(p.get('min_zoom'),6))))
-for f in L('ne_10m_geography_regions_polys')['features']:
-    p=f['properties']; c=pt(f)
-    if c and zh(p): rg.append(lab(c, zh(p), max(4, num(p.get('MIN_LABEL'),5))))
-save('regions', {'labels': rg})
-pk=[]
-for f in L('ne_10m_geography_regions_elevation_points')['features']:
-    p=f['properties']; c=pt(f)
-    if c: pk.append(lab(c, zh(p) or '', max(6, num(p.get('min_zoom'),7)), int(num(p.get('elevation'),0))))
-save('peaks', {'labels': pk})
-# 交通
-save('roads', {'major': lines(L('ne_10m_roads'), 0.01, lambda p: p.get('type')=='Major Highway' and num(p.get('scalerank'),10)<=7),
-               'minor': lines(L('ne_10m_roads'), 0.01, lambda p: p.get('type')!='Major Highway' and num(p.get('scalerank'),10)<=6)})
-save('rail', {'lines': lines(L('ne_10m_railroads'), 0.01, lambda p: num(p.get('scalerank'),10)<=8)})
 tot=0
 for k,v in sizes.items(): print(f'{k:10s} {v/1024:8.0f} KB'); tot+=v
 print('total', round(tot/1024/1024,2),'MB')

@@ -16,4 +16,3 @@
 - `style-positron-offline.json`：OpenFreeMap Positron 樣式（BSD-3-Clause）。
 - `fonts/`：Noto Sans 字型（SIL Open Font License 1.1）。
 - `ne/*.json`：Natural Earth 10m 資料（公有領域），裁切到中國全境＋臺灣＋南海（東經 73–136、北緯 3–54）並簡化，地名用 OpenCC 轉成繁體。產生方式見 `tools/natural-earth/`。
-- `ne/terrain-shade.jpg`、`ne/terrain-color.jpg`：Natural Earth 10m 地形陰影圖與彩色地形圖（公有領域），同一範圍、轉成 Web Mercator，說明見 `ne/terrain-README.md`，產生方式見 `tools/natural-earth/terrain_build.py`。
