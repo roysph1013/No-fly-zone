@@ -1436,7 +1436,7 @@
                     <li><b>選日期：</b>在「起」「迄」選日期，地圖會框出這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
                     <li><b>顏色：</b>紅色框＝進行中、紫色框＝還沒開始、灰色框＝已結束，畫法跟你自己的禁航區一樣。共享的禁航區畫在你自己的禁航區下面，不會擋到你自己的。</li>
                     <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）；按「＋ 卡片」把它的原文加進你的禁航區卡片並畫出來。標著「你畫的」是你自己分享出去的。</li>
-                    <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出小視窗，可以按「加入我的禁航區卡片」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。</li>
+                    <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出小視窗，可以按「加入我的禁航區卡片」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形的半徑（預設不勾，你的選擇會記住；共享的標籤不能拖曳或刪除，扇形不標）。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
                     <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆。沒有網路時會先記著，連上網路再自動上傳。</li>
                     <li><b>更新：</b>面板打開或共享的框顯示在地圖上時，每 5 分鐘自動更新一次，也可以按面板右上角的 ↻ 立刻更新。沒有網路時會顯示上次下載的資料。</li>
@@ -1737,6 +1737,7 @@
         <button type="button" class="shared-today-btn" data-q="0,6" onclick="sharedQuickRange(0, 6)">未來 7 天</button>
     </div>
     <label class="shared-show"><input type="checkbox" id="sharedShowToggle" onchange="sharedSetShow(this.checked)"> 在地圖上顯示</label>
+    <label class="shared-show"><input type="checkbox" id="sharedLabelToggle" onchange="sharedSetLabels(this.checked)"> 顯示邊長／半徑</label>
     <div id="sharedStatus" class="shared-status"></div>
     <ul id="sharedList" class="shared-list"></ul>
     <div class="shared-foot">你畫出的禁航區會自動分享給所有使用者。</div>
@@ -1781,6 +1782,7 @@
             '你成功畫出、而且時間完整的禁航區，會自動分享給所有人；同一個禁航區只會存一筆。',
             '已經結束的禁航區在「今天」不會顯示，資料保留 30 天，期間選過去的日期還查得到。',
             '清單上按「＋ 卡片」可以把別人畫的禁航區原文直接加進你的卡片。',
+            '面板裡可以勾「顯示邊長／半徑」，像自己的禁航區一樣標出每邊幾浬和圓形半徑。',
         ] },
         { version: 'v56', items: [
             '新底圖「Natural Earth 圖臺（離線可用）」：中國全境、臺灣和南海的簡化地圖，沒網路也能看。',
@@ -6270,6 +6272,34 @@ ${coords}
     map.getPane('sharedPane').style.zIndex = 390;      // 在自己的禁航區（400）下面，不會擋到點自己的禁航區
     const sharedRenderer = L.svg({ pane: 'sharedPane' });
     const sharedLayer = L.layerGroup();
+    const SHARED_LABEL_KEY = 'nofly-shared-labels';
+    let sharedShowLabels = !!sharedLoad(SHARED_LABEL_KEY, false);   // 共享禁航區的邊長／半徑標籤，預設不顯示
+
+    // 跟自己的禁航區一樣的邊長／半徑標籤，但不能拖曳、點了也沒反應（共享的不能編輯）
+    function sharedSizeLabels(z) {
+        const mk = (lat, lon, text) => L.marker([lat, lon], { icon: buildDistLabelIcon(text, DEFAULT_LABEL_FONT_SIZE), interactive: false, keyboard: false });
+        if (z.geom.c) return [mk(z.geom.c[0] + (z.geom.r / 60) * 1.05, z.geom.c[1], `${z.geom.r}浬 (半徑)`)];
+        if (z.type === 'sector') return [];      // 扇形只存了外框座標，沒有半徑資料
+        const pts = z.geom.p.map(p => ({ lat: p[0], lon: p[1] }));
+        const out = [];
+        if (z.type === 'line') {
+            for (let i = 0; i < pts.length - 1; i++)
+                out.push(mk((pts[i].lat + pts[i + 1].lat) / 2, (pts[i].lon + pts[i + 1].lon) / 2, `${calculateDistanceNM(pts[i].lat, pts[i].lon, pts[i + 1].lat, pts[i + 1].lon)}浬`));
+            return out;
+        }
+        const center = computeBoundingBoxCenter(pts);
+        pts.forEach((p1, i) => {
+            const p2 = pts[(i + 1) % pts.length];
+            const pos = computeEdgeLabelPosition(p1, p2, center);
+            out.push(mk(pos.lat, pos.lon, `${calculateDistanceNM(p1.lat, p1.lon, p2.lat, p2.lon)}浬`));
+        });
+        return out;
+    }
+    function sharedSetLabels(on) {
+        sharedShowLabels = !!on;
+        sharedSave(SHARED_LABEL_KEY, sharedShowLabels);
+        sharedRender();
+    }
 
     (function () {
         const c = sharedLoad(SHARED_CACHE_KEY, null);
@@ -6349,6 +6379,7 @@ ${coords}
             layer.bindPopup(() => sharedPopupHtml(z), { maxWidth: 280, className: 'shared-popup' });
             layer._sharedId = z.id;
             sharedLayer.addLayer(layer);
+            if (sharedShowLabels) sharedSizeLabels(z).forEach(m => sharedLayer.addLayer(m));
         });
         if (sharedShowOnMap && !map.hasLayer(sharedLayer)) sharedLayer.addTo(map);
         if (!sharedShowOnMap && map.hasLayer(sharedLayer)) map.removeLayer(sharedLayer);
@@ -6385,6 +6416,7 @@ ${coords}
             b.classList.toggle('on', range.from === sharedAddDays(today, a) && range.to === sharedAddDays(today, c));
         });
         document.getElementById('sharedShowToggle').checked = sharedShowOnMap;
+        document.getElementById('sharedLabelToggle').checked = sharedShowLabels;
 
         const status = document.getElementById('sharedStatus');
         const listEl = document.getElementById('sharedList');
