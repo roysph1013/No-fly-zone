@@ -1432,14 +1432,14 @@
             <details class="guide-section">
                 <summary>🌐 共享禁航區</summary>
                 <ul>
-                    <li><b>是什麼：</b>所有使用者成功畫出的禁航區都會集中在一起，大家都看得到。按地圖右上角工具列最下面的地球按鈕打開「共享禁航區」面板，再按一次或按 ✕ 關閉（電腦版面板在工具列左邊；手機版在地圖上方）。</li>
-                    <li><b>選日期：</b>在「起」「迄」選日期，地圖會用虛線框顯示這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
-                    <li><b>顏色：</b>紅色虛線＝進行中、紫色虛線＝還沒開始、灰色虛線＝已結束。共享的禁航區畫在你自己的禁航區下面，不會擋到你自己的。</li>
+                    <li><b>是什麼：</b>所有使用者成功畫出的禁航區都會集中在一起，大家都看得到。按地圖右上角工具列最下面的地球按鈕打開「共享禁航區」面板，再按一次或按 ✕ 關閉（電腦版面板在工具列左邊；手機版在地圖上方）。每次打開網站時，共享的禁航區預設不顯示，按了地球按鈕才會出現。</li>
+                    <li><b>選日期：</b>在「起」「迄」選日期，地圖會框出這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
+                    <li><b>顏色：</b>紅色框＝進行中、紫色框＝還沒開始、灰色框＝已結束，畫法跟你自己的禁航區一樣。共享的禁航區畫在你自己的禁航區下面，不會擋到你自己的。</li>
                     <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）；按「＋ 卡片」把它的原文加進你的禁航區卡片並畫出來。標著「你畫的」是你自己分享出去的。</li>
-                    <li><b>地圖上：</b>滑鼠移到虛線框上會顯示「共享：標題」；點一下會跳出小視窗，可以按「加入我的禁航區卡片」。取消勾選「在地圖上顯示（虛線框）」就把虛線框全部收起來，關掉面板後虛線框仍會留在地圖上。</li>
+                    <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出小視窗，可以按「加入我的禁航區卡片」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
                     <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆。沒有網路時會先記著，連上網路再自動上傳。</li>
-                    <li><b>更新：</b>面板打開或虛線框顯示時，每 5 分鐘自動更新一次，也可以按面板右上角的 ↻ 立刻更新。沒有網路時會顯示上次下載的資料。</li>
+                    <li><b>更新：</b>面板打開或共享的框顯示在地圖上時，每 5 分鐘自動更新一次，也可以按面板右上角的 ↻ 立刻更新。沒有網路時會顯示上次下載的資料。</li>
                 </ul>
             </details>
 
@@ -1473,7 +1473,7 @@
                 <ul>
                     <li>按地圖右上角的 ⛶，控制面板和地圖上的按鈕全部收起來，只留地圖和禁航區，直接截圖貼到簡報。</li>
                     <li>離開：按左上角的「← 返回」，或電腦按 Esc。「返回」幾秒後會自動淡出，碰一下畫面就會再出現。</li>
-                    <li>「共享禁航區」面板也會收起來，但地圖上的共享虛線框會保留；不想讓它出現在截圖裡，先在面板取消勾選「在地圖上顯示」。</li>
+                    <li>「共享禁航區」面板也會收起來，但地圖上共享的框會保留；不想讓它出現在截圖裡，先在面板取消勾選「在地圖上顯示」。</li>
                     <li>在 GARS 模式也可以用：左上角的 GARS 碼、中央十字和邊緣經緯度刻度會收起來，GARS 網格和禁航區保留在地圖上。</li>
                 </ul>
             </details>
@@ -1736,7 +1736,7 @@
         <button type="button" class="shared-today-btn" data-q="1,1" onclick="sharedQuickRange(1, 1)">明天</button>
         <button type="button" class="shared-today-btn" data-q="0,6" onclick="sharedQuickRange(0, 6)">未來 7 天</button>
     </div>
-    <label class="shared-show"><input type="checkbox" id="sharedShowToggle" onchange="sharedSetShow(this.checked)"> 在地圖上顯示（虛線框）</label>
+    <label class="shared-show"><input type="checkbox" id="sharedShowToggle" onchange="sharedSetShow(this.checked)"> 在地圖上顯示</label>
     <div id="sharedStatus" class="shared-status"></div>
     <ul id="sharedList" class="shared-list"></ul>
     <div class="shared-foot">你畫出的禁航區會自動分享給所有使用者。</div>
@@ -1777,7 +1777,7 @@
     const CHANGELOG = [
         { version: 'v57', items: [
             '新功能「共享禁航區」：地圖右上角新增地球按鈕，可以看到所有使用者畫過的禁航區。',
-            '選「起」「迄」日期（或按「今天」「明天」「未來 7 天」），地圖會用虛線框顯示這段期間有管制的禁航區，並標示進行中、未開始、已結束。',
+            '選「起」「迄」日期（或按「今天」「明天」「未來 7 天」），地圖會框出這段期間有管制的禁航區，並標示進行中、未開始、已結束。',
             '你成功畫出、而且時間完整的禁航區，會自動分享給所有人；同一個禁航區只會存一筆。',
             '已經結束的禁航區在「今天」不會顯示，資料保留 30 天，期間選過去的日期還查得到。',
             '清單上按「＋ 卡片」可以把別人畫的禁航區原文直接加進你的卡片。',
@@ -6135,7 +6135,6 @@ ${coords}
     const SHARED_SENT_KEY = 'nofly-shared-sent';      // 已上傳過的禁航區 id → 結束時間（避免重複上傳）
     const SHARED_QUEUE_KEY = 'nofly-shared-queue';    // 還沒成功上傳的（離線時先排隊）
     const SHARED_CACHE_KEY = 'nofly-shared-cache';    // 上次下載的共享清單（離線時也看得到）
-    const SHARED_SHOW_KEY = 'nofly-shared-show';
     const SHARED_TZ_MS = 8 * 3600e3;                   // 臺灣時間 UTC+8
     const SHARED_STATUS = {
         active: { text: '進行中', color: '#e11d48' },
@@ -6264,7 +6263,7 @@ ${coords}
     let sharedFetchedAt = 0;
     let sharedLoading = false;
     let sharedError = '';
-    let sharedShowOnMap = !!sharedLoad(SHARED_SHOW_KEY, false);
+    let sharedShowOnMap = false;          // 每次打開網站都先不顯示，按地球按鈕才出現
     let sharedRange = null;               // { from, to }：'YYYY-MM-DD'（臺灣時間）；null＝今天
     let sharedRefreshTimer = null;
     map.createPane('sharedPane');
@@ -6341,7 +6340,7 @@ ${coords}
         list.forEach(z => {
             const st = sharedStatus(z, now);
             const color = SHARED_STATUS[st].color;
-            const style = { renderer: sharedRenderer, pane: 'sharedPane', color, weight: 2, dashArray: '6 5', fillColor: color, fillOpacity: st === 'ended' ? 0.06 : 0.14 };
+            const style = { renderer: sharedRenderer, pane: 'sharedPane', color, weight: 3, fillColor: color, fillOpacity: 0.4 };   // 跟自己畫的禁航區一樣的畫法，只用顏色區分狀態
             let layer;
             if (z.geom.c) layer = L.circle(z.geom.c, Object.assign({ radius: z.geom.r * 1852 }, style));
             else if (z.type === 'line') layer = L.polyline(z.geom.p, style);
@@ -6425,7 +6424,7 @@ ${coords}
     function openSharedPanel() {
         const panel = document.getElementById('sharedPanel');
         panel.hidden = false;
-        if (!sharedShowOnMap) { sharedShowOnMap = true; sharedSave(SHARED_SHOW_KEY, true); }
+        if (!sharedShowOnMap) { sharedShowOnMap = true; }
         sharedRender();
         if (Date.now() - sharedFetchedAt > 60e3 || sharedError) sharedRefresh();
         sharedStartAutoRefresh();
@@ -6439,7 +6438,6 @@ ${coords}
     }
     function sharedSetShow(on) {
         sharedShowOnMap = !!on;
-        sharedSave(SHARED_SHOW_KEY, sharedShowOnMap);
         sharedRender();
         sharedStartAutoRefresh();
     }
@@ -6453,7 +6451,7 @@ ${coords}
         let f = ok(from) ? from : cur.from, t = ok(to) ? to : cur.to;
         if (f > t) { if (ok(from)) t = f; else f = t; }
         sharedRange = { from: f, to: t };
-        if (!sharedShowOnMap) { sharedShowOnMap = true; sharedSave(SHARED_SHOW_KEY, true); }
+        if (!sharedShowOnMap) { sharedShowOnMap = true; }
         sharedRender();
         const list = sharedZonesForRange(sharedRange);
         if (list.length) sharedFitAll(list);
