@@ -1153,7 +1153,7 @@
         .shared-tag-upcoming { background: #7c3aed; }
         .shared-tag-ended { background: #718096; }
         .shared-time-icon { background: none; border: none; }
-        .shared-time-lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, 20px); white-space: nowrap; color: #fff; font-size: 12px; font-weight: bold; line-height: 1.3; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); pointer-events: none; }
+        .shared-time-lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, 20px); white-space: nowrap; color: #fff; font-size: 12px; font-weight: bold; line-height: 1.3; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); cursor: move; }
         .shared-pop { font-size: 13px; line-height: 1.5; min-width: 180px; text-align: left; }
         .shared-pop-title { font-weight: bold; font-size: 14px; }
         .shared-pop-meta { display: flex; gap: 6px; align-items: center; margin: 2px 0; }
@@ -1438,7 +1438,7 @@
                     <li><b>選日期：</b>在「起」「迄」選日期，地圖會框出這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
                     <li><b>顏色：</b>紅色框＝進行中、紫色框＝還沒開始、灰色框＝已結束，畫法跟你自己的禁航區一樣。共享的禁航區畫在你自己的禁航區下面，不會擋到你自己的。</li>
                     <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）；按「＋ 卡片」把它的原文加進你的禁航區卡片並畫出來。標著「你畫的」是你自己分享出去的。</li>
-                    <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出小視窗，可以按「加入我的禁航區卡片」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑和時間」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑，並在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」。預設不勾，你的選擇會記住；共享的標籤不能拖曳或刪除。</li>
+                    <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出小視窗，可以按「加入我的禁航區卡片」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑和時間」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑，並在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」。預設不勾，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
                     <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆。沒有網路時會先記著，連上網路再自動上傳。</li>
                     <li><b>更新：</b>面板打開或共享的框顯示在地圖上時，每 5 分鐘自動更新一次，也可以按面板右上角的 ↻ 立刻更新。沒有網路時會顯示上次下載的資料。</li>
@@ -6279,7 +6279,7 @@ ${coords}
 
     // 跟自己的禁航區一樣的邊長／半徑標籤，但不能拖曳、點了也沒反應（共享的不能編輯）
     function sharedSizeLabels(z) {
-        const mk = (lat, lon, text) => L.marker([lat, lon], { icon: buildDistLabelIcon(text, DEFAULT_LABEL_FONT_SIZE), interactive: false, keyboard: false });
+        const mk = (lat, lon, text) => L.marker([lat, lon], { icon: buildDistLabelIcon(text, DEFAULT_LABEL_FONT_SIZE), draggable: true, keyboard: false });
         if (z.geom.c) return [mk(z.geom.c[0] + (z.geom.r / 60) * 1.05, z.geom.c[1], `${z.geom.r}浬 (半徑)`)];
         if (z.type === 'sector') {
             // 扇形外框的第 1 點是圓心，其餘是弧線上的點：半徑＝圓心到弧線的距離，標在中間方向、半徑一半的位置（跟自己的扇形一樣）
@@ -6320,8 +6320,16 @@ ${coords}
         }
         return L.marker(at, {
             icon: L.divIcon({ className: 'shared-time-icon', iconSize: [0, 0], html: `<div class="shared-time-lbl" style="background:${color}">${escapeHtml(sharedTimeLabelText(z))}</div>` }),
-            interactive: false, keyboard: false
+            draggable: true, keyboard: false
         });
+    }
+    // 拖曳過的共享標籤位置記在這次開啟的頁面裡（重新整理網頁後恢復原位）
+    const sharedLabelPos = {};
+    function sharedAddLabel(m, key) {
+        if (sharedLabelPos[key]) m.setLatLng(sharedLabelPos[key]);
+        m.on('dragend', () => { sharedLabelPos[key] = m.getLatLng(); });
+        m.on('click', e => L.DomEvent.stopPropagation(e));
+        sharedLayer.addLayer(m);
     }
     function sharedSetLabels(on) {
         sharedShowLabels = !!on;
@@ -6408,8 +6416,8 @@ ${coords}
             layer._sharedId = z.id;
             sharedLayer.addLayer(layer);
             if (sharedShowLabels) {
-                sharedSizeLabels(z).forEach(m => sharedLayer.addLayer(m));
-                sharedLayer.addLayer(sharedTimeLabel(z, color));
+                sharedSizeLabels(z).forEach((m, i) => sharedAddLabel(m, z.id + ':' + i));
+                sharedAddLabel(sharedTimeLabel(z, color), z.id + ':time');
             }
         });
         if (sharedShowOnMap && !map.hasLayer(sharedLayer)) sharedLayer.addTo(map);
