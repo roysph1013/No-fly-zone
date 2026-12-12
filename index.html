@@ -6130,7 +6130,7 @@ ${coords}
     // 大家打開「共享禁航區」面板就能看到某一天所有人畫過的禁航區。同一個禁航區（形狀＋時間相同）只存一筆。
     // 已結束的禁航區在「今天」不顯示；資料保留到結束後 30 天，期間選過去的日期還查得到。
     // 伺服器端程式放在 tools/shared-zones/Code.gs。SHARED_ZONES_URL 留空即停用（不上傳、面板顯示尚未啟用）。
-    const SHARED_ZONES_URL = '';
+    const SHARED_ZONES_URL = 'https://script.google.com/macros/s/AKfycbwB0hjKMBod3peB1evyiELveClyCSasTKWvJahv2EOTyCM9ch9ApQIuRZfsSaK1jFaX/exec';
     const SHARED_KEEP_DAYS = 30;
     const SHARED_SENT_KEY = 'nofly-shared-sent';      // 已上傳過的禁航區 id → 結束時間（避免重複上傳）
     const SHARED_QUEUE_KEY = 'nofly-shared-queue';    // 還沒成功上傳的（離線時先排隊）
