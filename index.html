@@ -1134,9 +1134,12 @@
         .shared-panel .shared-today-btn { height: 36px; padding: 0 10px; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: transparent; color: var(--zx-ink, #10233b); font-size: 13px; cursor: pointer; white-space: nowrap; }
         .shared-panel .shared-show { display: flex; align-items: center; gap: 6px; padding: 8px 14px 2px; min-height: 30px; cursor: pointer; }
         .shared-panel .shared-show input { width: 16px; height: 16px; margin: 0; }
+        .shared-panel .shared-opt-row { display: flex; flex-wrap: wrap; column-gap: 4px; }
+        .shared-panel .shared-opt-row .shared-show { padding-right: 0; }
         .shared-panel .shared-status { padding: 4px 14px 6px; color: var(--zx-ink-2, #44576e); }
         .shared-panel .shared-note { display: block; font-size: 11px; color: var(--zx-ink-3, #6c8097); }
-        .shared-panel .shared-list { list-style: none; margin: 0; padding: 0 8px; overflow-y: auto; flex: 1; min-height: 0; }
+        .shared-panel .shared-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+        .shared-panel .shared-list { list-style: none; margin: 0; padding: 0 8px; }
         .shared-panel .shared-item { display: flex; align-items: stretch; gap: 6px; border-top: 1px solid var(--zx-line, #e2e8f0); padding: 4px 0; }
         .shared-panel .shared-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left !important; padding: 6px; border: none; border-radius: 8px; background: transparent; color: inherit; font-size: 13px; cursor: pointer; }
         .shared-panel .shared-item-main:hover { background: var(--zx-sunken, #eef2f7); }
@@ -1161,7 +1164,7 @@
         html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-shared-toggle.active { background-color: #ff9f0a !important; }
         html[data-ui^="zx"] .leaflet-bar a.leaflet-control-shared-toggle.active > .zx-ico { color: #1b1203; }
         @media (max-width: 768px) {
-            #map .shared-panel { top: 10px; left: 10px; right: 64px; width: auto; max-height: 62%; }
+            #map .shared-panel { top: 10px; left: 10px; right: 64px; width: auto; max-height: 75%; }
             #map .shared-panel .shared-item-add { min-height: 40px; }
             #map .shared-panel .shared-date-row { flex-direction: column; align-items: stretch; gap: 6px; }
             #map .shared-panel .shared-date-lbl input { height: 40px; font-size: 16px; }
@@ -1435,10 +1438,10 @@
             <details class="guide-section">
                 <summary>🌐 共享禁航區</summary>
                 <ul>
-                    <li><b>是什麼：</b>所有使用者成功畫出的禁航區都會集中在一起，大家都看得到。按地圖右上角工具列最下面的地球按鈕打開「共享禁航區」面板，再按一次或按 ✕ 關閉（電腦版面板在工具列左邊；手機版在地圖上方）。每次打開網站時，共享的禁航區預設不顯示，按了地球按鈕才會出現。</li>
-                    <li><b>選日期：</b>在「起」「迄」選日期，地圖會框出這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
+                    <li><b>是什麼：</b>所有使用者成功畫出的禁航區都會集中在一起，大家都看得到。按地圖右上角工具列最下面的地球按鈕打開「共享禁航區」面板，再按一次或按 ✕ 關閉（電腦版面板在工具列左邊；手機版在地圖上方）。每次打開網站時，共享的禁航區預設不顯示；打開面板後要先選日期，地圖和清單才會出現。</li>
+                    <li><b>選日期：</b>在「起」「迄」選日期（只選一邊時，另一邊會自動設成同一天），地圖會框出這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
                     <li><b>顏色：</b>紅色框＝進行中、紫色框＝還沒開始、灰色框＝已結束，畫法跟你自己的禁航區一樣。共享的禁航區畫在你自己的禁航區下面，不會擋到你自己的。</li>
-                    <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）；按「＋ 卡片」把它的原文加進你的禁航區卡片並畫出來。標著「你畫的」是你自己分享出去的。</li>
+                    <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。清單很長時，往上滑整個面板，日期和勾選就會捲上去，清單可以看到更多筆。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）；按「＋ 卡片」把它的原文加進你的禁航區卡片並畫出來。標著「你畫的」是你自己分享出去的。</li>
                     <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出小視窗，可以按「加入我的禁航區卡片」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑；勾選「顯示時間」會在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」。「顯示時間」預設打開、「顯示邊長／半徑」預設關閉，可以自己勾選，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
                     <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆。沒有網路時會先記著，連上網路再自動上傳。</li>
@@ -1730,6 +1733,7 @@
         <button type="button" class="shared-icon-btn" onclick="sharedRefresh()" title="重新整理" aria-label="重新整理"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-refresh"/></svg></button>
         <button type="button" class="shared-icon-btn" onclick="closeSharedPanel()" title="關閉" aria-label="關閉">✕</button>
     </div>
+    <div class="shared-body">
     <div class="shared-date-row">
         <label class="shared-date-lbl">起<input type="date" id="sharedFrom" onchange="sharedSetRange(this.value, null)" aria-label="開始日期"></label>
         <label class="shared-date-lbl">迄<input type="date" id="sharedTo" onchange="sharedSetRange(null, this.value)" aria-label="結束日期"></label>
@@ -1740,11 +1744,14 @@
         <button type="button" class="shared-today-btn" data-q="0,6" onclick="sharedQuickRange(0, 6)">未來 7 天</button>
     </div>
     <label class="shared-show"><input type="checkbox" id="sharedShowToggle" onchange="sharedSetShow(this.checked)"> 在地圖上顯示</label>
-    <label class="shared-show"><input type="checkbox" id="sharedLabelToggle" onchange="sharedSetLabels(this.checked)"> 顯示邊長／半徑</label>
-    <label class="shared-show"><input type="checkbox" id="sharedTimeToggle" onchange="sharedSetTimes(this.checked)"> 顯示時間</label>
+    <div class="shared-opt-row">
+        <label class="shared-show"><input type="checkbox" id="sharedTimeToggle" onchange="sharedSetTimes(this.checked)"> 顯示時間</label>
+        <label class="shared-show"><input type="checkbox" id="sharedLabelToggle" onchange="sharedSetLabels(this.checked)"> 顯示邊長／半徑</label>
+    </div>
     <div id="sharedStatus" class="shared-status"></div>
     <ul id="sharedList" class="shared-list"></ul>
     <div class="shared-foot">你畫出的禁航區會自動分享給所有使用者。</div>
+    </div>
 </div>
 
 <div id="appToast" class="app-toast" role="status" aria-live="polite" hidden>
@@ -1786,6 +1793,7 @@
             '你成功畫出、而且時間完整的禁航區，會自動分享給所有人；同一個禁航區只會存一筆。',
             '已經結束的禁航區在「今天」不會顯示，資料保留 30 天，期間選過去的日期還查得到。',
             '清單上按「＋ 卡片」可以把別人畫的禁航區原文直接加進你的卡片。',
+            '打開面板後先選好日期才會顯示；手機上整個面板可以往上滑，清單看得更多。',
             '面板裡有「顯示邊長／半徑」和「顯示時間」兩個勾選：一個像自己的禁航區一樣標出每邊幾浬和半徑，一個在禁航區下方標出管制時間；標籤可以拖曳移位。',
         ] },
         { version: 'v56', items: [
@@ -6271,6 +6279,7 @@ ${coords}
     let sharedError = '';
     let sharedShowOnMap = false;          // 每次打開網站都先不顯示，按地球按鈕才出現
     let sharedRange = null;               // { from, to }：'YYYY-MM-DD'（臺灣時間）；null＝今天
+    let sharedPicked = false;             // 使用者選過日期才顯示（每次打開網站都要先選）
     let sharedRefreshTimer = null;
     map.createPane('sharedPane');
     map.getPane('sharedPane').style.zIndex = 390;      // 在自己的禁航區（400）下面，不會擋到點自己的禁航區
@@ -6379,6 +6388,7 @@ ${coords}
         const now = nowMs || Date.now();
         const fromToday = range.from === sharedTodayStr(now);
         const start = sharedDayRange(range.from).start, end = sharedDayRange(range.to).end;
+        if (!sharedPicked) return [];
         return sharedZones
             .filter(z => z.start < end && z.end > start && !(fromToday && z.end <= now))
             .sort((a, b) => a.start - b.start);
@@ -6454,12 +6464,13 @@ ${coords}
         if (!panel || panel.hidden) return;
 
         const fromInput = document.getElementById('sharedFrom'), toInput = document.getElementById('sharedTo');
-        if (fromInput.value !== range.from) fromInput.value = range.from;
-        if (toInput.value !== range.to) toInput.value = range.to;
-        toInput.min = range.from;
+        const vf = sharedPicked ? range.from : '', vt = sharedPicked ? range.to : '';
+        if (fromInput.value !== vf) fromInput.value = vf;
+        if (toInput.value !== vt) toInput.value = vt;
+        toInput.min = vf;
         document.querySelectorAll('#sharedPanel .shared-quick-row button').forEach(b => {
             const [a, c] = b.dataset.q.split(',').map(Number);
-            b.classList.toggle('on', range.from === sharedAddDays(today, a) && range.to === sharedAddDays(today, c));
+            b.classList.toggle('on', sharedPicked && range.from === sharedAddDays(today, a) && range.to === sharedAddDays(today, c));
         });
         document.getElementById('sharedShowToggle').checked = sharedShowOnMap;
         document.getElementById('sharedLabelToggle').checked = sharedShowLabels;
@@ -6475,7 +6486,8 @@ ${coords}
         const counts = { active: 0, upcoming: 0, ended: 0 };
         list.forEach(z => counts[sharedStatus(z, now)]++);
         let msg;
-        if (sharedLoading && !sharedFetchedAt) msg = '載入中…';
+        if (!sharedPicked) msg = '請先選擇日期（起、迄），或按「今天」「明天」「未來 7 天」，地圖才會顯示。';
+        else if (sharedLoading && !sharedFetchedAt) msg = '載入中…';
         else if (!list.length) msg = range.from === today && range.to === today ? '今天目前沒有共享的禁航區。' : '這段期間沒有共享的禁航區。';
         else msg = `共 ${list.length} 個：` + Object.keys(counts).filter(k => counts[k]).map(k => `${SHARED_STATUS[k].text} ${counts[k]}`).join('、');
         let note = '';
@@ -6503,13 +6515,14 @@ ${coords}
     function openSharedPanel() {
         const panel = document.getElementById('sharedPanel');
         panel.hidden = false;
-        if (!sharedShowOnMap) { sharedShowOnMap = true; }
+        if (!sharedPicked) sharedShowOnMap = true;   // 選好日期後就會畫在地圖上
         sharedRender();
         if (Date.now() - sharedFetchedAt > 60e3 || sharedError) sharedRefresh();
         sharedStartAutoRefresh();
     }
     function closeSharedPanel() {
         document.getElementById('sharedPanel').hidden = true;
+        if (!sharedPicked) sharedShowOnMap = false;
         sharedRender();
     }
     function toggleSharedPanel() {
@@ -6526,10 +6539,12 @@ ${coords}
     // 改起或迄日期（傳 null 的那一邊不變）；起比迄晚時，另一邊自動跟著調
     function sharedSetRange(from, to) {
         const ok = v => v && /^\d{4}-\d{2}-\d{2}$/.test(v);
-        const cur = sharedCurrentRange();
+        const cur = sharedPicked ? sharedCurrentRange() : { from: ok(from) ? from : to, to: ok(to) ? to : from };
         let f = ok(from) ? from : cur.from, t = ok(to) ? to : cur.to;
         if (f > t) { if (ok(from)) t = f; else f = t; }
+        if (!ok(f) || !ok(t)) return;
         sharedRange = { from: f, to: t };
+        sharedPicked = true;
         if (!sharedShowOnMap) { sharedShowOnMap = true; }
         sharedRender();
         const list = sharedZonesForRange(sharedRange);
