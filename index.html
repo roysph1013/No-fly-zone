@@ -1089,6 +1089,64 @@
             /* 展開的標題列第二排空間夠，「外觀」字樣照樣顯示 */
             html[data-ui^="zx"] #sidebar h2 .btn-theme .narrow-hide { display: inline; }
         }
+
+        /* ---------- 共享禁航區面板（在地圖右上工具列左邊） ---------- */
+        .shared-panel { position: absolute; top: 10px; right: 66px; width: 330px; max-height: calc(100% - 60px); z-index: 1001; display: flex; flex-direction: column; background: var(--zx-panel, #fff); color: var(--zx-ink, #10233b); border: 1px solid var(--zx-line-strong, #ccc); border-radius: 12px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3); font-size: 13px; overflow: hidden; cursor: auto; }
+        .shared-panel[hidden] { display: none; }
+        body.shot-mode .shared-panel { display: none; }
+        .shared-panel .shared-head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 6px 14px; font-size: 15px; }
+        .shared-panel .shared-head b { flex: 1; }
+        .shared-panel .shared-icon-btn .zx-ico { display: inline-block; width: 19px; height: 19px; vertical-align: middle; }
+        .shared-panel .shared-icon-btn { min-width: 36px; height: 36px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--zx-ink, #10233b); font-size: 18px; line-height: 1; cursor: pointer; }
+        .shared-panel .shared-icon-btn:hover { background: var(--zx-sunken, #eef2f7); }
+        .shared-panel .shared-date-row { display: flex; align-items: center; gap: 4px; padding: 0 10px; }
+        .shared-panel .shared-date-row .shared-icon-btn { border-color: var(--zx-line-strong, #ccc); font-size: 20px; }
+        .shared-panel .shared-date-lbl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; font-weight: bold; color: var(--zx-ink-2, #44576e); }
+        .shared-panel .shared-quick-row { display: flex; gap: 6px; padding: 6px 10px 0; }
+        .shared-panel .shared-quick-row .shared-today-btn { flex: 1; }
+        .shared-panel .shared-today-btn.on { background: #ff9f0a; border-color: #ff9f0a; color: #1b1203; font-weight: bold; }
+        .shared-panel .shared-date-lbl input { flex: 1; min-width: 0; height: 36px; padding: 0 4px; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: var(--zx-input, #fff); color: var(--zx-ink, #10233b); font-size: 14px; color-scheme: light dark; }
+        .shared-panel .shared-today-btn { height: 36px; padding: 0 10px; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: transparent; color: var(--zx-ink, #10233b); font-size: 13px; cursor: pointer; white-space: nowrap; }
+        .shared-panel .shared-show { display: flex; align-items: center; gap: 6px; padding: 8px 14px 2px; min-height: 30px; cursor: pointer; }
+        .shared-panel .shared-show input { width: 16px; height: 16px; margin: 0; }
+        .shared-panel .shared-opt-row { display: flex; flex-wrap: wrap; column-gap: 4px; }
+        .shared-panel .shared-opt-row .shared-show { padding-right: 0; }
+        .shared-panel .shared-status { padding: 4px 14px 6px; color: var(--zx-ink-2, #44576e); }
+        .shared-panel .shared-note { display: block; font-size: 11px; color: var(--zx-ink-3, #6c8097); }
+        .shared-panel .shared-body { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+        .shared-panel .shared-list { list-style: none; margin: 0; padding: 0 8px; }
+        .shared-panel .shared-item { display: flex; align-items: stretch; gap: 6px; border-top: 1px solid var(--zx-line, #e2e8f0); padding: 4px 0; }
+        .shared-panel .shared-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left !important; padding: 6px; border: none; border-radius: 8px; background: transparent; color: inherit; font-size: 13px; cursor: pointer; }
+        .shared-panel .shared-item-main:hover { background: var(--zx-sunken, #eef2f7); }
+        .shared-panel .shared-item-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .shared-panel .shared-item-head b { word-break: break-all; }
+        .shared-panel .shared-item-sub { color: var(--zx-ink-2, #44576e); font-size: 12px; }
+        .shared-panel .shared-item-eye:hover { background: var(--zx-sunken, #eef2f7); }
+        .shared-panel .shared-item-btns { flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+        .shared-panel .shared-item-eye { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: transparent; color: var(--zx-ink, #10233b); cursor: pointer; }
+        .shared-panel .shared-item-eye .zx-ico { width: 20px; height: 20px; }
+        .shared-panel .shared-item.is-hidden .shared-item-main { opacity: 0.45; }
+        .shared-panel .shared-item.is-hidden .shared-item-eye { color: var(--zx-ink-3, #6c8097); }
+        .shared-panel .shared-mine { font-size: 11px; color: var(--zx-ink-3, #6c8097); border: 1px solid var(--zx-line-strong, #ccc); border-radius: 999px; padding: 0 6px; }
+        .shared-panel .shared-foot { padding: 6px 14px 10px; font-size: 11px; color: var(--zx-ink-3, #6c8097); border-top: 1px solid var(--zx-line, #e2e8f0); }
+        html[data-ui="zx-dark"] .shared-panel input[type="date"] { color-scheme: dark; }
+        .shared-tag { display: inline-block; font-size: 11px; font-weight: bold; color: #fff; border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+        .shared-tag-active { background: #e11d48; }
+        .shared-tag-upcoming { background: #7c3aed; }
+        .shared-tag-ended { background: #718096; }
+        .shared-time-icon { background: none; border: none; }
+        .shared-time-lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, 20px); white-space: nowrap; color: #fff; font-size: 12px; font-weight: bold; line-height: 1.3; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); cursor: move; }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-shared-toggle.active { background-color: #ff9f0a !important; }
+        html[data-ui^="zx"] .leaflet-bar a.leaflet-control-shared-toggle.active > .zx-ico { color: #1b1203; }
+        @media (max-width: 768px) {
+            #map .shared-panel { top: 10px; left: 10px; right: 64px; width: auto; max-height: 75%; }
+            #map .shared-panel .shared-item-eye { width: 44px; height: 44px; }
+            #map .shared-panel .shared-date-row { flex-direction: column; align-items: stretch; gap: 6px; }
+            #map .shared-panel .shared-date-lbl input { height: 40px; font-size: 16px; }
+            #map .shared-panel .shared-quick-row .shared-today-btn { height: 40px; padding: 0 4px; }
+            #map .shared-panel .shared-show { min-height: 40px; padding-top: 2px; }
+            #map .shared-panel .shared-show input { width: 18px; height: 18px; }
+        }
     </style>
 </head>
 <body>
@@ -1331,13 +1389,27 @@
             <details class="guide-section">
                 <summary>🗺️ 地圖與圖層</summary>
                 <ul>
-                    <li>地圖右上角的工具列，由上到下是：圖層、📐 測量與標記、⛶ 截圖模式（GARS 模式沒有 📐）。</li>
+                    <li>地圖右上角的工具列，由上到下是：圖層、📐 測量與標記、⛶ 截圖模式、🌐 共享禁航區（地球圖示）。GARS 模式沒有 📐。</li>
                     <li>圖層：底圖預設是 Google 衛星圖，也可以改選「Esri 衛星圖（備用）」、OpenStreetMap 或「灰調電子地圖」（GARS 模式預設，灰色、看格線比較清楚）；Google 衛星圖載不出來時，會自動改用 Esri 並跳出提示。也可以開啟 Google 中文地名標籤，或 Esri 英文地名／國界標籤。</li>
                     <li>圖層裡的「地圖顯示」：顯示禁航區尺寸（邊長標籤）、防空識別區 (ADIZ)、海峽中線（紅色細線，預設關閉）、發射場位置；GARS 模式另外多了「顯示 GARS 網格」「顯示邊緣經緯度尺規」。</li>
                     <li>滑鼠移到禁航區上會顯示「禁航區 #N」。</li>
                     <li>點地圖上畫好的禁航區會跳出小視窗：上方選座標格式（度-分、度分秒、十進位、NOTAM），下方列出這個禁航區的所有端點座標（幾個點就列幾組；圓形是圓心，扇形是圓心和弧線兩端），按「複製座標」一次複製全部（一行一組）；「隱藏禁航區」暫時把它從地圖上拿掉（要再顯示，按提示列的「取消隱藏」或卡片上的「🙈 隱藏」）；「隱藏尺寸標籤」只收起這個禁航區的邊長標籤，再點禁航區按「顯示尺寸標籤」就回來（重新整理網頁後會恢復顯示）。按「刪除這個禁航區」會連同卡片一起刪掉，可以按提示列的「復原」救回來。格式選擇會記在這台裝置上。GARS 模式時點禁航區則是顯示它涵蓋的 GARS 格。</li>
                     <li>邊長標籤可以拖曳移位；點一下標籤可以刪除（電腦也可以按 Delete 鍵）。</li>
                     <li>電腦版可按左上角 ◀ 收合側邊欄，讓地圖更大。</li>
+                </ul>
+            </details>
+
+            <details class="guide-section">
+                <summary>🌐 共享禁航區</summary>
+                <ul>
+                    <li><b>是什麼：</b>所有使用者成功畫出的禁航區都會集中在一起，大家都看得到。按地圖右上角工具列最下面的地球按鈕打開「共享禁航區」面板，再按一次、按 ✕，或點面板以外的地方就會關閉（電腦版面板在工具列左邊；手機版在地圖上方）。每次打開網站時，共享的禁航區預設不顯示；打開面板後要先選日期，地圖和清單才會出現。</li>
+                    <li><b>選日期：</b>在「起」「迄」選日期（只選一邊時，另一邊會自動設成同一天），地圖會框出這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
+                    <li><b>顏色：</b>紅色框＝進行中、紫色框＝還沒開始、灰色框＝已結束，畫法跟你自己的禁航區一樣。共享的禁航區畫在你自己的禁航區下面，不會擋到你自己的。</li>
+                    <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。清單很長時，往上滑整個面板，日期和勾選就會捲上去，清單可以看到更多筆。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）。每筆旁邊的眼睛按鈕可以單獨顯示或隱藏那個禁航區：眼睛睜開＝顯示，劃斜線＝隱藏（隱藏的那筆在清單裡會變淡）；你的選擇會記住，點那筆找它時也會自動顯示回來。標著「你畫的」是你自己分享出去的。</li>
+                    <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出跟你自己的禁航區一樣的小視窗：可以切換座標格式（度-分、度分秒、十進位、NOTAM）、按「複製座標」，也可以按「隱藏禁航區」把它隱藏（跳出的提示可以按「取消隱藏」）。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑；勾選「顯示時間」會在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」。「顯示時間」預設打開、「顯示邊長／半徑」預設關閉，可以自己勾選，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
+                    <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
+                    <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆。沒有網路時會先記著，連上網路再自動上傳。</li>
+                    <li><b>更新：</b>面板打開或共享的框顯示在地圖上時，每 5 分鐘自動更新一次，也可以按面板右上角的 ↻ 立刻更新。沒有網路時會顯示上次下載的資料。</li>
                 </ul>
             </details>
 
@@ -1371,6 +1443,7 @@
                 <ul>
                     <li>按地圖右上角的 ⛶，控制面板和地圖上的按鈕全部收起來，只留地圖和禁航區，直接截圖貼到簡報。</li>
                     <li>離開：按左上角的「← 返回」，或電腦按 Esc。「返回」幾秒後會自動淡出，碰一下畫面就會再出現。</li>
+                    <li>「共享禁航區」面板也會收起來，但地圖上共享的框會保留；不想讓它出現在截圖裡，先在面板取消勾選「在地圖上顯示」。</li>
                     <li>在 GARS 模式也可以用：左上角的 GARS 碼、中央十字和邊緣經緯度刻度會收起來，GARS 網格和禁航區保留在地圖上。</li>
                 </ul>
             </details>
@@ -1446,7 +1519,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v51；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v52；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1550,6 +1623,7 @@
         <symbol id="zxi-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
         <symbol id="zxi-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></symbol>
         <symbol id="zxi-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></symbol>
+        <symbol id="zxi-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
         <symbol id="zxi-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
         <symbol id="zxi-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></symbol>
     </defs>
@@ -1615,6 +1689,34 @@
 </div>
 
 <!-- ===================== 提示列（例如「已清空畫面・復原」） ===================== -->
+<!-- 共享禁航區面板（載入後會移到地圖裡） -->
+<div id="sharedPanel" class="shared-panel" role="dialog" aria-label="共享禁航區" hidden>
+    <div class="shared-head">
+        <b>共享禁航區</b>
+        <button type="button" class="shared-icon-btn" onclick="sharedRefresh()" title="重新整理" aria-label="重新整理"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-refresh"/></svg></button>
+        <button type="button" class="shared-icon-btn" onclick="closeSharedPanel()" title="關閉" aria-label="關閉">✕</button>
+    </div>
+    <div class="shared-body">
+    <div class="shared-date-row">
+        <label class="shared-date-lbl">起<input type="date" id="sharedFrom" onchange="sharedSetRange(this.value, null)" aria-label="開始日期"></label>
+        <label class="shared-date-lbl">迄<input type="date" id="sharedTo" onchange="sharedSetRange(null, this.value)" aria-label="結束日期"></label>
+    </div>
+    <div class="shared-quick-row">
+        <button type="button" class="shared-today-btn" data-q="0,0" onclick="sharedQuickRange(0, 0)">今天</button>
+        <button type="button" class="shared-today-btn" data-q="1,1" onclick="sharedQuickRange(1, 1)">明天</button>
+        <button type="button" class="shared-today-btn" data-q="0,6" onclick="sharedQuickRange(0, 6)">未來 7 天</button>
+    </div>
+    <label class="shared-show"><input type="checkbox" id="sharedShowToggle" onchange="sharedSetShow(this.checked)"> 在地圖上顯示</label>
+    <div class="shared-opt-row">
+        <label class="shared-show"><input type="checkbox" id="sharedTimeToggle" onchange="sharedSetTimes(this.checked)"> 顯示時間</label>
+        <label class="shared-show"><input type="checkbox" id="sharedLabelToggle" onchange="sharedSetLabels(this.checked)"> 顯示邊長／半徑</label>
+    </div>
+    <div id="sharedStatus" class="shared-status"></div>
+    <ul id="sharedList" class="shared-list"></ul>
+    <div class="shared-foot">你畫出的禁航區會自動分享給所有使用者。</div>
+    </div>
+</div>
+
 <div id="appToast" class="app-toast" role="status" aria-live="polite" hidden>
     <span id="appToastText"></span>
     <button id="appToastAction" class="app-toast-action" hidden></button>
@@ -1644,10 +1746,20 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v51';
+    const APP_VERSION = 'v52';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v52', items: [
+            '新功能「共享禁航區」：地圖右上角新增地球按鈕，可以看到所有使用者畫過的禁航區。',
+            '選「起」「迄」日期（或按「今天」「明天」「未來 7 天」），地圖會框出這段期間有管制的禁航區，並標示進行中、未開始、已結束。',
+            '你成功畫出、而且時間完整的禁航區，會自動分享給所有人；同一個禁航區只會存一筆。',
+            '已經結束的禁航區在「今天」不會顯示，資料保留 30 天，期間選過去的日期還查得到。',
+            '點地圖上共享的禁航區，會跳出跟自己的禁航區一樣的小視窗，可以看座標、複製座標或隱藏它。',
+            '每個共享禁航區旁邊都有眼睛按鈕，可以單獨顯示或隱藏；點面板以外的地方就能關閉面板。',
+            '打開面板後先選好日期才會顯示；手機上整個面板可以往上滑，清單看得更多。',
+            '面板裡有「顯示邊長／半徑」和「顯示時間」兩個勾選：一個像自己的禁航區一樣標出每邊幾浬和半徑，一個在禁航區下方標出管制時間；標籤可以拖曳移位。',
+        ] },
         { version: 'v51', items: ['「聯絡開發者」點了沒開啟郵件程式時，會跳出開發者信箱，可以一鍵複製信箱和主旨；信件主旨會自動註明你用的是手機、平板還是電腦。'] },
         { version: 'v50', items: ['面板最下方「關於 Zone X」旁邊新增「聯絡開發者」，點一下就能寫信回報問題或建議。'] },
         { version: 'v49', items: ['使用說明的「3 步驟快速上手」補充：只想看形狀時，只貼幾行經緯度也可以。'] },
@@ -4481,6 +4593,7 @@
             const meta = extractMetadata(text);
             const areaData = { cardId, num, text, type: result.type, points: result.points, center: result.center, radiusNM: result.radiusNM, meta };
             allParsedAreas.push(areaData);
+            try { sharedOnZoneDrawn(areaData); } catch (e) {}
 
             const colorInput = document.getElementById(`color-${cardId}`);
             const areaColor = colorInput ? colorInput.value : '#ff0000';
@@ -5780,6 +5893,535 @@ ${coords}
         }
     });
     new ScreenshotModeControl().addTo(map);
+
+    // ===================== 共享禁航區 =====================
+    // 任何使用者成功畫出（而且時間完整）的禁航區，會自動上傳到開發者的 Google 試算表（Apps Script 網頁應用程式），
+    // 大家打開「共享禁航區」面板就能看到某一天所有人畫過的禁航區。同一個禁航區（形狀＋時間相同）只存一筆。
+    // 已結束的禁航區在「今天」不顯示；資料保留到結束後 30 天，期間選過去的日期還查得到。
+    // 伺服器端程式放在 tools/shared-zones/Code.gs。SHARED_ZONES_URL 留空即停用（不上傳、面板顯示尚未啟用）。
+    const SHARED_ZONES_URL = 'https://script.google.com/macros/s/AKfycbwB0hjKMBod3peB1evyiELveClyCSasTKWvJahv2EOTyCM9ch9ApQIuRZfsSaK1jFaX/exec';
+    const SHARED_KEEP_DAYS = 30;
+    const SHARED_SENT_KEY = 'nofly-shared-sent';      // 已上傳過的禁航區 id → 結束時間（避免重複上傳）
+    const SHARED_QUEUE_KEY = 'nofly-shared-queue';    // 還沒成功上傳的（離線時先排隊）
+    const SHARED_CACHE_KEY = 'nofly-shared-cache';    // 上次下載的共享清單（離線時也看得到）
+    const SHARED_TZ_MS = 8 * 3600e3;                   // 臺灣時間 UTC+8
+    const SHARED_STATUS = {
+        active: { text: '進行中', color: '#e11d48' },
+        upcoming: { text: '未開始', color: '#7c3aed' },
+        ended: { text: '已結束', color: '#718096' }
+    };
+
+    function sharedLoad(key, fallback) {
+        try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; }
+    }
+    function sharedSave(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+
+    // 臺灣時間的年月日時分 → UTC 毫秒（2400 時會自動進到隔天 0000）
+    function sharedTwMs(y, mo, d, hhmm) {
+        const h = parseInt(hhmm.slice(0, 2), 10), m = parseInt(hhmm.slice(2), 10);
+        if (h > 24 || m > 59 || mo < 1 || mo > 12 || d < 1 || d > 31) return NaN;
+        return Date.UTC(y, mo - 1, d, h, m) - SHARED_TZ_MS;
+    }
+
+    // 把卡片抓到的時間文字（沒有年份）換算成開始／結束時間。年份取離現在最近的那一年。
+    // 時間有 X（沒抓到）或格式看不懂就回傳 null，這種禁航區不上傳。
+    function sharedParseTimeRange(timeRange, nowMs) {
+        const t = String(timeRange || '').replace(/^自/, '').replace(/[时]/g, '時').replace(/\s+/g, '');
+        if (/X/.test(t)) return null;
+        let m, s, e, daily = '';
+        if ((m = t.match(/^(\d{1,2})月(\d{1,2})日(\d{4})時至(\d{1,2})月(\d{1,2})日(\d{4})時$/))) {
+            s = [+m[1], +m[2], m[3]]; e = [+m[4], +m[5], m[6]];
+        } else if ((m = t.match(/^(\d{1,2})月(\d{1,2})日至(\d{1,2})月(\d{1,2})日[，,]每日(\d{4})時至(\d{4})時$/))) {
+            s = [+m[1], +m[2], m[5]]; e = [+m[3], +m[4], m[6]];
+            daily = `${m[5]}-${m[6]}`;
+            if (m[6] <= m[5]) e = [e[0], e[1], m[6], 1];          // 每日時段跨過半夜，最後一天的結束在隔天
+        } else if ((m = t.match(/^(\d{1,2})月(\d{1,2})日(\d{4})時至(\d{4})時$/))) {
+            s = [+m[1], +m[2], m[3]]; e = [+m[1], +m[2], m[4], m[4] <= m[3] ? 1 : 0];
+        } else return null;
+        const now = nowMs || Date.now();
+        const yr = new Date(now + SHARED_TZ_MS).getUTCFullYear();
+        let best = null;
+        [yr - 1, yr, yr + 1].forEach(y => {
+            const st = sharedTwMs(y, s[0], s[1], s[2]);
+            if (isFinite(st) && (best === null || Math.abs(st - now) < Math.abs(best.start - now))) best = { start: st, y };
+        });
+        if (!best) return null;
+        let end = sharedTwMs(best.y, e[0], e[1], e[2]) + (e[3] ? 864e5 : 0);
+        if (end <= best.start) end = sharedTwMs(best.y + 1, e[0], e[1], e[2]) + (e[3] ? 864e5 : 0);   // 跨年
+        if (!isFinite(end) || end <= best.start || end - best.start > 400 * 864e5) return null;
+        return { start: best.start, end, daily };
+    }
+
+    function sharedGeom(area) {
+        const r5 = v => Math.round(v * 1e5) / 1e5;
+        if (area.type === 'circle') return { c: [r5(area.points[0].lat), r5(area.points[0].lon)], r: +area.radiusNM };
+        return { p: area.points.map(p => [r5(p.lat), r5(p.lon)]) };
+    }
+
+    // 形狀＋時間相同就當作同一個禁航區（和伺服器端 Code.gs 的算法一致，只是這裡用來在本機避免重複上傳）
+    function sharedZoneKey(type, start, end, geom) {
+        const r3 = v => (Math.round(v * 1e3) / 1e3).toFixed(3);
+        const pts = geom.c ? r3(geom.c[0]) + ',' + r3(geom.c[1]) + ',r' + (+geom.r).toFixed(2) : geom.p.map(p => r3(p[0]) + ',' + r3(p[1])).join(';');
+        return [type, start, end, pts].join('|');
+    }
+
+    // processAllData 每畫出一個禁航區就呼叫一次
+    function sharedOnZoneDrawn(area) {
+        if (!SHARED_ZONES_URL) return;
+        const time = sharedParseTimeRange(area.meta && area.meta.timeRange);
+        if (!time || time.end < Date.now() - SHARED_KEEP_DAYS * 864e5) return;
+        const geom = sharedGeom(area);
+        const key = sharedZoneKey(area.type, time.start, time.end, geom);
+        const sent = sharedLoad(SHARED_SENT_KEY, {});
+        const queue = sharedLoad(SHARED_QUEUE_KEY, []);
+        if (sent[key] || queue.some(z => z.key === key)) return;
+        const meta = area.meta || {};
+        queue.push({
+            key, type: area.type, start: time.start, end: time.end, daily: time.daily, geom,
+            title: meta.title, location: meta.location, purpose: meta.purpose, controlType: meta.controlType,
+            timeText: meta.timeRange, text: String(area.text || '').slice(0, 4000)
+        });
+        sharedSave(SHARED_QUEUE_KEY, queue.slice(-50));
+        clearTimeout(sharedFlushTimer);
+        sharedFlushTimer = setTimeout(sharedFlushQueue, 1500);
+    }
+
+    let sharedFlushTimer = null;
+    let sharedFlushing = false;
+    async function sharedFlushQueue() {
+        if (!SHARED_ZONES_URL || sharedFlushing || !navigator.onLine) return;
+        sharedFlushing = true;
+        let uploaded = 0;
+        try {
+            let queue = sharedLoad(SHARED_QUEUE_KEY, []);
+            while (queue.length) {
+                const z = queue[0];
+                const { key, ...zone } = z;
+                let ok = false;
+                try {
+                    const res = await fetch(SHARED_ZONES_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // 不觸發 CORS 預檢
+                        body: JSON.stringify({ action: 'add', zone })
+                    });
+                    const data = await res.json().catch(() => null);
+                    // 伺服器明確拒收（例如時間不合理）就不再重送；連不上才留在佇列下次再試
+                    ok = !!data;
+                } catch (e) { ok = false; }
+                if (!ok) break;
+                const sent = sharedLoad(SHARED_SENT_KEY, {});
+                sent[key] = z.end;
+                const cutoff = Date.now() - SHARED_KEEP_DAYS * 864e5;
+                Object.keys(sent).forEach(k => { if (sent[k] < cutoff) delete sent[k]; });
+                sharedSave(SHARED_SENT_KEY, sent);
+                queue = sharedLoad(SHARED_QUEUE_KEY, []).filter(q => q.key !== key);
+                sharedSave(SHARED_QUEUE_KEY, queue);
+                uploaded++;
+            }
+        } finally {
+            sharedFlushing = false;
+        }
+        if (uploaded && sharedShowOnMap) sharedRefresh(true);
+    }
+    window.addEventListener('online', () => { sharedFlushQueue(); if (sharedShowOnMap) sharedRefresh(true); });
+
+    // ---------- 下載與顯示 ----------
+    let sharedZones = [];                 // 伺服器回來的所有（未超過保留期限的）共享禁航區
+    let sharedFetchedAt = 0;
+    let sharedLoading = false;
+    let sharedError = '';
+    let sharedShowOnMap = false;          // 每次打開網站都先不顯示，按地球按鈕才出現
+    let sharedRange = null;               // { from, to }：'YYYY-MM-DD'（臺灣時間）；null＝今天
+    let sharedPicked = false;             // 使用者選過日期才顯示（每次打開網站都要先選）
+    let sharedRefreshTimer = null;
+    map.createPane('sharedPane');
+    map.getPane('sharedPane').style.zIndex = 390;      // 在自己的禁航區（400）下面，不會擋到點自己的禁航區
+    const sharedRenderer = L.svg({ pane: 'sharedPane' });
+    const sharedLayer = L.layerGroup();
+    const SHARED_LABEL_KEY = 'nofly-shared-labels';
+    let sharedShowLabels = !!sharedLoad(SHARED_LABEL_KEY, false);   // 共享禁航區的邊長／半徑標籤，預設不顯示
+    const SHARED_TIME_KEY = 'nofly-shared-times';
+    let sharedShowTimes = !!sharedLoad(SHARED_TIME_KEY, true);      // 共享禁航區的時間標籤，預設顯示
+    const SHARED_HIDDEN_KEY = 'nofly-shared-hidden';
+    const sharedHidden = new Set(Array.isArray(sharedLoad(SHARED_HIDDEN_KEY, [])) ? sharedLoad(SHARED_HIDDEN_KEY, []) : []);   // 使用者個別隱藏的共享禁航區
+    function sharedToggleZone(id) {
+        if (sharedHidden.has(id)) sharedHidden.delete(id); else sharedHidden.add(id);
+        sharedSave(SHARED_HIDDEN_KEY, [...sharedHidden]);
+        sharedRender();
+    }
+
+    // 跟自己的禁航區一樣的邊長／半徑標籤，但不能拖曳、點了也沒反應（共享的不能編輯）
+    function sharedSizeLabels(z) {
+        const mk = (lat, lon, text) => L.marker([lat, lon], { icon: buildDistLabelIcon(text, DEFAULT_LABEL_FONT_SIZE), draggable: true, keyboard: false });
+        if (z.geom.c) return [mk(z.geom.c[0] + (z.geom.r / 60) * 1.05, z.geom.c[1], `${z.geom.r}浬 (半徑)`)];
+        if (z.type === 'sector') {
+            // 扇形外框的第 1 點是圓心，其餘是弧線上的點：半徑＝圓心到弧線的距離，標在中間方向、半徑一半的位置（跟自己的扇形一樣）
+            const p = z.geom.p, c = p[0], mid = p[Math.floor(p.length / 2)];
+            if (p.length < 3) return [];
+            const pos = destinationPoint(c[0], c[1], parseFloat(calculateDistanceNM(c[0], c[1], mid[0], mid[1])) * 0.5, calculateBearing(c[0], c[1], mid[0], mid[1]));
+            return [mk(pos.lat, pos.lon, `${calculateDistanceNM(c[0], c[1], p[1][0], p[1][1])}浬 (半徑)`)];
+        }
+        const pts = z.geom.p.map(p => ({ lat: p[0], lon: p[1] }));
+        const out = [];
+        if (z.type === 'line') {
+            for (let i = 0; i < pts.length - 1; i++)
+                out.push(mk((pts[i].lat + pts[i + 1].lat) / 2, (pts[i].lon + pts[i + 1].lon) / 2, `${calculateDistanceNM(pts[i].lat, pts[i].lon, pts[i + 1].lat, pts[i + 1].lon)}浬`));
+            return out;
+        }
+        const center = computeBoundingBoxCenter(pts);
+        pts.forEach((p1, i) => {
+            const p2 = pts[(i + 1) % pts.length];
+            const pos = computeEdgeLabelPosition(p1, p2, center);
+            out.push(mk(pos.lat, pos.lon, `${calculateDistanceNM(p1.lat, p1.lon, p2.lat, p2.lon)}浬`));
+        });
+        return out;
+    }
+    // 標在禁航區中間的時間，例如「12/13 0800–12/15 1800」「12/16–12/18 每日0800–1600」
+    function sharedTimeLabelText(z) {
+        const f = ms => { const d = new Date(ms + SHARED_TZ_MS); return { md: `${d.getUTCMonth() + 1}/${d.getUTCDate()}`, hm: String(d.getUTCHours()).padStart(2, '0') + String(d.getUTCMinutes()).padStart(2, '0') }; };
+        const a = f(z.start), b = f(z.end);
+        if (z.daily && /^\d{4}-\d{4}$/.test(z.daily)) return `${a.md}–${f(z.end - (z.daily.slice(5) <= z.daily.slice(0, 4) ? 864e5 : 0)).md} 每日${z.daily.replace('-', '–')}`;
+        return a.md === b.md ? `${a.md} ${a.hm}–${b.hm}` : `${a.md} ${a.hm}–${b.md} ${b.hm}`;
+    }
+    function sharedTimeLabel(z, color) {
+        // 放在禁航區正下方，避開中間的半徑標籤和邊長標籤
+        let at;
+        if (z.geom.c) at = [z.geom.c[0] - z.geom.r / 60, z.geom.c[1]];
+        else {
+            const c = computeBoundingBoxCenter(z.geom.p.map(p => ({ lat: p[0], lon: p[1] })));
+            at = [Math.min(...z.geom.p.map(p => p[0])), c.lon];
+        }
+        return L.marker(at, {
+            icon: L.divIcon({ className: 'shared-time-icon', iconSize: [0, 0], html: `<div class="shared-time-lbl" style="background:${color}">${escapeHtml(sharedTimeLabelText(z))}</div>` }),
+            draggable: true, keyboard: false
+        });
+    }
+    // 拖曳過的共享標籤位置記在這次開啟的頁面裡（重新整理網頁後恢復原位）
+    const sharedLabelPos = {};
+    function sharedAddLabel(m, key) {
+        if (sharedLabelPos[key]) m.setLatLng(sharedLabelPos[key]);
+        m.on('dragend', () => { sharedLabelPos[key] = m.getLatLng(); });
+        m.on('click', e => L.DomEvent.stopPropagation(e));
+        sharedLayer.addLayer(m);
+    }
+    function sharedSetTimes(on) {
+        sharedShowTimes = !!on;
+        sharedSave(SHARED_TIME_KEY, sharedShowTimes);
+        sharedRender();
+    }
+    function sharedSetLabels(on) {
+        sharedShowLabels = !!on;
+        sharedSave(SHARED_LABEL_KEY, sharedShowLabels);
+        sharedRender();
+    }
+
+    (function () {
+        const c = sharedLoad(SHARED_CACHE_KEY, null);
+        if (c && Array.isArray(c.zones)) { sharedZones = c.zones; sharedFetchedAt = c.at || 0; }
+    })();
+
+    function sharedTodayStr(nowMs) {
+        const d = new Date((nowMs || Date.now()) + SHARED_TZ_MS);
+        return d.toISOString().slice(0, 10);
+    }
+    function sharedDayRange(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const start = Date.UTC(y, m - 1, d) - SHARED_TZ_MS;
+        return { start, end: start + 864e5 };
+    }
+    function sharedStatus(z, now) {
+        if (z.end <= now) return 'ended';
+        return z.start > now ? 'upcoming' : 'active';
+    }
+    function sharedIsMine(z) {
+        const sent = sharedLoad(SHARED_SENT_KEY, {});
+        return !!sent[sharedZoneKey(z.type, z.start, z.end, z.geom)];
+    }
+
+    function sharedCurrentRange(nowMs) {
+        const today = sharedTodayStr(nowMs);
+        return sharedRange || { from: today, to: today };
+    }
+
+    // 起迄日期之間有在管制的禁航區；從今天開始看時，今天已經結束的不顯示
+    function sharedZonesForRange(range, nowMs) {
+        const now = nowMs || Date.now();
+        const fromToday = range.from === sharedTodayStr(now);
+        const start = sharedDayRange(range.from).start, end = sharedDayRange(range.to).end;
+        if (!sharedPicked) return [];
+        return sharedZones
+            .filter(z => z.start < end && z.end > start && !(fromToday && z.end <= now))
+            .sort((a, b) => a.start - b.start);
+    }
+
+    function sharedFmtTime(ms) {
+        const d = new Date(ms + SHARED_TZ_MS);
+        return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2, '0')}${String(d.getUTCMinutes()).padStart(2, '0')}`;
+    }
+
+    async function sharedRefresh(silent) {
+        if (!SHARED_ZONES_URL || sharedLoading) return;
+        if (!navigator.onLine) { sharedError = 'offline'; sharedRender(); return; }
+        sharedLoading = true;
+        if (!silent) sharedRender();
+        try {
+            const res = await fetch(SHARED_ZONES_URL + (SHARED_ZONES_URL.includes('?') ? '&' : '?') + 't=' + Date.now());
+            const data = await res.json();
+            if (!data || !Array.isArray(data.zones)) throw new Error('bad data');
+            sharedZones = data.zones.filter(z => z && isFinite(z.start) && isFinite(z.end) && z.geom && (z.geom.c || (z.geom.p && z.geom.p.length >= 2)));
+            sharedFetchedAt = Date.now();
+            sharedError = '';
+            const ids = new Set(sharedZones.map(z => z.id));
+            [...sharedHidden].forEach(id => { if (!ids.has(id)) sharedHidden.delete(id); });
+            sharedSave(SHARED_HIDDEN_KEY, [...sharedHidden]);
+            sharedSave(SHARED_CACHE_KEY, { at: sharedFetchedAt, zones: sharedZones });
+        } catch (e) {
+            sharedError = 'fail';
+        } finally {
+            sharedLoading = false;
+            sharedRender();
+        }
+    }
+
+    function sharedDrawOnMap(list, now) {
+        sharedLayer.clearLayers();
+        list.filter(z => !sharedHidden.has(z.id)).forEach(z => {
+            const st = sharedStatus(z, now);
+            const color = SHARED_STATUS[st].color;
+            const style = { renderer: sharedRenderer, pane: 'sharedPane', color, weight: 3, fillColor: color, fillOpacity: 0.4 };   // 跟自己畫的禁航區一樣的畫法，只用顏色區分狀態
+            let layer;
+            if (z.geom.c) layer = L.circle(z.geom.c, Object.assign({ radius: z.geom.r * 1852 }, style));
+            else if (z.type === 'line') layer = L.polyline(z.geom.p, style);
+            else layer = L.polygon(z.geom.p, style);
+            layer.bindTooltip(`共享：${z.title || '禁航區'}`, { sticky: true, direction: 'top', className: 'area-hover-tooltip' });
+            layer.bindPopup(() => sharedPopupHtml(z), { maxWidth: Math.min(300, window.innerWidth - 70), className: 'zone-pop-wrap shared-popup', autoPanPaddingTopLeft: L.point(10, 80), autoPanPaddingBottomRight: L.point(10, 20) });
+            layer._sharedId = z.id;
+            sharedLayer.addLayer(layer);
+            if (sharedShowLabels) sharedSizeLabels(z).forEach((m, i) => sharedAddLabel(m, z.id + ':' + i));
+            if (sharedShowTimes) sharedAddLabel(sharedTimeLabel(z, color), z.id + ':time');
+        });
+        if (sharedShowOnMap && !map.hasLayer(sharedLayer)) sharedLayer.addTo(map);
+        if (!sharedShowOnMap && map.hasLayer(sharedLayer)) map.removeLayer(sharedLayer);
+    }
+
+    // 共享禁航區轉成跟自己的禁航區一樣的格式，小視窗才能用同一套座標顯示
+    function sharedAsArea(z) {
+        if (z.geom.c) return { type: 'circle', points: [{ lat: z.geom.c[0], lon: z.geom.c[1] }], radiusNM: z.geom.r };
+        const points = z.geom.p.map(p => ({ lat: p[0], lon: p[1] }));
+        if (z.type === 'sector' && points.length >= 3)
+            return { type: 'sector', center: points[0], points, radiusNM: calculateDistanceNM(points[0].lat, points[0].lon, points[1].lat, points[1].lon) };
+        return { type: z.type === 'line' ? 'line' : 'polygon', points };
+    }
+    // 跟自己畫的禁航區一樣的小視窗：座標（可換格式）、複製座標，另外可以隱藏
+    function sharedPopupHtml(z) {
+        const { lines, note } = zoneCoordLines(sharedAsArea(z));
+        const id = escapeHtml(z.id);
+        const tabs = ZONE_COORD_FORMATS.map(([k, label]) =>
+            `<button type="button" class="zp-fmt${k === zoneCoordFmt ? ' on' : ''}" data-fmt="${k}" aria-pressed="${k === zoneCoordFmt}" onclick="sharedSetCoordFmt('${id}', '${k}')">${label}</button>`).join('');
+        return `<div class="zone-pop" data-shared="${id}"><b>${escapeHtml(z.title || '禁航區')}</b>　<small>${note}</small>` +
+            `<div class="zp-fmts" role="group" aria-label="座標格式">${tabs}</div>` +
+            `<ol class="zp-list">${zoneCoordListHtml(lines)}</ol>` +
+            `<button type="button" class="zp-btn zp-copy" onclick="sharedCopyCoords('${id}')">複製座標</button>` +
+            `<button type="button" class="zp-btn zp-sub shared-hide-btn" onclick="sharedHideFromPopup('${id}')">隱藏禁航區</button></div>`;
+    }
+    function sharedSetCoordFmt(id, fmt) {
+        zoneCoordFmt = fmt;
+        try { localStorage.setItem(ZONE_COORD_FMT_KEY, fmt); } catch (e) {}
+        const z = sharedZones.find(x => x.id === id);
+        const box = document.querySelector(`.leaflet-popup .zone-pop[data-shared="${CSS.escape(id)}"]`);
+        if (!z || !box) return;
+        box.querySelectorAll('.zp-fmt').forEach(b => { const on = b.dataset.fmt === fmt; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+        box.querySelector('.zp-list').innerHTML = zoneCoordListHtml(zoneCoordLines(sharedAsArea(z)).lines);
+    }
+    function sharedCopyCoords(id) {
+        const z = sharedZones.find(x => x.id === id);
+        if (!z) return;
+        const { lines } = zoneCoordLines(sharedAsArea(z));
+        const label = ZONE_COORD_FORMATS.find(f => f[0] === zoneCoordFmt)[1];
+        copyTextToClipboard(lines.join('\n'), `已複製「${z.title || '禁航區'}」的 ${lines.length} 組座標（${label}）`);
+    }
+    function sharedHideFromPopup(id) {
+        map.closePopup();
+        if (!sharedHidden.has(id)) sharedToggleZone(id);
+        showToast('已隱藏這個共享禁航區', '取消隱藏', () => { if (sharedHidden.has(id)) sharedToggleZone(id); }, 6000);
+    }
+
+    function sharedRender() {
+        const panel = document.getElementById('sharedPanel');
+        const now = Date.now();
+        const today = sharedTodayStr(now);
+        const range = sharedCurrentRange(now);
+        const list = sharedZonesForRange(range, now);
+        sharedDrawOnMap(list, now);
+        const btn = document.querySelector('.leaflet-control-shared-toggle');
+        if (btn) btn.classList.toggle('active', sharedShowOnMap || (panel && !panel.hidden));
+        if (!panel || panel.hidden) return;
+
+        const fromInput = document.getElementById('sharedFrom'), toInput = document.getElementById('sharedTo');
+        const vf = sharedPicked ? range.from : '', vt = sharedPicked ? range.to : '';
+        if (fromInput.value !== vf) fromInput.value = vf;
+        if (toInput.value !== vt) toInput.value = vt;
+        toInput.min = vf;
+        document.querySelectorAll('#sharedPanel .shared-quick-row button').forEach(b => {
+            const [a, c] = b.dataset.q.split(',').map(Number);
+            b.classList.toggle('on', sharedPicked && range.from === sharedAddDays(today, a) && range.to === sharedAddDays(today, c));
+        });
+        document.getElementById('sharedShowToggle').checked = sharedShowOnMap;
+        document.getElementById('sharedLabelToggle').checked = sharedShowLabels;
+        document.getElementById('sharedTimeToggle').checked = sharedShowTimes;
+
+        const status = document.getElementById('sharedStatus');
+        const listEl = document.getElementById('sharedList');
+        if (!SHARED_ZONES_URL) {
+            status.textContent = '共享功能還沒啟用，請稍後再試。';
+            listEl.innerHTML = '';
+            return;
+        }
+        const counts = { active: 0, upcoming: 0, ended: 0 };
+        list.forEach(z => counts[sharedStatus(z, now)]++);
+        let msg;
+        if (!sharedPicked) msg = '請先選擇日期（起、迄），或按「今天」「明天」「未來 7 天」，地圖才會顯示。';
+        else if (sharedLoading && !sharedFetchedAt) msg = '載入中…';
+        else if (!list.length) msg = range.from === today && range.to === today ? '今天目前沒有共享的禁航區。' : '這段期間沒有共享的禁航區。';
+        else msg = `共 ${list.length} 個：` + Object.keys(counts).filter(k => counts[k]).map(k => `${SHARED_STATUS[k].text} ${counts[k]}`).join('、');
+        let note = '';
+        if (sharedLoading && sharedFetchedAt) note = '更新中…';
+        else if (sharedError === 'offline') note = '目前沒有網路' + (sharedFetchedAt ? `，顯示 ${sharedFmtTime(sharedFetchedAt)} 的資料` : '');
+        else if (sharedError) note = '更新失敗' + (sharedFetchedAt ? `，顯示 ${sharedFmtTime(sharedFetchedAt)} 的資料` : '，請按 ↻ 重試');
+        else if (sharedFetchedAt) note = `${sharedFmtTime(sharedFetchedAt)} 更新`;
+        status.innerHTML = `${escapeHtml(msg)}${note ? `<span class="shared-note">${escapeHtml(note)}</span>` : ''}`;
+
+        listEl.innerHTML = list.map(z => {
+            const st = sharedStatus(z, now);
+            const loc = z.location && z.location !== 'XX' ? z.location : '';
+            const purpose = z.purpose && z.purpose !== 'XX' ? z.purpose : '';
+            const hid = sharedHidden.has(z.id);
+            return `<li class="shared-item${hid ? ' is-hidden' : ''}">
+                <button type="button" class="shared-item-main" onclick="sharedFocus('${escapeHtml(z.id)}')" title="在地圖上找到這個禁航區">
+                    <span class="shared-item-head"><span class="shared-tag shared-tag-${st}">${SHARED_STATUS[st].text}</span><b>${escapeHtml(z.title || '禁航區')}</b>${sharedIsMine(z) ? '<span class="shared-mine">你畫的</span>' : ''}</span>
+                    <span class="shared-item-sub">${escapeHtml([loc, purpose].filter(Boolean).join('・'))}</span>
+                    <span class="shared-item-sub">${escapeHtml(z.timeText || (sharedFmtTime(z.start) + ' 至 ' + sharedFmtTime(z.end)))}</span>
+                </button>
+                <span class="shared-item-btns">
+                <button type="button" class="shared-item-eye" onclick="sharedToggleZone('${escapeHtml(z.id)}')" title="${hid ? '在地圖上顯示這個禁航區' : '在地圖上隱藏這個禁航區'}" aria-label="${hid ? '顯示' : '隱藏'}" aria-pressed="${hid ? 'false' : 'true'}"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-${hid ? 'eye-off' : 'eye'}"/></svg></button>
+                </span>
+            </li>`;
+        }).join('');
+    }
+
+    function openSharedPanel() {
+        const panel = document.getElementById('sharedPanel');
+        panel.hidden = false;
+        if (!sharedPicked) sharedShowOnMap = true;   // 選好日期後就會畫在地圖上
+        sharedRender();
+        if (Date.now() - sharedFetchedAt > 60e3 || sharedError) sharedRefresh();
+        sharedStartAutoRefresh();
+    }
+    function closeSharedPanel() {
+        document.getElementById('sharedPanel').hidden = true;
+        if (!sharedPicked) sharedShowOnMap = false;
+        sharedRender();
+    }
+    function toggleSharedPanel() {
+        if (document.getElementById('sharedPanel').hidden) openSharedPanel(); else closeSharedPanel();
+    }
+    function sharedSetShow(on) {
+        sharedShowOnMap = !!on;
+        sharedRender();
+        sharedStartAutoRefresh();
+    }
+    function sharedAddDays(dateStr, days) {
+        return sharedTodayStr(sharedDayRange(dateStr).start + days * 864e5 + 3600e3);
+    }
+    // 改起或迄日期（傳 null 的那一邊不變）；起比迄晚時，另一邊自動跟著調
+    function sharedSetRange(from, to) {
+        const ok = v => v && /^\d{4}-\d{2}-\d{2}$/.test(v);
+        const cur = sharedPicked ? sharedCurrentRange() : { from: ok(from) ? from : to, to: ok(to) ? to : from };
+        let f = ok(from) ? from : cur.from, t = ok(to) ? to : cur.to;
+        if (f > t) { if (ok(from)) t = f; else f = t; }
+        if (!ok(f) || !ok(t)) return;
+        sharedRange = { from: f, to: t };
+        sharedPicked = true;
+        if (!sharedShowOnMap) { sharedShowOnMap = true; }
+        sharedRender();
+        const list = sharedZonesForRange(sharedRange);
+        if (list.length) sharedFitAll(list);
+    }
+    function sharedQuickRange(a, b) {
+        const today = sharedTodayStr();
+        sharedRange = null;
+        sharedSetRange(sharedAddDays(today, a), sharedAddDays(today, b));
+        if (a === 0 && b === 0) sharedRange = null;    // 「今天」會跟著日期自動換日
+    }
+    function sharedFitAll(list) {
+        const b = L.latLngBounds([]);
+        list.forEach(z => z.geom.c ? b.extend(L.latLng(z.geom.c).toBounds(z.geom.r * 1852 * 2)) : z.geom.p.forEach(p => b.extend(p)));
+        if (b.isValid()) map.fitBounds(b, { padding: [40, 40], maxZoom: 9 });
+    }
+    function sharedFocus(id) {
+        const z = sharedZones.find(x => x.id === id);
+        if (!z) return;
+        if (sharedHidden.has(id)) { sharedHidden.delete(id); sharedSave(SHARED_HIDDEN_KEY, [...sharedHidden]); sharedRender(); }
+        if (!sharedShowOnMap) sharedSetShow(true);
+        let target = null;
+        sharedLayer.eachLayer(l => { if (l._sharedId === id) target = l; });
+        if (!target) return;
+        const b = target.getBounds();
+        // 電腦版面板會留著，禁航區和小視窗要移到面板左邊，才不會被擋住
+        const panel = document.getElementById('sharedPanel');
+        const padR = window.innerWidth > 768 && !panel.hidden ? panel.offsetWidth + 90 : 40;
+        map.fitBounds(b, { paddingTopLeft: [40, 40], paddingBottomRight: [padR, 40], maxZoom: 10 });
+        // 手機上面板會蓋住地圖，選了就先收起來
+        if (window.innerWidth <= 768) closeSharedPanel();
+        // 關面板會重畫共享圖層，要重新找一次
+        setTimeout(() => sharedLayer.eachLayer(l => { if (l._sharedId === id) l.openPopup(b.getCenter()); }), 350);
+    }
+    function sharedStartAutoRefresh() {
+        clearInterval(sharedRefreshTimer);
+        if (!SHARED_ZONES_URL) return;
+        sharedRefreshTimer = setInterval(() => {
+            const panel = document.getElementById('sharedPanel');
+            if (sharedShowOnMap || (panel && !panel.hidden)) sharedRefresh(true); else sharedRender();
+        }, 5 * 60e3);
+    }
+
+    const SharedZonesControl = L.Control.extend({
+        options: { position: 'topright' },
+        onAdd: function () {
+            const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control zx-only');
+            const link = L.DomUtil.create('a', 'leaflet-control-shared-toggle', container);
+            link.innerHTML = '<svg class="zx-ico" aria-hidden="true"><use href="#zxi-globe"/></svg>';
+            link.href = '#';
+            link.title = '共享禁航區：看大家畫過的禁航區';
+            link.setAttribute('aria-label', '共享禁航區');
+            L.DomEvent.disableClickPropagation(container);
+            L.DomEvent.on(link, 'click', L.DomEvent.stop).on(link, 'click', toggleSharedPanel);
+            return container;
+        }
+    });
+    new SharedZonesControl().addTo(map);
+    (function () {
+        const panel = document.getElementById('sharedPanel');
+        map.getContainer().appendChild(panel);
+        L.DomEvent.disableClickPropagation(panel);
+        L.DomEvent.disableScrollPropagation(panel);
+        // 點面板以外的地方就關閉面板
+        map.on('click', e => {
+            const t = e.originalEvent && e.originalEvent.target;
+            // 面板裡的按鈕按下後清單會重畫，按鈕已經不在畫面上，這種點擊不算點到外面
+            if (panel.hidden || !t || !t.isConnected || panel.contains(t)) return;
+            closeSharedPanel();
+        });
+        document.addEventListener('click', e => {
+            if (panel.hidden || map.getContainer().contains(e.target) || !e.target.isConnected) return;
+            closeSharedPanel();
+        });
+    })();
+    sharedRender();
+    if (sharedShowOnMap) { sharedRefresh(true); sharedStartAutoRefresh(); }
+    setTimeout(sharedFlushQueue, 3000);
     applyUiTheme(getUiTheme());
 
     // ===================== 復原／重做（Beta） =====================
