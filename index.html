@@ -1147,7 +1147,13 @@
         .shared-panel .shared-item-head b { word-break: break-all; }
         .shared-panel .shared-item-sub { color: var(--zx-ink-2, #44576e); font-size: 12px; }
         .shared-panel .shared-item-add { flex-shrink: 0; align-self: center; min-height: 36px; padding: 0 10px; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: transparent; color: var(--zx-ink, #10233b); font-size: 12px; white-space: nowrap; cursor: pointer; }
-        .shared-panel .shared-item-add:hover { background: var(--zx-sunken, #eef2f7); }
+        .shared-panel .shared-item-add:hover, .shared-panel .shared-item-eye:hover { background: var(--zx-sunken, #eef2f7); }
+        .shared-panel .shared-item-btns { flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+        .shared-panel .shared-item-btns .shared-item-add { align-self: auto; }
+        .shared-panel .shared-item-eye { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: transparent; color: var(--zx-ink, #10233b); cursor: pointer; }
+        .shared-panel .shared-item-eye .zx-ico { width: 20px; height: 20px; }
+        .shared-panel .shared-item.is-hidden .shared-item-main { opacity: 0.45; }
+        .shared-panel .shared-item.is-hidden .shared-item-eye { color: var(--zx-ink-3, #6c8097); }
         .shared-panel .shared-mine { font-size: 11px; color: var(--zx-ink-3, #6c8097); border: 1px solid var(--zx-line-strong, #ccc); border-radius: 999px; padding: 0 6px; }
         .shared-panel .shared-foot { padding: 6px 14px 10px; font-size: 11px; color: var(--zx-ink-3, #6c8097); border-top: 1px solid var(--zx-line, #e2e8f0); }
         html[data-ui="zx-dark"] .shared-panel input[type="date"] { color-scheme: dark; }
@@ -1165,7 +1171,9 @@
         html[data-ui^="zx"] .leaflet-bar a.leaflet-control-shared-toggle.active > .zx-ico { color: #1b1203; }
         @media (max-width: 768px) {
             #map .shared-panel { top: 10px; left: 10px; right: 64px; width: auto; max-height: 75%; }
-            #map .shared-panel .shared-item-add { min-height: 40px; }
+            #map .shared-panel .shared-item-add { min-height: 40px; width: 64px; padding: 0 4px; }
+            #map .shared-panel .shared-item-btns { flex-direction: column; gap: 6px; }
+            #map .shared-panel .shared-item-eye { width: 64px; height: 40px; }
             #map .shared-panel .shared-date-row { flex-direction: column; align-items: stretch; gap: 6px; }
             #map .shared-panel .shared-date-lbl input { height: 40px; font-size: 16px; }
             #map .shared-panel .shared-quick-row .shared-today-btn { height: 40px; padding: 0 4px; }
@@ -1438,10 +1446,10 @@
             <details class="guide-section">
                 <summary>🌐 共享禁航區</summary>
                 <ul>
-                    <li><b>是什麼：</b>所有使用者成功畫出的禁航區都會集中在一起，大家都看得到。按地圖右上角工具列最下面的地球按鈕打開「共享禁航區」面板，再按一次或按 ✕ 關閉（電腦版面板在工具列左邊；手機版在地圖上方）。每次打開網站時，共享的禁航區預設不顯示；打開面板後要先選日期，地圖和清單才會出現。</li>
+                    <li><b>是什麼：</b>所有使用者成功畫出的禁航區都會集中在一起，大家都看得到。按地圖右上角工具列最下面的地球按鈕打開「共享禁航區」面板，再按一次、按 ✕，或點面板以外的地方就會關閉（電腦版面板在工具列左邊；手機版在地圖上方）。每次打開網站時，共享的禁航區預設不顯示；打開面板後要先選日期，地圖和清單才會出現。</li>
                     <li><b>選日期：</b>在「起」「迄」選日期（只選一邊時，另一邊會自動設成同一天），地圖會框出這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
                     <li><b>顏色：</b>紅色框＝進行中、紫色框＝還沒開始、灰色框＝已結束，畫法跟你自己的禁航區一樣。共享的禁航區畫在你自己的禁航區下面，不會擋到你自己的。</li>
-                    <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。清單很長時，往上滑整個面板，日期和勾選就會捲上去，清單可以看到更多筆。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）；按「＋ 卡片」把它的原文加進你的禁航區卡片並畫出來。標著「你畫的」是你自己分享出去的。</li>
+                    <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。清單很長時，往上滑整個面板，日期和勾選就會捲上去，清單可以看到更多筆。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）；按「＋ 卡片」把它的原文加進你的禁航區卡片並畫出來。每筆旁邊的眼睛按鈕可以單獨顯示或隱藏那個禁航區：眼睛睜開＝顯示，劃斜線＝隱藏（隱藏的那筆在清單裡會變淡）；你的選擇會記住，點那筆找它時也會自動顯示回來。標著「你畫的」是你自己分享出去的。</li>
                     <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出小視窗，可以按「加入我的禁航區卡片」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑；勾選「顯示時間」會在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」。「顯示時間」預設打開、「顯示邊長／半徑」預設關閉，可以自己勾選，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
                     <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆。沒有網路時會先記著，連上網路再自動上傳。</li>
@@ -1793,6 +1801,7 @@
             '你成功畫出、而且時間完整的禁航區，會自動分享給所有人；同一個禁航區只會存一筆。',
             '已經結束的禁航區在「今天」不會顯示，資料保留 30 天，期間選過去的日期還查得到。',
             '清單上按「＋ 卡片」可以把別人畫的禁航區原文直接加進你的卡片。',
+            '每個共享禁航區旁邊都有眼睛按鈕，可以單獨顯示或隱藏；點面板以外的地方就能關閉面板。',
             '打開面板後先選好日期才會顯示；手機上整個面板可以往上滑，清單看得更多。',
             '面板裡有「顯示邊長／半徑」和「顯示時間」兩個勾選：一個像自己的禁航區一樣標出每邊幾浬和半徑，一個在禁航區下方標出管制時間；標籤可以拖曳移位。',
         ] },
@@ -6289,6 +6298,13 @@ ${coords}
     let sharedShowLabels = !!sharedLoad(SHARED_LABEL_KEY, false);   // 共享禁航區的邊長／半徑標籤，預設不顯示
     const SHARED_TIME_KEY = 'nofly-shared-times';
     let sharedShowTimes = !!sharedLoad(SHARED_TIME_KEY, true);      // 共享禁航區的時間標籤，預設顯示
+    const SHARED_HIDDEN_KEY = 'nofly-shared-hidden';
+    const sharedHidden = new Set(Array.isArray(sharedLoad(SHARED_HIDDEN_KEY, [])) ? sharedLoad(SHARED_HIDDEN_KEY, []) : []);   // 使用者個別隱藏的共享禁航區
+    function sharedToggleZone(id) {
+        if (sharedHidden.has(id)) sharedHidden.delete(id); else sharedHidden.add(id);
+        sharedSave(SHARED_HIDDEN_KEY, [...sharedHidden]);
+        sharedRender();
+    }
 
     // 跟自己的禁航區一樣的邊長／半徑標籤，但不能拖曳、點了也沒反應（共享的不能編輯）
     function sharedSizeLabels(z) {
@@ -6411,6 +6427,9 @@ ${coords}
             sharedZones = data.zones.filter(z => z && isFinite(z.start) && isFinite(z.end) && z.geom && (z.geom.c || (z.geom.p && z.geom.p.length >= 2)));
             sharedFetchedAt = Date.now();
             sharedError = '';
+            const ids = new Set(sharedZones.map(z => z.id));
+            [...sharedHidden].forEach(id => { if (!ids.has(id)) sharedHidden.delete(id); });
+            sharedSave(SHARED_HIDDEN_KEY, [...sharedHidden]);
             sharedSave(SHARED_CACHE_KEY, { at: sharedFetchedAt, zones: sharedZones });
         } catch (e) {
             sharedError = 'fail';
@@ -6422,7 +6441,7 @@ ${coords}
 
     function sharedDrawOnMap(list, now) {
         sharedLayer.clearLayers();
-        list.forEach(z => {
+        list.filter(z => !sharedHidden.has(z.id)).forEach(z => {
             const st = sharedStatus(z, now);
             const color = SHARED_STATUS[st].color;
             const style = { renderer: sharedRenderer, pane: 'sharedPane', color, weight: 3, fillColor: color, fillOpacity: 0.4 };   // 跟自己畫的禁航區一樣的畫法，只用顏色區分狀態
@@ -6501,13 +6520,17 @@ ${coords}
             const st = sharedStatus(z, now);
             const loc = z.location && z.location !== 'XX' ? z.location : '';
             const purpose = z.purpose && z.purpose !== 'XX' ? z.purpose : '';
-            return `<li class="shared-item">
+            const hid = sharedHidden.has(z.id);
+            return `<li class="shared-item${hid ? ' is-hidden' : ''}">
                 <button type="button" class="shared-item-main" onclick="sharedFocus('${escapeHtml(z.id)}')" title="在地圖上找到這個禁航區">
                     <span class="shared-item-head"><span class="shared-tag shared-tag-${st}">${SHARED_STATUS[st].text}</span><b>${escapeHtml(z.title || '禁航區')}</b>${sharedIsMine(z) ? '<span class="shared-mine">你畫的</span>' : ''}</span>
                     <span class="shared-item-sub">${escapeHtml([loc, purpose].filter(Boolean).join('・'))}</span>
                     <span class="shared-item-sub">${escapeHtml(z.timeText || (sharedFmtTime(z.start) + ' 至 ' + sharedFmtTime(z.end)))}</span>
                 </button>
+                <span class="shared-item-btns">
+                <button type="button" class="shared-item-eye" onclick="sharedToggleZone('${escapeHtml(z.id)}')" title="${hid ? '在地圖上顯示這個禁航區' : '在地圖上隱藏這個禁航區'}" aria-label="${hid ? '顯示' : '隱藏'}" aria-pressed="${hid ? 'false' : 'true'}"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-${hid ? 'eye-off' : 'eye'}"/></svg></button>
                 ${z.text ? `<button type="button" class="shared-item-add" onclick="sharedAddToCards('${escapeHtml(z.id)}')" title="把這個禁航區的原文加進我的卡片" aria-label="加入我的禁航區卡片">＋ 卡片</button>` : ''}
+                </span>
             </li>`;
         }).join('');
     }
@@ -6564,6 +6587,7 @@ ${coords}
     function sharedFocus(id) {
         const z = sharedZones.find(x => x.id === id);
         if (!z) return;
+        if (sharedHidden.has(id)) { sharedHidden.delete(id); sharedSave(SHARED_HIDDEN_KEY, [...sharedHidden]); sharedRender(); }
         if (!sharedShowOnMap) sharedSetShow(true);
         let target = null;
         sharedLayer.eachLayer(l => { if (l._sharedId === id) target = l; });
@@ -6616,6 +6640,17 @@ ${coords}
         map.getContainer().appendChild(panel);
         L.DomEvent.disableClickPropagation(panel);
         L.DomEvent.disableScrollPropagation(panel);
+        // 點面板以外的地方就關閉面板
+        map.on('click', e => {
+            const t = e.originalEvent && e.originalEvent.target;
+            // 面板裡的按鈕按下後清單會重畫，按鈕已經不在畫面上，這種點擊不算點到外面
+            if (panel.hidden || !t || !t.isConnected || panel.contains(t)) return;
+            closeSharedPanel();
+        });
+        document.addEventListener('click', e => {
+            if (panel.hidden || map.getContainer().contains(e.target) || !e.target.isConnected) return;
+            closeSharedPanel();
+        });
     })();
     sharedRender();
     if (sharedShowOnMap) { sharedRefresh(true); sharedStartAutoRefresh(); }
