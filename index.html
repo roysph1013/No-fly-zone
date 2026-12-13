@@ -1325,7 +1325,7 @@
                     <li>度-分：<code>35-23.50N 119-35.92E</code></li>
                     <li>度分秒：<code>35°58′00″N 121°34′00″E</code>（全形、半形符號都可以）</li>
                     <li>中文：<code>北緯35度58分00秒、東經121度34分00秒</code></li>
-                    <li>FAA／ICAO：<code>390000N1200000E</code>、<code>N390000.50E1200000.25</code></li>
+                    <li>FAA／ICAO：<code>390000N1200000E</code>、<code>N390000.50E1200000.25</code>、<code>N3424E12152</code>（只寫到分也可以）</li>
                     <li>十進位：<code>30.5, 125.0</code></li>
                     <li>只貼經緯度也可以：一行一個點，3 點以上會畫成多邊形、2 點畫成線。上面幾種寫法都行，也可以只用空白分隔，例如 <code>27 120.83</code>（十進位）、<code>27 00 00 120 50 00</code>（度 分 秒 度 分 秒）、<code>27 00 120 50</code>（度 分 度 分）。只有 1 個點無法畫成禁航區。</li>
                     <li>形狀：多邊形（幾點連線）、圓形（以…為中心、半徑…海里或公里；寫成「海浬」「海裡」「海哩」也可以）、扇形、兩點連線的航段管制。</li>
@@ -1519,7 +1519,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v52；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v53；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1746,10 +1746,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v52';
+    const APP_VERSION = 'v53';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v53', items: ['修正：方位字母寫在前面、只寫到「分」的座標（例如 N3424E12152-N3413E12137，中國 NOTAM 常見），原本只抓到 1 個點、其他被當成超出範圍，現在能正確畫出。', '修正：「N25 30 E121 30」這種用空白分開的寫法也不會再抓錯點。'] },
         { version: 'v52', items: [
             '新功能「共享禁航區」：地圖右上角新增地球按鈕，可以看到所有使用者畫過的禁航區。',
             '選「起」「迄」日期（或按「今天」「明天」「未來 7 天」），地圖會框出這段期間有管制的禁航區，並標示進行中、未開始、已結束。',
@@ -3820,7 +3821,8 @@
             rawCoords.push({ lat, lon });
         };
 
-        const dmsWithDotRegex = /([NS])\s*(\d{6}(?:\.\d+)?)\s*([EW])\s*(\d{7}(?:\.\d+)?)/gi;
+        // 方位字母在前的緊湊寫法：度分秒 N390000.50E1200000.25，或只到分的 N3424E12152（中國 NOTAM 常見）
+        const dmsWithDotRegex = /([NS])\s*(\d{4}(?:\d{2})?(?:\.\d+)?)(?!\d)\s*([EW])\s*(\d{5}(?:\d{2})?(?:\.\d+)?)(?!\d)/gi;
         let dmsDotMatch;
         let foundDmsDot = false;
         while ((dmsDotMatch = dmsWithDotRegex.exec(cleanText)) !== null) {
@@ -3842,14 +3844,14 @@
             }
 
             if (!foundFaa || rawCoords.length === 0) {
-                const suffixRegex1 = /([\d°'\"\.\-\s]+[NSns])\s*[,;、\s]*\s*([\d°'\"\.\-\s]+[EWew])/g;
+                const suffixRegex1 = /(\d[\d°'\"\.\-\s]*[NSns])\s*[,;、\s]*\s*(\d[\d°'\"\.\-\s]*[EWew])/g;
                 let match;
                 while ((match = suffixRegex1.exec(cleanText)) !== null) {
                     pushIfValid(parseSingleCoordinate(match[1], false), parseSingleCoordinate(match[2], true));
                 }
 
                 if (rawCoords.length === 0) {
-                    const suffixRegex2 = /([\d°'\"\.\-\s]+[EWew])\s*[,;、\s]*\s*([\d°'\"\.\-\s]+[NSns])/g;
+                    const suffixRegex2 = /(\d[\d°'\"\.\-\s]*[EWew])\s*[,;、\s]*\s*(\d[\d°'\"\.\-\s]*[NSns])/g;
                     while ((match = suffixRegex2.exec(cleanText)) !== null) {
                         pushIfValid(parseSingleCoordinate(match[2], false), parseSingleCoordinate(match[1], true));
                     }
