@@ -364,24 +364,6 @@
         .leaflet-tooltip.launch-site-label::before {
             border-top-color: #d69e2e;
         }
-        .launch-site-marker.sea {
-            width: 22px; height: 22px; font-size: 13px;
-            border-radius: 50%;
-            background: rgba(43, 108, 176, 0.9);
-            border: 2px solid #fff;
-            box-sizing: border-box;
-            line-height: 18px;
-        }
-        .leaflet-tooltip.launch-site-label.sea {
-            border-color: #2b6cb0;
-            color: #1a4b80;
-        }
-        .leaflet-tooltip.launch-site-label.sea::before {
-            border-top-color: #2b6cb0;
-        }
-        .launch-sea-pop { font-size: 12px; line-height: 1.5; min-width: 180px; }
-        .launch-sea-pop b { font-size: 13px; }
-        .launch-sea-note { margin-top: 4px; opacity: 0.7; font-size: 11px; }
 
         .leaflet-tooltip.area-hover-tooltip {
             background: rgba(26, 32, 44, 0.9);
@@ -1473,7 +1455,7 @@
                 <ul>
                     <li>地圖右上角的工具列，由上到下是：圖層、📐 測量與標記、⛶ 截圖模式、🌐 共享禁航區（地球圖示）。GARS 模式沒有 📐。</li>
                     <li>圖層：底圖預設是 Google 衛星圖，也可以改選「Esri 衛星圖（備用）」、OpenStreetMap、「灰調電子地圖」（GARS 模式預設，灰色、看格線比較清楚）或「暗色電子地圖」（深底淺字，禁航區和飛行路徑更醒目）；Google 衛星圖載不出來時，會自動改用 Esri 並跳出提示。也可以開啟 Google 中文地名標籤，或 Esri 英文地名／國界標籤。</li>
-                    <li>圖層裡的「地圖顯示」：顯示禁航區尺寸（邊長標籤）、防空識別區 (ADIZ)、海峽中線（紅色細線，預設關閉）、發射場位置（太原、酒泉、西昌、海南商業、文昌、山東煙臺東方航天港；藍底圓圈是海上發射點：陽江、日照兩處、上海東部海域，點一下可看依據的航警和管制時間，海上發射每次位置不一定相同）；GARS 模式另外多了「顯示 GARS 網格」「顯示邊緣經緯度尺規」。</li>
+                    <li>圖層裡的「地圖顯示」：顯示禁航區尺寸（邊長標籤）、防空識別區 (ADIZ)、海峽中線（紅色細線，預設關閉）、發射場位置（太原、酒泉、西昌、海南商業、文昌、山東煙臺東方航天港）；GARS 模式另外多了「顯示 GARS 網格」「顯示邊緣經緯度尺規」。</li>
                     <li>滑鼠移到禁航區上會顯示「禁航區 #N」。</li>
                     <li>點地圖上畫好的禁航區會跳出小視窗：標題下面寫著管制時間（原文沒抓到時間時不顯示），上方選座標格式（度-分、度分秒、十進位、NOTAM），下方列出這個禁航區的所有端點座標（幾個點就列幾組；圓形是圓心，扇形是圓心和弧線兩端），按「複製座標」一次複製全部（一行一組）；「隱藏禁航區」暫時把它從地圖上拿掉（要再顯示，按提示列的「取消隱藏」或卡片上的「🙈 隱藏」）；「隱藏尺寸標籤」只收起這個禁航區的邊長標籤，再點禁航區按「顯示尺寸標籤」就回來（重新整理網頁後會恢復顯示）。按「刪除這個禁航區」會連同卡片一起刪掉，可以按提示列的「復原」救回來。格式選擇會記在這台裝置上。GARS 模式時點禁航區則是顯示它涵蓋的 GARS 格。</li>
                     <li>邊長標籤可以拖曳移位；點一下標籤可以刪除（電腦也可以按 Delete 鍵）。</li>
@@ -1901,7 +1883,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v60', items: ['新功能：共享禁航區清單每一筆多了文件按鈕，按下去可以看到當初貼進來的航警或 NOTAM 原文，也能一鍵複製。地圖上共享禁航區的小視窗也多了「原文」。', '新增發射場：地圖上多標了「山東煙臺東方航天港」，另外用藍底圓圈標出四個海上發射點（陽江、日照兩處、上海東部海域），座標取自過去發射的航警，點一下可看依據的航警和時間。', '改進：點地圖上的禁航區跳出的小視窗，標題下面多一行管制時間（開始和結束的日期時間），不用另外查。'] },
+        { version: 'v60', items: ['新功能：共享禁航區清單每一筆多了文件按鈕，按下去可以看到當初貼進來的航警或 NOTAM 原文，也能一鍵複製。地圖上共享禁航區的小視窗也多了「原文」。', '新增發射場：地圖上多標了「山東煙臺東方航天港」。', '改進：點地圖上的禁航區跳出的小視窗，標題下面多一行管制時間（開始和結束的日期時間），不用另外查。'] },
         { version: 'v59', items: ['新功能：圖層多了「暗色電子地圖」，深底淺字的繁體中文地圖，禁航區和飛行路徑在上面更醒目。', '改進：「飛行路徑」從發射點往反方向多畫一段虛線，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。', '改進：飛行方向的實線末端加上箭頭，一眼看出往哪裡飛。'] },
         { version: 'v58', items: ['改進：「飛行路徑」會自動判斷發射區，從發射區沿地球弧度（大圓，火箭不轉向時實際會飛的路線）往其他禁航區的方向畫出一整條弧線，不會再為了穿過每個禁航區中心而折來折去。判斷錯了可以按「換發射區」。', '新功能：畫好後會告訴你路徑實際穿過哪些禁航區；沒穿過的，點路徑可以看到最近相距幾公里。'] },
         { version: 'v57', items: ['改進：共享禁航區清單的按鈕變小、排成一列放在每筆右上角，標題和時間可以用整行寬度，清單更好讀。地圖小視窗的「隱藏」「加到專案」「撤銷」也併成一列。'] },
@@ -2817,19 +2799,14 @@
         { name: '四川西昌衛星發射中心', lat: 28.246017, lon: 102.026556 },
         { name: '海南商業航天發射場', lat: 19.596875, lon: 110.930703 },
         { name: '海南文昌航天發射場', lat: 19.614472, lon: 110.951097 },
-        { name: '山東煙臺東方航天港', lat: 36.6716, lon: 121.2426 },
-        // 海上發射點：取自海事局航警的發射中心（度分換算為十進位），每次發射位置不一定相同
-        { name: '陽江海上發射點', lat: 21.1367, lon: 112.6867, sea: true, nav: '粤航警874/26', time: '2026/11/30–12/1（力箭一號 12/1 發射）' },
-        { name: '日照海上發射點（10月）', lat: 35.3917, lon: 119.5987, sea: true, nav: '鲁航警906/26', time: '2026/10/19–10/21' },
-        { name: '日照海上發射點（12月）', lat: 35.1502, lon: 120.7722, sea: true, nav: '鲁航警1089/26', time: '2026/12/14–12/16' },
-        { name: '上海東部海上發射點', lat: 31.2030, lon: 123.7115, sea: true, nav: '沪航警561/26', time: '2026/7/20–7/22' }
+        { name: '山東煙臺東方航天港', lat: 36.6716, lon: 121.2426 }
     ];
 
     const launchSiteLayerGroup = L.layerGroup();
     launchSites.forEach(site => {
         const icon = L.divIcon({
             className: '',
-            html: site.sea ? '<div class="launch-site-marker sea">🚀</div>' : '<div class="launch-site-marker">🚀</div>',
+            html: '<div class="launch-site-marker">🚀</div>',
             iconSize: [22, 22],
             iconAnchor: [11, 11]
         });
@@ -2838,16 +2815,8 @@
             permanent: true,
             direction: 'top',
             offset: [0, -10],
-            className: site.sea ? 'launch-site-label sea' : 'launch-site-label'
+            className: 'launch-site-label'
         });
-        if (site.sea) {
-            marker.bindPopup(
-                `<div class="launch-sea-pop"><b>${site.name}</b>` +
-                `<div>依據：${site.nav}</div><div>管制：${site.time}</div>` +
-                `<div>座標：${site.lat.toFixed(4)}, ${site.lon.toFixed(4)}</div>` +
-                `<div class="launch-sea-note">海上發射每次位置不一定相同，僅供參考</div></div>`
-            );
-        }
         launchSiteLayerGroup.addLayer(marker);
     });
     launchSiteLayerGroup.addTo(map); // 預設顯示
@@ -4333,10 +4302,7 @@
         { lat: 28.25, lon: 102.03 },  // 西昌
         { lat: 19.61, lon: 110.95 },  // 文昌
         { lat: 36.6716, lon: 121.2426 },  // 山東煙臺東方航天港（海陽，黃海海上發射）
-        { lat: 35.3917, lon: 119.5987 },  // 日照海上發射點（鲁航警906/26）
-        { lat: 35.1502, lon: 120.7722 },  // 日照海上發射點（鲁航警1089/26）
-        { lat: 21.1367, lon: 112.6867 },  // 陽江海上發射點（粤航警874/26）
-        { lat: 31.2030, lon: 123.7115 },  // 上海東部海上發射點（沪航警561/26）
+        { lat: 35.42, lon: 119.53 },  // 日照（黃海海上發射）
         { lat: 39.66, lon: 124.70 },  // 北韓西海
         { lat: 30.40, lon: 130.97 },  // 種子島
         { lat: 31.25, lon: 131.08 }   // 內之浦
