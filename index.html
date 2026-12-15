@@ -122,7 +122,19 @@
         .whatsnew-list { padding-left: 22px; }
 
         /* 網頁內確認視窗與提示列 */
-        #confirmModal .modal-panel { max-width: 420px; }
+        #confirmModal .modal-panel, #revokeModal .modal-panel { max-width: 420px; }
+        #revokeModal .revoke-zone { font-weight: bold; margin-bottom: 8px; word-break: break-all; }
+        #revokeModal .revoke-opts { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; }
+        #revokeModal .revoke-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border: 1px solid #cbd5e0; border-radius: 8px; cursor: pointer; }
+        #revokeModal .revoke-opt:has(input:checked) { border-color: #e53e3e; background: rgba(229, 62, 62, 0.08); }
+        #revokeModal .revoke-opt input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
+        #revokeModal .revoke-other { width: 100%; min-height: 64px; padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 16px; font-family: inherit; resize: vertical; background: #fff; color: #2d3748; }
+        #revokeModal .revoke-other[hidden] { display: none; }
+        #revokeModal .revoke-note { font-size: 12px; color: #718096; margin-top: 8px; }
+        #revokeModal .modal-footer button:disabled { opacity: 0.45; cursor: not-allowed; }
+        html[data-ui^="zx"] #revokeModal .revoke-opt, html[data-ui^="zx"] #revokeModal .revoke-other { border-color: var(--zx-line-strong); }
+        html[data-ui^="zx"] #revokeModal .revoke-other { background: var(--zx-input, var(--zx-panel)); color: var(--zx-ink); }
+        html[data-ui^="zx"] #revokeModal .revoke-note { color: var(--zx-ink-3); }
         .modal-btn-danger { background: #e53e3e; }
         .modal-btn-danger:hover { background: #c53030; }
         .app-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 4500; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); background: #2d3748; color: #ffffff; padding: 10px 14px 10px 18px; border-radius: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); font-size: 14px; font-weight: bold; }
@@ -232,8 +244,8 @@
             .btn-help { padding: 6px 12px; font-size: 13px; }
             .guide-section > summary { padding: 12px; }
             /* 更新重點、確認視窗在手機上維持置中的小視窗，不佔滿全螢幕 */
-            #whatsNewModal, #confirmModal, #contactModal { padding: 20px 16px; }
-            #contactModal .modal-panel, #whatsNewModal .modal-panel, #confirmModal .modal-panel { height: auto; max-height: 80dvh; border-radius: 12px; }
+            #whatsNewModal, #confirmModal, #contactModal, #revokeModal { padding: 20px 16px; }
+            #contactModal .modal-panel, #whatsNewModal .modal-panel, #confirmModal .modal-panel, #revokeModal .modal-panel { height: auto; max-height: 80dvh; border-radius: 12px; }
             /* 手機的提示列放在上方，避免被底部控制面板蓋住 */
             .app-toast { top: calc(12px + env(safe-area-inset-top)); bottom: auto; }
             .app-toast .app-toast-action { min-height: 36px; }
@@ -1126,7 +1138,20 @@
         .shared-panel .shared-item-eye { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: transparent; color: var(--zx-ink, #10233b); cursor: pointer; }
         .shared-panel .shared-item-eye .zx-ico { width: 20px; height: 20px; }
         .shared-panel .shared-item.is-hidden .shared-item-main { opacity: 0.45; }
-        .shared-panel .shared-item.is-hidden .shared-item-eye { color: var(--zx-ink-3, #6c8097); }
+        .shared-panel .shared-item.is-hidden .shared-item-eye:not(.shared-item-add) { color: var(--zx-ink-3, #6c8097); }
+        .shared-panel .shared-item-add.is-added { color: #0f766e; border-color: #0f766e; }
+        html[data-ui="zx-dark"] .shared-panel .shared-item-add.is-added { color: #5eead4; border-color: #5eead4; }
+        .shared-panel .shared-item-btns { display: grid; grid-auto-flow: row; grid-template-columns: repeat(2, auto); align-content: center; }
+        .shared-panel .shared-item-btns .shared-item-revoke { grid-column: 1 / -1; }
+        .shared-panel .shared-item-revoke { height: 36px; min-width: 44px; padding: 0 8px; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: transparent; color: #b91c1c; font-size: 13px; font-weight: bold; white-space: nowrap; cursor: pointer; }
+        .shared-panel .shared-item-revoke:hover { background: var(--zx-sunken, #eef2f7); }
+        .shared-panel .shared-item-revoke:disabled { opacity: 0.5; cursor: wait; }
+        .shared-panel .shared-item-revoke.is-undo { color: var(--zx-ink, #10233b); font-weight: normal; }
+        html[data-ui="zx-dark"] .shared-panel .shared-item-revoke { color: #fca5a5; }
+        html[data-ui="zx-dark"] .shared-panel .shared-item-revoke.is-undo { color: var(--zx-ink, #10233b); }
+        .shared-panel .shared-item.is-revoked .shared-item-main { opacity: 0.5; }
+        .shared-panel .shared-item.is-revoked .shared-item-head b { text-decoration: line-through; }
+        .shared-panel .shared-item-reason { font-size: 12px; color: var(--zx-ink-2, #44576e); word-break: break-all; }
         .shared-panel .shared-mine { font-size: 11px; color: var(--zx-ink-3, #6c8097); border: 1px solid var(--zx-line-strong, #ccc); border-radius: 999px; padding: 0 6px; }
         .shared-panel .shared-foot { padding: 6px 14px 10px; font-size: 11px; color: var(--zx-ink-3, #6c8097); border-top: 1px solid var(--zx-line, #e2e8f0); }
         html[data-ui="zx-dark"] .shared-panel input[type="date"] { color-scheme: dark; }
@@ -1134,6 +1159,7 @@
         .shared-tag-active { background: #e11d48; }
         .shared-tag-upcoming { background: #7c3aed; }
         .shared-tag-ended { background: #718096; }
+        .shared-tag-revoked { background: #334155; }
         .shared-time-icon { background: none; border: none; }
         .shared-time-lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, 20px); white-space: nowrap; color: #fff; font-size: 12px; font-weight: bold; line-height: 1.3; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); cursor: move; }
         html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-shared-toggle.active { background-color: #ff9f0a !important; }
@@ -1141,6 +1167,7 @@
         @media (max-width: 768px) {
             #map .shared-panel { top: 10px; left: 10px; right: 64px; width: auto; max-height: 75%; }
             #map .shared-panel .shared-item-eye { width: 44px; height: 44px; }
+            #map .shared-panel .shared-item-revoke { height: 44px; }
             #map .shared-panel .shared-date-row { flex-direction: column; align-items: stretch; gap: 6px; }
             #map .shared-panel .shared-date-lbl input { height: 40px; font-size: 16px; }
             #map .shared-panel .shared-quick-row .shared-today-btn { height: 40px; padding: 0 4px; }
@@ -1408,7 +1435,9 @@
                     <li><b>選日期：</b>在「起」「迄」選日期（只選一邊時，另一邊會自動設成同一天），地圖會框出這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
                     <li><b>顏色：</b>紅色框＝進行中、紫色框＝還沒開始、灰色框＝已結束，畫法跟你自己的禁航區一樣。共享的禁航區畫在你自己的禁航區下面，不會擋到你自己的。</li>
                     <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。清單很長時，往上滑整個面板，日期和勾選就會捲上去，清單可以看到更多筆。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）。每筆旁邊的眼睛按鈕可以單獨顯示或隱藏那個禁航區：眼睛睜開＝顯示，劃斜線＝隱藏（隱藏的那筆在清單裡會變淡）；你的選擇會記住，點那筆找它時也會自動顯示回來。標著「你畫的」是你自己分享出去的。</li>
-                    <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出跟你自己的禁航區一樣的小視窗：可以切換座標格式（度-分、度分秒、十進位、NOTAM）、按「複製座標」，也可以按「隱藏禁航區」把它隱藏（跳出的提示可以按「取消隱藏」）。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑；勾選「顯示時間」會在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」。「顯示時間」預設打開、「顯示邊長／半徑」預設關閉，可以自己勾選，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
+                    <li><b>＋ 加到我的專案：</b>每筆旁邊的「＋」按鈕會把那個禁航區的原文放進你目前專案的一張卡片（有空白卡片就填進去，沒有就新增一張）並畫出來，之後可以照常編輯、改顏色、複製簡報文字。已經在專案裡的，按鈕會變成打勾。地圖上的小視窗也有「加到我的專案」。</li>
+                    <li><b>撤銷：</b>航警發布後又臨時取消時，按那筆旁邊的「撤銷」，會跳出視窗請你選原因：「官方已公佈撤銷禁航區」「此禁航區資訊有誤」或「其他」（選「其他」要自己寫原因），選好後按「撤銷」，它就不會再畫在所有使用者的共享地圖上；清單裡會留在最後面、變淡，標「已撤銷」並寫出撤銷原因。按錯了可以按提示列的「復原」，或之後按那筆的「恢復」。撤銷會影響所有人，請確認真的取消了再按。地圖上的小視窗也有「撤銷禁航區」。</li>
+                    <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出跟你自己的禁航區一樣的小視窗：可以切換座標格式（度-分、度分秒、十進位、NOTAM）、按「複製座標」，也可以按「隱藏禁航區」把它隱藏（跳出的提示可以按「取消隱藏」），或按「加到我的專案」「撤銷禁航區」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑；勾選「顯示時間」會在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」。「顯示時間」預設打開、「顯示邊長／半徑」預設關閉，可以自己勾選，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
                     <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆。沒有網路時會先記著，連上網路再自動上傳。</li>
                     <li><b>更新：</b>面板打開或共享的框顯示在地圖上時，每 5 分鐘自動更新一次，也可以按面板右上角的 ↻ 立刻更新。沒有網路時會顯示上次下載的資料。</li>
@@ -1521,7 +1550,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v55；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v56；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1690,6 +1719,31 @@
     </div>
 </div>
 
+<!-- 共享禁航區：撤銷時選原因 -->
+<div id="revokeModal" class="modal-overlay" hidden onclick="if (event.target === this) closeRevokeDialog(false)">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="revokeTitle">
+        <div class="modal-header">
+            <h3 id="revokeTitle">撤銷禁航區</h3>
+            <button class="modal-close" onclick="closeRevokeDialog(false)" aria-label="關閉">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="revoke-zone" id="revokeZoneName"></div>
+            <div>請選擇撤銷原因：</div>
+            <div class="revoke-opts" role="radiogroup" aria-label="撤銷原因">
+                <label class="revoke-opt"><input type="radio" name="revokeReason" value="官方已公佈撤銷禁航區" onchange="revokeDialogSync()"> 官方已公佈撤銷禁航區</label>
+                <label class="revoke-opt"><input type="radio" name="revokeReason" value="此禁航區資訊有誤" onchange="revokeDialogSync()"> 此禁航區資訊有誤</label>
+                <label class="revoke-opt"><input type="radio" name="revokeReason" value="其他" onchange="revokeDialogSync(true)"> 其他</label>
+            </div>
+            <textarea id="revokeOther" class="revoke-other" maxlength="150" placeholder="請輸入撤銷原因" oninput="revokeDialogSync()" hidden></textarea>
+            <div class="revoke-note">撤銷後，所有使用者的共享地圖都不會再畫出它；清單裡會留著並標示「已撤銷」和原因，之後可以按「恢復」。</div>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn-secondary" onclick="closeRevokeDialog(false)">取消</button>
+            <button class="modal-btn-danger" id="revokeOkBtn" onclick="closeRevokeDialog(true)" disabled>撤銷</button>
+        </div>
+    </div>
+</div>
+
 <!-- ===================== 提示列（例如「已清空畫面・復原」） ===================== -->
 <!-- 共享禁航區面板（載入後會移到地圖裡） -->
 <div id="sharedPanel" class="shared-panel" role="dialog" aria-label="共享禁航區" hidden>
@@ -1748,10 +1802,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v55';
+    const APP_VERSION = 'v56';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v56', items: ['新功能：共享禁航區清單每一筆多了「＋」按鈕，按一下就把那個禁航區加到你目前的專案（新增一張卡片並畫出來），之後可以照常編輯、複製簡報文字。已經在專案裡的會顯示打勾。', '新功能：共享禁航區清單每一筆多了「撤銷」按鈕。航警發布後又臨時取消時，按「撤銷」並選原因（官方已公佈撤銷、資訊有誤，或其他自己寫），就會從所有人的共享地圖上拿掉；清單裡會留著並標「已撤銷」和原因，按錯了可以按「恢復」。'] },
         { version: 'v55', items: ['修正：同一則航警分成「AREA1」「AREA2」或「（１）」「（２）」好幾區時，不會再被連成一個怪形狀；會先擋下，並詢問要不要自動拆成多張卡片分開畫。', '修正：日本航行警報常見的全形座標（例如「２６−４４．９９Ｎ　１２９−０９．１４Ｅ」）原本讀不到任何點，現在可以正常畫出。'] },
         { version: 'v54', items: ['修正：座標前面有條列編號（例如「1. 25-30.00N 121-30.00E」「2、…」「10. …」）時，編號不會再被算進緯度、把點畫到赤道附近；「P1」「點1」這類點位標籤，和座標前面的高度「FL350」也一樣不會干擾。'] },
         { version: 'v53', items: ['修正：方位字母寫在前面、只寫到「分」的座標（例如 N3424E12152-N3413E12137，中國 NOTAM 常見），原本只抓到 1 個點、其他被當成超出範圍，現在能正確畫出。', '修正：「N25 30 E121 30」這種用空白分開的寫法也不會再抓錯點。'] },
@@ -5719,6 +5774,7 @@ ${coords}
             else if (!document.getElementById('welcomeModal').hidden) dismissWelcome();
             if (document.body.classList.contains('shot-mode')) exitScreenshotMode();
             if (!document.getElementById('confirmModal').hidden) closeConfirmDialog(false);
+            if (!document.getElementById('revokeModal').hidden) closeRevokeDialog(false);
         }
     });
 
@@ -5970,6 +6026,7 @@ ${coords}
     const SHARED_SENT_KEY = 'nofly-shared-sent';      // 已上傳過的禁航區 id → 結束時間（避免重複上傳）
     const SHARED_QUEUE_KEY = 'nofly-shared-queue';    // 還沒成功上傳的（離線時先排隊）
     const SHARED_CACHE_KEY = 'nofly-shared-cache';    // 上次下載的共享清單（離線時也看得到）
+    const SHARED_IMPORTED_KEY = 'nofly-shared-imported';   // 從共享清單按 ＋ 加到專案的禁航區 key → 結束時間（本來就在伺服器上，不再上傳）
     const SHARED_TZ_MS = 8 * 3600e3;                   // 臺灣時間 UTC+8
     const SHARED_STATUS = {
         active: { text: '進行中', color: '#e11d48' },
@@ -6042,7 +6099,7 @@ ${coords}
         const key = sharedZoneKey(area.type, time.start, time.end, geom);
         const sent = sharedLoad(SHARED_SENT_KEY, {});
         const queue = sharedLoad(SHARED_QUEUE_KEY, []);
-        if (sent[key] || queue.some(z => z.key === key)) return;
+        if (sent[key] || sharedLoad(SHARED_IMPORTED_KEY, {})[key] || queue.some(z => z.key === key)) return;
         const meta = area.meta || {};
         queue.push({
             key, type: area.type, start: time.start, end: time.end, daily: time.daily, geom,
@@ -6102,6 +6159,8 @@ ${coords}
     let sharedRange = null;               // { from, to }：'YYYY-MM-DD'（臺灣時間）；null＝今天
     let sharedPicked = false;             // 使用者選過日期才顯示（每次打開網站都要先選）
     let sharedRefreshTimer = null;
+    let sharedCanRevoke = false;          // 伺服器（Code.gs）是新版、支援撤銷時才顯示撤銷鈕
+    const sharedRevoking = new Set();     // 正在送出撤銷／恢復的禁航區 id
     map.createPane('sharedPane');
     map.getPane('sharedPane').style.zIndex = 390;      // 在自己的禁航區（400）下面，不會擋到點自己的禁航區
     const sharedRenderer = L.svg({ pane: 'sharedPane' });
@@ -6185,7 +6244,7 @@ ${coords}
 
     (function () {
         const c = sharedLoad(SHARED_CACHE_KEY, null);
-        if (c && Array.isArray(c.zones)) { sharedZones = c.zones; sharedFetchedAt = c.at || 0; }
+        if (c && Array.isArray(c.zones)) { sharedZones = c.zones; sharedFetchedAt = c.at || 0; sharedCanRevoke = !!c.canRevoke; }
     })();
 
     function sharedTodayStr(nowMs) {
@@ -6219,7 +6278,7 @@ ${coords}
         if (!sharedPicked) return [];
         return sharedZones
             .filter(z => z.start < end && z.end > start && !(fromToday && z.end <= now))
-            .sort((a, b) => a.start - b.start);
+            .sort((a, b) => (!!a.revoked - !!b.revoked) || (a.start - b.start));   // 已撤銷的排在最後
     }
 
     function sharedFmtTime(ms) {
@@ -6238,11 +6297,12 @@ ${coords}
             if (!data || !Array.isArray(data.zones)) throw new Error('bad data');
             sharedZones = data.zones.filter(z => z && isFinite(z.start) && isFinite(z.end) && z.geom && (z.geom.c || (z.geom.p && z.geom.p.length >= 2)));
             sharedFetchedAt = Date.now();
+            sharedCanRevoke = Array.isArray(data.features) && data.features.includes('revoke');
             sharedError = '';
             const ids = new Set(sharedZones.map(z => z.id));
             [...sharedHidden].forEach(id => { if (!ids.has(id)) sharedHidden.delete(id); });
             sharedSave(SHARED_HIDDEN_KEY, [...sharedHidden]);
-            sharedSave(SHARED_CACHE_KEY, { at: sharedFetchedAt, zones: sharedZones });
+            sharedSave(SHARED_CACHE_KEY, { at: sharedFetchedAt, zones: sharedZones, canRevoke: sharedCanRevoke });
         } catch (e) {
             sharedError = 'fail';
         } finally {
@@ -6253,7 +6313,7 @@ ${coords}
 
     function sharedDrawOnMap(list, now) {
         sharedLayer.clearLayers();
-        list.filter(z => !sharedHidden.has(z.id)).forEach(z => {
+        list.filter(z => !sharedHidden.has(z.id) && !z.revoked).forEach(z => {   // 已撤銷的不畫
             const st = sharedStatus(z, now);
             const color = SHARED_STATUS[st].color;
             const style = { renderer: sharedRenderer, pane: 'sharedPane', color, weight: 3, fillColor: color, fillOpacity: 0.4 };   // 跟自己畫的禁航區一樣的畫法，只用顏色區分狀態
@@ -6290,7 +6350,9 @@ ${coords}
             `<div class="zp-fmts" role="group" aria-label="座標格式">${tabs}</div>` +
             `<ol class="zp-list">${zoneCoordListHtml(lines)}</ol>` +
             `<button type="button" class="zp-btn zp-copy" onclick="sharedCopyCoords('${id}')">複製座標</button>` +
-            `<button type="button" class="zp-btn zp-sub shared-hide-btn" onclick="sharedHideFromPopup('${id}')">隱藏禁航區</button></div>`;
+            `<button type="button" class="zp-btn zp-sub shared-hide-btn" onclick="sharedHideFromPopup('${id}')">隱藏禁航區</button>` +
+            (z.text ? `<button type="button" class="zp-btn zp-sub shared-add-btn" onclick="map.closePopup(); sharedAddToProject('${id}')">加到我的專案</button>` : '') +
+            (sharedCanRevoke ? `<button type="button" class="zp-btn zp-sub shared-revoke-btn" onclick="map.closePopup(); sharedRevoke('${id}')">撤銷禁航區</button>` : '') + `</div>`;
     }
     function sharedSetCoordFmt(id, fmt) {
         zoneCoordFmt = fmt;
@@ -6312,6 +6374,110 @@ ${coords}
         map.closePopup();
         if (!sharedHidden.has(id)) sharedToggleZone(id);
         showToast('已隱藏這個共享禁航區', '取消隱藏', () => { if (sharedHidden.has(id)) sharedToggleZone(id); }, 6000);
+    }
+
+    // 把共享禁航區加到自己目前的專案：用它的原文新增一張卡片（有空白卡片就直接填進去），再重新繪製。
+    // 原文和別人畫的時候一樣，所以畫出來的形狀、時間和簡報文字也會一樣；之後可以照常編輯、刪除。
+    function sharedCardTexts() {
+        return new Set([...document.querySelectorAll('.area-card .area-input')].map(t => t.value.trim()).filter(Boolean));
+    }
+    function sharedInProject(z, texts) {
+        const t = String(z.text || '').trim();
+        return !!t && (texts || sharedCardTexts()).has(t);
+    }
+    function sharedAddToProject(id) {
+        const z = sharedZones.find(x => x.id === id);
+        if (!z) return;
+        const name = z.title || '禁航區';
+        const text = String(z.text || '').trim();
+        if (!text) { showToast('這筆沒有原文，無法加到專案', null, null, 3000); return; }
+        if (sharedInProject(z)) { showToast(`「${name}」已經在你的專案裡了`, null, null, 3000); return; }
+        let card = [...document.querySelectorAll('.area-card')].find(c => !c.querySelector('.area-input').value.trim());
+        if (!card) {
+            addAreaCard();
+            card = document.getElementById(`area-card-${cardCount}`);
+        }
+        card.querySelector('.area-input').value = text;
+        // 記下來：這個禁航區本來就在共享清單裡，畫出來時不用再上傳，也不會被標成「你畫的」
+        const imported = sharedLoad(SHARED_IMPORTED_KEY, {});
+        const cutoff = Date.now() - SHARED_KEEP_DAYS * 864e5;
+        Object.keys(imported).forEach(k => { if (imported[k] < cutoff) delete imported[k]; });
+        imported[sharedZoneKey(z.type, z.start, z.end, z.geom)] = z.end;
+        sharedSave(SHARED_IMPORTED_KEY, imported);
+        processAllData();
+        sharedRender();
+        const title = card.querySelector('.area-title');
+        showToast(`已把「${name}」加到你的專案（${title ? title.textContent : '新卡片'}）`, null, null, 4000);
+    }
+
+    // 撤銷（undo=true 為恢復）一個共享禁航區：所有使用者的共享地圖都不再畫出它，清單裡變灰、標「已撤銷」。
+    // 伺服器只在那一列記下撤銷時間，不會刪資料，所以可以恢復。
+    async function sharedRevoke(id, undo, reason) {
+        const z = sharedZones.find(x => x.id === id);
+        if (!z || !SHARED_ZONES_URL || !sharedCanRevoke || sharedRevoking.has(id)) return;
+        const name = z.title || '禁航區';
+        if (!undo && reason === undefined) { openRevokeDialog(z, r => sharedRevoke(id, false, r)); return; }   // 先選原因
+        if (!navigator.onLine) { showToast('目前沒有網路，連上網路後再試一次'); return; }
+        const before = z.revoked || 0, beforeReason = z.revokeReason || '';
+        z.revoked = undo ? 0 : Date.now();          // 先在畫面上改好，伺服器失敗再改回來
+        z.revokeReason = undo ? '' : reason;
+        sharedRevoking.add(id);
+        sharedRender();
+        let ok = false, err = '';
+        try {
+            const res = await fetch(SHARED_ZONES_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // 不觸發 CORS 預檢
+                body: JSON.stringify(undo ? { action: 'revoke', id, undo: true } : { action: 'revoke', id, undo: false, reason })
+            });
+            const data = await res.json().catch(() => null);
+            ok = !!(data && data.ok);
+            err = data && data.error || '';
+            if (ok) { z.revoked = undo ? 0 : (data.revoked || z.revoked); z.revokeReason = undo ? '' : (data.revokeReason || reason); }
+        } catch (e) { ok = false; }
+        sharedRevoking.delete(id);
+        if (!ok) { z.revoked = before; z.revokeReason = beforeReason; }
+        sharedSave(SHARED_CACHE_KEY, { at: sharedFetchedAt, zones: sharedZones, canRevoke: sharedCanRevoke });
+        sharedRender();
+        if (!ok) showToast(err === 'not found' ? '找不到這筆資料，可能已被刪除，請按 ↻ 更新' : `${undo ? '恢復' : '撤銷'}失敗，請稍後再試`, null, null, 4000);
+        else if (undo) showToast(`已恢復「${name}」`);
+        else showToast(`已撤銷「${name}」`, '復原', () => sharedRevoke(id, true), 8000);
+    }
+
+    // 撤銷原因視窗：三選一，「其他」要自己寫；選好才能按「撤銷」
+    const REVOKE_OTHER_MAX = 150;
+    let revokeDialogOnOk = null;
+    function openRevokeDialog(z, onOk) {
+        document.getElementById('revokeZoneName').textContent = z.title || '禁航區';
+        document.querySelectorAll('#revokeModal input[name="revokeReason"]').forEach(r => { r.checked = false; });
+        const other = document.getElementById('revokeOther');
+        other.value = '';
+        other.hidden = true;
+        revokeDialogOnOk = onOk;
+        revokeDialogSync();
+        document.getElementById('revokeModal').hidden = false;
+    }
+    function revokeDialogReason() {
+        const picked = document.querySelector('#revokeModal input[name="revokeReason"]:checked');
+        if (!picked) return '';
+        if (picked.value !== '其他') return picked.value;
+        const t = document.getElementById('revokeOther').value.replace(/\s+/g, ' ').trim().slice(0, REVOKE_OTHER_MAX);
+        return t ? `其他：${t}` : '';
+    }
+    function revokeDialogSync(focusOther) {
+        const picked = document.querySelector('#revokeModal input[name="revokeReason"]:checked');
+        const other = document.getElementById('revokeOther');
+        other.hidden = !(picked && picked.value === '其他');
+        if (focusOther && !other.hidden) other.focus();
+        document.getElementById('revokeOkBtn').disabled = !revokeDialogReason();
+    }
+    function closeRevokeDialog(ok) {
+        const reason = revokeDialogReason();
+        if (ok && !reason) return;
+        document.getElementById('revokeModal').hidden = true;
+        const cb = revokeDialogOnOk;
+        revokeDialogOnOk = null;
+        if (ok && cb) cb(reason);
     }
 
     function sharedRender() {
@@ -6345,13 +6511,13 @@ ${coords}
             listEl.innerHTML = '';
             return;
         }
-        const counts = { active: 0, upcoming: 0, ended: 0 };
-        list.forEach(z => counts[sharedStatus(z, now)]++);
+        const counts = { active: 0, upcoming: 0, ended: 0, revoked: 0 };
+        list.forEach(z => counts[z.revoked ? 'revoked' : sharedStatus(z, now)]++);
         let msg;
         if (!sharedPicked) msg = '請先選擇日期（起、迄），或按「今天」「明天」「未來 7 天」，地圖才會顯示。';
         else if (sharedLoading && !sharedFetchedAt) msg = '載入中…';
         else if (!list.length) msg = range.from === today && range.to === today ? '今天目前沒有共享的禁航區。' : '這段期間沒有共享的禁航區。';
-        else msg = `共 ${list.length} 個：` + Object.keys(counts).filter(k => counts[k]).map(k => `${SHARED_STATUS[k].text} ${counts[k]}`).join('、');
+        else msg = `共 ${list.length} 個：` + Object.keys(counts).filter(k => counts[k]).map(k => `${k === 'revoked' ? '已撤銷' : SHARED_STATUS[k].text} ${counts[k]}`).join('、');
         let note = '';
         if (sharedLoading && sharedFetchedAt) note = '更新中…';
         else if (sharedError === 'offline') note = '目前沒有網路' + (sharedFetchedAt ? `，顯示 ${sharedFmtTime(sharedFetchedAt)} 的資料` : '');
@@ -6359,19 +6525,30 @@ ${coords}
         else if (sharedFetchedAt) note = `${sharedFmtTime(sharedFetchedAt)} 更新`;
         status.innerHTML = `${escapeHtml(msg)}${note ? `<span class="shared-note">${escapeHtml(note)}</span>` : ''}`;
 
+        const cardTexts = sharedCardTexts();
         listEl.innerHTML = list.map(z => {
             const st = sharedStatus(z, now);
             const loc = z.location && z.location !== 'XX' ? z.location : '';
             const purpose = z.purpose && z.purpose !== 'XX' ? z.purpose : '';
             const hid = sharedHidden.has(z.id);
-            return `<li class="shared-item${hid ? ' is-hidden' : ''}">
-                <button type="button" class="shared-item-main" onclick="sharedFocus('${escapeHtml(z.id)}')" title="在地圖上找到這個禁航區">
-                    <span class="shared-item-head"><span class="shared-tag shared-tag-${st}">${SHARED_STATUS[st].text}</span><b>${escapeHtml(z.title || '禁航區')}</b>${sharedIsMine(z) ? '<span class="shared-mine">你畫的</span>' : ''}</span>
+            const rev = !!z.revoked, busy = sharedRevoking.has(z.id), zid = escapeHtml(z.id);
+            const tag = rev ? '<span class="shared-tag shared-tag-revoked">已撤銷</span>' : `<span class="shared-tag shared-tag-${st}">${SHARED_STATUS[st].text}</span>`;
+            const added = !rev && sharedInProject(z, cardTexts);
+            const addBtn = rev ? '' : `<button type="button" class="shared-item-eye shared-item-add${added ? ' is-added' : ''}" onclick="sharedAddToProject('${zid}')" title="${added ? '已經在你的專案裡' : '加到我的專案（新增一張禁航區卡片並畫出來）'}" aria-label="${added ? '已加入我的專案' : '加到我的專案'}"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-${added ? 'check' : 'plus'}"/></svg></button>`;
+            const revokeBtn = !sharedCanRevoke ? '' : rev
+                ? `<button type="button" class="shared-item-revoke is-undo" onclick="sharedRevoke('${zid}', true)" title="恢復：讓這個禁航區重新畫在大家的共享地圖上"${busy ? ' disabled' : ''}>恢復</button>`
+                : `<button type="button" class="shared-item-revoke" onclick="sharedRevoke('${zid}')" title="撤銷：這個禁航區已取消，從大家的共享地圖上拿掉"${busy ? ' disabled' : ''}>撤銷</button>`;
+            return `<li class="shared-item${hid && !rev ? ' is-hidden' : ''}${rev ? ' is-revoked' : ''}">
+                <button type="button" class="shared-item-main" onclick="sharedFocus('${escapeHtml(z.id)}')" title="${rev ? '已撤銷，地圖上不會畫出' : '在地圖上找到這個禁航區'}">
+                    <span class="shared-item-head">${tag}<b>${escapeHtml(z.title || '禁航區')}</b>${sharedIsMine(z) ? '<span class="shared-mine">你畫的</span>' : ''}</span>
                     <span class="shared-item-sub">${escapeHtml([loc, purpose].filter(Boolean).join('・'))}</span>
                     <span class="shared-item-sub">${escapeHtml(z.timeText || (sharedFmtTime(z.start) + ' 至 ' + sharedFmtTime(z.end)))}</span>
+                    ${rev ? `<span class="shared-item-reason">撤銷原因：${escapeHtml(z.revokeReason || '未填')}</span>` : ''}
                 </button>
                 <span class="shared-item-btns">
-                <button type="button" class="shared-item-eye" onclick="sharedToggleZone('${escapeHtml(z.id)}')" title="${hid ? '在地圖上顯示這個禁航區' : '在地圖上隱藏這個禁航區'}" aria-label="${hid ? '顯示' : '隱藏'}" aria-pressed="${hid ? 'false' : 'true'}"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-${hid ? 'eye-off' : 'eye'}"/></svg></button>
+                ${rev ? '' : `<button type="button" class="shared-item-eye" onclick="sharedToggleZone('${escapeHtml(z.id)}')" title="${hid ? '在地圖上顯示這個禁航區' : '在地圖上隱藏這個禁航區'}" aria-label="${hid ? '顯示' : '隱藏'}" aria-pressed="${hid ? 'false' : 'true'}"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-${hid ? 'eye-off' : 'eye'}"/></svg></button>`}
+                ${addBtn}
+                ${revokeBtn}
                 </span>
             </li>`;
         }).join('');
@@ -6423,12 +6600,13 @@ ${coords}
     }
     function sharedFitAll(list) {
         const b = L.latLngBounds([]);
-        list.forEach(z => z.geom.c ? b.extend(L.latLng(z.geom.c).toBounds(z.geom.r * 1852 * 2)) : z.geom.p.forEach(p => b.extend(p)));
+        list.filter(z => !z.revoked).forEach(z => z.geom.c ? b.extend(L.latLng(z.geom.c).toBounds(z.geom.r * 1852 * 2)) : z.geom.p.forEach(p => b.extend(p)));
         if (b.isValid()) map.fitBounds(b, { padding: [40, 40], maxZoom: 9 });
     }
     function sharedFocus(id) {
         const z = sharedZones.find(x => x.id === id);
         if (!z) return;
+        if (z.revoked) { showToast('這個禁航區已撤銷，地圖上不會畫出；要看的話先按「恢復」', null, null, 4000); return; }
         if (sharedHidden.has(id)) { sharedHidden.delete(id); sharedSave(SHARED_HIDDEN_KEY, [...sharedHidden]); sharedRender(); }
         if (!sharedShowOnMap) sharedSetShow(true);
         let target = null;
@@ -6482,6 +6660,7 @@ ${coords}
         });
         document.addEventListener('click', e => {
             if (panel.hidden || map.getContainer().contains(e.target) || !e.target.isConnected) return;
+            if (e.target.closest('#revokeModal, .app-toast')) return;   // 撤銷原因視窗、提示列的「復原」不算點到外面
             closeSharedPanel();
         });
     })();
