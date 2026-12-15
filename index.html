@@ -4356,7 +4356,7 @@
         const pts = area.points.map(p => ({ lat: p.lat, lon: lonNear(p.lon, refLon) }));
         return { kind: area.type === 'line' ? 'line' : 'ring', pts };
     }
-    function segCross(a, b, c, d) {   // 平面上兩線段是否相交（x=經度、y=緯度）
+    function flightSegCross(a, b, c, d) {   // 平面上兩線段是否相交（x=經度、y=緯度）
         const o = (p, q, r) => (q.lon - p.lon) * (r.lat - p.lat) - (q.lat - p.lat) * (r.lon - p.lon);
         const d1 = o(c, d, a), d2 = o(c, d, b), d3 = o(a, b, c), d4 = o(a, b, d);
         if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;
@@ -4401,7 +4401,7 @@
         if (shape.kind === 'ring' && pts.length >= 3 && pointInRing(samples[0], pts)) return { crossed: true, distKm: 0 };
         for (let i = 0; i + 1 < samples.length; i++) {
             const a = samples[i], b = samples[i + 1];
-            for (const e of edges) if (segCross(a, b, e[0], e[1])) return { crossed: true, distKm: 0 };
+            for (const e of edges) if (flightSegCross(a, b, e[0], e[1])) return { crossed: true, distKm: 0 };
         }
         for (let i = 0; i < samples.length; i += 2) {
             for (const e of edges) { const d = pointSegKm(samples[i], e[0], e[1]); if (d < best) best = d; }
@@ -4581,7 +4581,8 @@
     function drawFlightPathLayer(line, launch, res) {
         removeFlightPathLayer();
         const linePoints = line.map(p => [p.lat, p.lon]);
-        const visibleLine = L.polyline(linePoints, { color: '#ffe100', weight: 3, opacity: 0.9, dashArray: null });
+        // smoothFactor 0：不讓 Leaflet 簡化頂點，弧線才不會出現小折角
+        const visibleLine = L.polyline(linePoints, { color: '#ffe100', weight: 3, opacity: 0.9, dashArray: null, smoothFactor: 0 });
         // 線只有 3px，手機上手指很難剛好點中；疊一條看不見的粗線當點擊範圍
         const hitLine = L.polyline(linePoints, { color: '#000000', weight: 24, opacity: 0 });
         const layers = [visibleLine, hitLine];
