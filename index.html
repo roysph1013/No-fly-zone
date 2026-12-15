@@ -38,6 +38,8 @@
     <link rel="stylesheet" href="vendor/leaflet-draw-1.0.4/leaflet.draw.css" />
     <script src="vendor/leaflet-draw-1.0.4/leaflet.draw.js"></script>
     <style>
+        /* 共用：三層陰影、地圖發射場顏色（設計規格見樣式最後面） */
+        :root { --sh-1: 0 1px 3px rgba(0, 0, 0, 0.22); --sh-2: 0 3px 10px rgba(0, 0, 0, 0.24); --sh-3: 0 10px 30px rgba(0, 0, 0, 0.3); --map-launch: #b7791f; --map-launch-ink: #7c4a03; }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: "Microsoft JhengHei", Arial, sans-serif; display: flex; height: 100vh; background: #f0f2f5; overflow: hidden; }
 
@@ -70,13 +72,13 @@
             border: none;
             width: 32px;
             height: 32px;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            box-shadow: var(--sh-2);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: bold;
             transition: left 0.3s ease, background 0.2s;
         }
@@ -90,18 +92,18 @@
         h2 { display: flex; align-items: center; }
 
         /* 使用說明按鈕與說明／更新重點視窗 */
-        .btn-help { margin-left: auto; background: #ebf8ff; color: #2b6cb0; border: 1px solid #90cdf4; border-radius: 14px; padding: 3px 10px; font-size: 12px; font-weight: bold; }
+        .btn-help { margin-left: auto; background: #ebf8ff; color: #2b6cb0; border: 1px solid #90cdf4; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: bold; }
         .btn-help:hover { background: #bee3f8; }
         .sheet-title-peek .btn-help { margin-left: 8px; vertical-align: middle; }
         .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 4000; display: flex; align-items: center; justify-content: center; padding: 16px; }
         .modal-overlay[hidden] { display: none; }
-        .modal-panel { background: #ffffff; border-radius: 10px; width: 100%; max-width: 640px; max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+        .modal-panel { background: #ffffff; border-radius: 12px; width: 100%; max-width: 640px; max-height: 88vh; display: flex; flex-direction: column; box-shadow: var(--sh-3); }
         .modal-header { display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid #e2e8f0; }
-        .modal-header h3 { font-size: 17px; color: #1a365d; }
+        .modal-header h3 { font-size: 18px; color: #1a365d; }
         .modal-close { margin-left: auto; background: none; color: #4a5568; font-size: 18px; padding: 4px 8px; }
         .modal-close:hover { background: #edf2f7; }
         .modal-close:focus:not(:focus-visible) { outline: none; }
-        .modal-body { padding: 14px 16px; overflow-y: auto; font-size: 14px; color: #2d3748; line-height: 1.65; }
+        .modal-body { padding: 14px 16px; overflow-y: auto; font-size: 15px; color: #2d3748; line-height: 1.65; }
         .modal-footer { padding: 12px 16px; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; justify-content: flex-end; }
         .modal-btn-primary { background: #3182ce; }
         .modal-btn-primary:hover { background: #2b6cb0; }
@@ -134,7 +136,7 @@
         #revokeModal .revoke-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border: 1px solid #cbd5e0; border-radius: 8px; cursor: pointer; }
         #revokeModal .revoke-opt:has(input:checked) { border-color: #e53e3e; background: rgba(229, 62, 62, 0.08); }
         #revokeModal .revoke-opt input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
-        #revokeModal .revoke-other { width: 100%; min-height: 64px; padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 16px; font-family: inherit; resize: vertical; background: #fff; color: #2d3748; }
+        #revokeModal .revoke-other { width: 100%; min-height: 64px; padding: 8px 10px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 15px; font-family: inherit; resize: vertical; background: #fff; color: #2d3748; }
         #revokeModal .revoke-other[hidden] { display: none; }
         #revokeModal .revoke-note { font-size: 12px; color: #718096; margin-top: 8px; }
         #revokeModal .modal-footer button:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -154,31 +156,31 @@
         html[data-ui^="zx"] #revokeModal .revoke-note { color: var(--zx-ink-3); }
         .modal-btn-danger { background: #e53e3e; }
         .modal-btn-danger:hover { background: #c53030; }
-        .app-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 4500; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); background: #2d3748; color: #ffffff; padding: 10px 14px 10px 18px; border-radius: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); font-size: 14px; font-weight: bold; }
+        .app-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 4500; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); background: #2d3748; color: #ffffff; padding: 10px 14px 10px 18px; border-radius: 999px; box-shadow: var(--sh-3); font-size: 15px; font-weight: bold; }
         .app-toast[hidden] { display: none; }
         .app-toast { animation: toastIn 0.2s ease-out; transition: opacity 0.35s ease; }
         .app-toast.toast-out { opacity: 0; }
         @keyframes toastIn { from { opacity: 0; } to { opacity: 1; } }
-        .app-toast .app-toast-action { background: #ffffff; color: #2b6cb0; padding: 6px 14px; border-radius: 16px; font-size: 13px; }
+        .app-toast .app-toast-action { background: #ffffff; color: #2b6cb0; padding: 6px 14px; border-radius: 999px; font-size: 13px; }
         .app-toast .app-toast-action[hidden] { display: none; }
 
         /* 安裝成 App 的提示視窗 */
         #installModal .modal-panel { max-width: 460px; }
         .install-hero { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-        .install-hero img { width: 64px; height: 64px; border-radius: 14px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+        .install-hero img { width: 64px; height: 64px; border-radius: 12px; flex-shrink: 0; box-shadow: var(--sh-2); }
         .install-hero p { margin: 0; }
         .install-steps { padding-left: 22px; margin: 6px 0 10px; }
         .install-steps li { margin-bottom: 6px; }
-        .install-key { display: inline-block; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 6px; padding: 0 6px; font-weight: bold; white-space: nowrap; }
+        .install-key { display: inline-block; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 8px; padding: 0 6px; font-weight: bold; white-space: nowrap; }
         .install-warn { background: #fffaf0; border: 1px solid #fbd38d; border-radius: 8px; padding: 8px 10px; font-size: 13px; color: #744210; margin-top: 8px; }
-        .install-now-btn { width: 100%; min-height: 48px; font-size: 16px; margin: 4px 0 8px; }
-        #installModal .install-now-btn { background: #dd6b20; color: #ffffff; box-shadow: 0 3px 8px rgba(221, 107, 32, 0.45); }
+        .install-now-btn { width: 100%; min-height: 48px; font-size: 15px; margin: 4px 0 8px; }
+        #installModal .install-now-btn { background: #dd6b20; color: #ffffff; box-shadow: var(--sh-2); }
         #installModal .install-now-btn:hover, #installModal .install-now-btn:active { background: #c05621; }
 
         /* 手機版底部抽屜的拖曳把手（桌面版預設隱藏） */
         #sheetHandle { display: none; }
         .sheet-grip {
-            width: 40px; height: 5px; background: #cbd5e0; border-radius: 3px;
+            width: 40px; height: 5px; background: #cbd5e0; border-radius: 4px;
             margin: 0 auto 6px auto;
         }
         .sheet-title-peek {
@@ -204,7 +206,7 @@
                 width: 100%;
                 max-height: 82dvh;
                 min-height: 76px;
-                border-radius: 18px 18px 0 0;
+                border-radius: 12px 12px 0 0;
                 box-shadow: 0 -6px 24px rgba(0,0,0,0.3);
                 margin-left: 0 !important;
                 transform: translateY(calc(100% - 76px));
@@ -231,14 +233,14 @@
             #sidebar:not(.sheet-expanded) .sheet-title-peek { display: block; }
             #sidebar:not(.sheet-expanded) h2 { display: none; }
 
-            #sidebar h2 { font-size: 17px; margin-bottom: 4px; }
+            #sidebar h2 { font-size: 18px; margin-bottom: 4px; }
 
             /* 觸控目標放大，避免誤觸 */
             .switch-label { font-size: 15px; padding: 6px 2px; min-height: 40px; }
             .switch-label input[type="checkbox"] { width: 20px; height: 20px; }
 
             .btn-parse, .btn-flight-path, .btn-kml, .btn-import, .btn-clear {
-                min-height: 46px; font-size: 14px;
+                min-height: 46px; font-size: 15px;
             }
 
             .btn-row { flex-wrap: wrap; }
@@ -268,7 +270,7 @@
             .app-toast .app-toast-action { min-height: 36px; }
             /* 安裝提示在手機上改為底部卡片，不佔滿全螢幕，看得到後面的網頁 */
             #installModal { align-items: flex-end; }
-            #installModal .modal-panel { height: auto; max-height: 90dvh; border-radius: 14px 14px 0 0; }
+            #installModal .modal-panel { height: auto; max-height: 90dvh; border-radius: 12px 12px 0 0; }
             #installModal .modal-footer { flex-wrap: wrap; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 
             .btn-proj, .project-item button, .btn-resort { min-height: 38px; }
@@ -276,8 +278,8 @@
             .area-header { flex-wrap: wrap; row-gap: 6px; }
             .header-actions { flex-wrap: wrap; justify-content: flex-end; }
             /* 加上父層 class 提高優先權，因為基本樣式寫在這段 media query 後面 */
-            .label-size-ctrl .lbl-size-btn { min-width: 38px; height: 34px; font-size: 14px; }
-            .label-size-ctrl .lbl-size-value { font-size: 14px; min-width: 28px; }
+            .label-size-ctrl .lbl-size-btn { min-width: 38px; height: 34px; font-size: 15px; }
+            .label-size-ctrl .lbl-size-value { font-size: 15px; min-width: 28px; }
             /* 手機上名稱獨佔一行，按鈕移到下一行平均分配，避免長專案名稱被截斷 */
             /* 加上 #projectList 提高優先權，因為專案面板的基本樣式寫在這段 media query 後面 */
             #projectList .project-item { flex-wrap: wrap; }
@@ -288,7 +290,7 @@
 
         .area-card { background: #f8fafc; border: 1px solid #cbd5e0; border-radius: 8px; padding: 12px; margin-bottom: 8px; position: relative; }
         .area-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .area-title { font-weight: bold; color: #2d3748; font-size: 14px; }
+        .area-title { font-weight: bold; color: #2d3748; font-size: 15px; }
         
         .header-actions { display: flex; gap: 6px; align-items: center; }
 
@@ -303,7 +305,7 @@
             border-radius: 4px; cursor: pointer; background: none;
         }
         .area-color-picker::-webkit-color-swatch-wrapper { padding: 2px; }
-        .area-color-picker::-webkit-color-swatch { border: none; border-radius: 3px; }
+        .area-color-picker::-webkit-color-swatch { border: none; border-radius: 4px; }
         
         .btn-vis { background: #4a5568; color: white; border: none; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
         .btn-vis:hover { background: #2d3748; }
@@ -312,9 +314,9 @@
         .btn-del { background: #e53e3e; color: white; border: none; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
         .btn-del:hover { background: #c53030; }
 
-        textarea { width: 100%; height: 110px; min-height: 72px; padding: 8px; font-size: 13px; border: 1px solid #cbd5e0; border-radius: 6px; resize: vertical; line-height: 1.4; font-family: monospace; }
+        textarea { width: 100%; height: 110px; min-height: 72px; padding: 8px; font-size: 13px; border: 1px solid #cbd5e0; border-radius: 8px; resize: vertical; line-height: 1.4; font-family: ui-monospace, Menlo, Consolas, monospace; }
 
-        .control-panel { background: #edf2f7; padding: 10px 12px; border-radius: 6px; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+        .control-panel { background: #edf2f7; padding: 10px 12px; border-radius: 8px; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
         .switch-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: bold; color: #2d3748; }
 
         .btn-group { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 4px; }
@@ -326,7 +328,7 @@
             font-weight: bold; 
             color: white; 
             border: none; 
-            border-radius: 6px; 
+            border-radius: 8px; 
             cursor: pointer; 
             transition: all 0.2s ease; 
             white-space: nowrap; 
@@ -339,44 +341,42 @@
         .btn-add { background: #edf2f7; color: #2d3748; border: 1.5px dashed #90a4c0; width: 100%; }
         .btn-add:hover { background: #e2e8f0; border-color: #3182ce; color: #1a365d; }
 
-        .btn-parse { background: #3182ce; width: 100%; padding: 12px; font-size: 14px; box-shadow: 0 2px 4px rgba(49, 130, 206, 0.3); }
-        .btn-parse:hover { background: #2b6cb0; transform: translateY(-1px); box-shadow: 0 4px 6px rgba(49, 130, 206, 0.4); }
+        .btn-parse { background: #3182ce; width: 100%; padding: 12px; font-size: 15px; box-shadow: var(--sh-1); }
+        .btn-parse:hover { background: #2b6cb0; transform: translateY(-1px); box-shadow: var(--sh-2); }
 
-        .btn-flight-path { background: #d69e2e; width: 100%; padding: 10px; font-size: 13px; box-shadow: 0 2px 4px rgba(214, 158, 46, 0.3); }
-        .btn-flight-path:hover { background: #b7791f; transform: translateY(-1px); box-shadow: 0 4px 6px rgba(214, 158, 46, 0.4); }
+        .btn-flight-path { background: #d69e2e; width: 100%; padding: 10px; font-size: 13px; box-shadow: var(--sh-1); }
+        .btn-flight-path:hover { background: #b7791f; transform: translateY(-1px); box-shadow: var(--sh-2); }
 
         .launch-site-marker {
-            font-size: 18px;
-            text-align: center;
-            line-height: 22px;
-            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7));
+            width: 24px; height: 24px; box-sizing: border-box;
+            display: grid; place-items: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1.5px solid var(--map-launch, #b7791f);
+            color: var(--map-launch-ink, #7c4a03);
+            box-shadow: var(--sh-1);
         }
+        .launch-site-marker svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
         .leaflet-tooltip.launch-site-label {
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid #d69e2e;
-            color: #7c4a03;
-            font-weight: bold;
-            font-size: 11px;
-            padding: 2px 7px;
-            border-radius: 4px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid var(--map-launch);
+            color: var(--map-launch-ink);
         }
         .leaflet-tooltip.launch-site-label::before {
-            border-top-color: #d69e2e;
+            border-top-color: var(--map-launch);
         }
 
         .leaflet-tooltip.area-hover-tooltip {
-            background: rgba(26, 32, 44, 0.9);
+            background: rgba(16, 35, 59, 0.92);
             color: #ffffff;
-            font-weight: bold;
-            font-size: 13px;
-            padding: 4px 10px;
-            border: none;
-            border-radius: 4px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255, 255, 255, 0.85);
         }
         .leaflet-tooltip.area-hover-tooltip::before {
-            border-top-color: rgba(26, 32, 44, 0.9);
+            border-top-color: rgba(16, 35, 59, 0.92);
+        }
+        /* 地圖文字標籤（發射場名稱、滑過禁航區的名稱、共享禁航區時間）同一種外形，只用顏色分類 */
+        .leaflet-tooltip.launch-site-label, .leaflet-tooltip.area-hover-tooltip, .shared-time-lbl {
+            font-size: 12px; font-weight: bold; line-height: 1.3; padding: 2px 7px; border-radius: 4px; box-shadow: var(--sh-1);
         }
 
         .btn-kml { background: #38a169; flex: 1.4; padding: 10px 6px; font-size: 12px; }
@@ -392,7 +392,7 @@
         .btn-resort:hover { background: #c05621; }
 
         /* 專案管理面板 */
-        .project-panel { background: #edf2f7; border-radius: 6px; font-size: 13px; flex-shrink: 0; }
+        .project-panel { background: #edf2f7; border-radius: 8px; font-size: 13px; flex-shrink: 0; }
         .project-panel > summary { cursor: pointer; padding: 10px 12px; font-weight: bold; color: #2d3748; list-style: none; display: flex; align-items: center; gap: 4px; min-width: 0; }
         .project-panel > summary::-webkit-details-marker { display: none; }
         .project-panel > summary::after { content: '▾'; margin-left: auto; padding-left: 6px; color: #718096; }
@@ -404,7 +404,7 @@
         .btn-proj { flex: 1; background: #4a5568; font-size: 12px; padding: 8px 6px; }
         .btn-proj:hover { background: #2d3748; }
         .project-list { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
-        .project-item { background: #ffffff; border: 1px solid #cbd5e0; border-radius: 6px; padding: 8px 10px; display: flex; align-items: center; gap: 6px; }
+        .project-item { background: #ffffff; border: 1px solid #cbd5e0; border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; gap: 6px; }
         .project-item.current { border-color: #3182ce; box-shadow: 0 0 0 1px #3182ce; }
         .project-item-info { flex: 1; min-width: 0; }
         .project-item-name { font-weight: bold; color: #2d3748; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -419,11 +419,11 @@
         .parse-status.ok { background: #f0fff4; border: 1px solid #9ae6b4; color: #22543d; }
         .parse-status.warn { background: #fffaf0; border: 1px solid #fbd38d; color: #7b341e; }
         .parse-status.fail { background: #fff5f5; border: 1px solid #feb2b2; color: #822727; }
-        .parse-status .coord-preview { font-family: monospace; margin-top: 4px; color: #4a5568; white-space: pre-wrap; }
+        .parse-status .coord-preview { font-family: ui-monospace, Menlo, Consolas, monospace; margin-top: 4px; color: #4a5568; white-space: pre-wrap; }
 
-        #output-section { display: none; background: #f7fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 6px; font-size: 13px; }
+        #output-section { display: none; background: #f7fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; font-size: 13px; }
         #areaOutputContainer { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-        .area-output { background: #ffffff; border: 1px solid #cbd5e0; border-radius: 6px; padding: 10px; }
+        .area-output { background: #ffffff; border: 1px solid #cbd5e0; border-radius: 8px; padding: 10px; }
         .area-output-header { font-weight: bold; color: #2d3748; font-size: 13px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
 
         .btn-copy-single { background: #edf2f7; color: #2b6cb0; border: 1px solid #cbd5e0; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 11px; }
@@ -447,7 +447,7 @@
             border: 1px solid rgba(255, 255, 0, 0.5);
             white-space: nowrap;
             text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            box-shadow: var(--sh-1);
             pointer-events: auto;
             cursor: move;
             user-select: none;
@@ -486,7 +486,7 @@
             width: 36px !important;
             height: 36px !important;
             line-height: 36px !important;
-            font-size: 20px;
+            font-size: 18px;
             text-align: center;
             display: block;
             text-decoration: none;
@@ -522,13 +522,13 @@
             background: rgba(26, 32, 44, 0.92);
             color: #ffd166;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 15px;
             padding: 8px 14px;
-            border-radius: 18px;
+            border-radius: 999px;
             pointer-events: none;
             white-space: nowrap;
             z-index: 3000;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            box-shadow: var(--sh-2);
         }
 
         .measure-cursor-tooltip {
@@ -543,7 +543,7 @@
             pointer-events: none;
             white-space: nowrap;
             z-index: 3000;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            box-shadow: var(--sh-2);
         }
         .measure-submenu a.tool-clear-all { border-top: 1px solid #ccc; }
 
@@ -558,7 +558,7 @@
             border: 1px solid rgba(255, 255, 255, 0.5);
             white-space: nowrap;
             text-align: center;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            box-shadow: var(--sh-1);
             pointer-events: auto;
             cursor: move;
             user-select: none;
@@ -575,7 +575,7 @@
             background: #e53e3e;
             border: 2px solid #ffffff;
             border-radius: 50%;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            box-shadow: var(--sh-1);
         }
 
         .point-edit-popup input[type="text"] {
@@ -609,8 +609,8 @@
             position: absolute;
             background: #ffffff;
             border: 1px solid #cbd5e0;
-            border-radius: 6px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            box-shadow: var(--sh-2);
             padding: 6px;
             display: none;
             flex-direction: column;
@@ -630,28 +630,28 @@
         .kml-export-menu button:hover { background: #e2e8f0; }
 
         /* ===================== 外觀切換按鈕與選擇視窗（各外觀共用） ===================== */
-        .btn-theme { margin-left: 6px; background: #ebf8ff; color: #2b6cb0; border: 1px solid #90cdf4; border-radius: 14px; padding: 3px 10px; font-size: 12px; font-weight: bold; }
+        .btn-theme { margin-left: 6px; background: #ebf8ff; color: #2b6cb0; border: 1px solid #90cdf4; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: bold; }
         .btn-theme:hover { background: #bee3f8; }
         .sheet-title-peek .btn-theme { margin-left: 6px; vertical-align: middle; }
         .zx-brand, .zx-only { display: none; }
         #themeModal .modal-panel { max-width: 440px; }
         .theme-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 4px; }
-        .theme-option { width: 100%; justify-content: flex-start; gap: 12px; text-align: left; white-space: normal; background: #f7fafc; color: #2d3748; border: 2px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-weight: normal; }
+        .theme-option { width: 100%; justify-content: flex-start; gap: 12px; text-align: left; white-space: normal; background: #f7fafc; color: #2d3748; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; font-weight: normal; }
         .theme-option:hover { background: #edf2f7; }
         .theme-option.selected { border-color: #3182ce; background: #ebf8ff; }
         .theme-option-text { display: flex; flex-direction: column; gap: 2px; }
-        .theme-option-text b { font-size: 14px; }
+        .theme-option-text b { font-size: 15px; }
         .theme-option-text small { font-size: 12px; color: #718096; }
         .theme-swatch { width: 42px; height: 42px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); }
         .theme-swatch-classic { background: linear-gradient(135deg, #ffffff 0 50%, #3182ce 50% 100%); }
         .theme-swatch-light { background: linear-gradient(135deg, #ffffff 0 50%, #ff9f0a 50% 100%); }
         .theme-swatch-dark { background: linear-gradient(135deg, #0f2440 0 50%, #ff9f0a 50% 100%); }
-        .beta-tag { font-size: 10px; font-weight: bold; color: #b85f00; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; vertical-align: 2px; }
+        .beta-tag { font-size: 11px; font-weight: bold; color: #b85f00; border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; vertical-align: 2px; }
 
         /* ===================== 截圖模式（Zone X Beta）：隱藏面板與地圖上所有按鈕 ===================== */
         .leaflet-control-shot-toggle { width: 36px !important; height: 36px !important; line-height: 36px !important; font-size: 18px; text-align: center; display: block; text-decoration: none; }
         body.shot-mode #sidebar, body.shot-mode #toggle-sidebar-btn, body.shot-mode .leaflet-top { display: none !important; }
-        .shot-exit-btn { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: calc(10px + env(safe-area-inset-left)); z-index: 3500; background: rgba(10, 26, 46, 0.45); color: rgba(255, 255, 255, 0.9); font-size: 13px; padding: 8px 14px; border-radius: 18px; min-height: 36px; transition: opacity 0.6s ease; }
+        .shot-exit-btn { position: fixed; top: calc(10px + env(safe-area-inset-top)); left: calc(10px + env(safe-area-inset-left)); z-index: 3500; background: rgba(10, 26, 46, 0.45); color: rgba(255, 255, 255, 0.9); font-size: 13px; padding: 8px 14px; border-radius: 999px; min-height: 36px; transition: opacity 0.6s ease; }
         .shot-exit-btn[hidden] { display: none; }
         .shot-exit-btn.faded { opacity: 0; pointer-events: none; }
 
@@ -695,16 +695,16 @@
         .zx-x { color: var(--zx-accent); }
         .zx-sub { font-size: 11px; font-weight: normal; color: var(--zx-ink-3); }
         html[data-ui="zx-light"] .zx-beta { display: none; }
-        .zx-beta { font-size: 9px; font-weight: bold; letter-spacing: 0.08em; color: var(--zx-accent-text); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; }
+        .zx-beta { font-size: 11px; font-weight: bold; letter-spacing: 0.08em; color: var(--zx-accent-text); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; }
         html[data-ui^="zx"] .sheet-title-peek .zx-brand { vertical-align: middle; gap: 6px; }
-        html[data-ui^="zx"] .sheet-title-peek .zx-logo { width: 24px; height: 24px; border-radius: 6px; }
+        html[data-ui^="zx"] .sheet-title-peek .zx-logo { width: 24px; height: 24px; border-radius: 8px; }
         html[data-ui^="zx"] .sheet-title-peek .zx-wordmark { font-size: 14px; }
         html[data-ui^="zx"] .sheet-title-peek .zx-sub { display: none; }
         html[data-ui^="zx"] .sheet-title-peek { color: var(--zx-ink); }
         html[data-ui^="zx"] .sheet-grip { background: var(--zx-line-strong); }
         .app-version-btn { background: none; border: none; box-shadow: none; padding: 0; cursor: pointer; line-height: 1.6; }
         .app-version-btn:hover { text-decoration: underline; }
-        html[data-ui^="zx"] .app-version { font-family: monospace; font-size: 11px; color: var(--zx-ink-3); border: 1px solid var(--zx-line-strong); border-radius: 999px; padding: 0 7px; margin-left: 8px; }
+        html[data-ui^="zx"] .app-version { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: var(--zx-ink-3); border: 1px solid var(--zx-line-strong); border-radius: 999px; padding: 0 7px; margin-left: 8px; }
         html[data-ui^="zx"] .app-version-btn:hover { text-decoration: none; color: var(--zx-ink); border-color: var(--zx-ink-3); }
         @media (max-width: 768px) { html[data-ui^="zx"] .app-version-btn { min-height: 28px; padding: 2px 10px; font-size: 12px; } }
         html[data-ui^="zx"] .btn-help, html[data-ui^="zx"] .btn-theme { background: transparent; color: var(--zx-ink-2); border: 1px solid var(--zx-line-strong); }
@@ -712,7 +712,7 @@
         html[data-ui^="zx"] #toggle-sidebar-btn { background: var(--zx-panel); color: var(--zx-ink); border: 1px solid var(--zx-line-strong); }
         html[data-ui^="zx"] #toggle-sidebar-btn:hover { background: var(--zx-sunken); }
 
-        html[data-ui^="zx"] .project-panel, html[data-ui^="zx"] .control-panel { background: var(--zx-sunken); border: 1px solid var(--zx-line); border-radius: 10px; }
+        html[data-ui^="zx"] .project-panel, html[data-ui^="zx"] .control-panel { background: var(--zx-sunken); border: 1px solid var(--zx-line); border-radius: 12px; }
         html[data-ui^="zx"] .project-panel > summary, html[data-ui^="zx"] #currentProjectName, html[data-ui^="zx"] .switch-label { color: var(--zx-ink); }
         html[data-ui^="zx"] .project-panel > summary::after, html[data-ui^="zx"] .project-empty, html[data-ui^="zx"] .project-hint { color: var(--zx-ink-3); }
         html[data-ui^="zx"] .project-save-status { color: var(--zx-ok-ink); }
@@ -728,7 +728,7 @@
 
         html[data-ui^="zx"] .area-card { background: var(--zx-card); border: 1px solid var(--zx-line); border-radius: 12px; }
         html[data-ui^="zx"] .area-title { color: var(--zx-ink); }
-        html[data-ui^="zx"] .label-size-ctrl { background: var(--zx-input); border-color: var(--zx-line-strong); border-radius: 6px; }
+        html[data-ui^="zx"] .label-size-ctrl { background: var(--zx-input); border-color: var(--zx-line-strong); border-radius: 8px; }
         html[data-ui^="zx"] .label-size-ctrl .lbl-size-btn { background: transparent; color: var(--zx-ink-2); }
         html[data-ui^="zx"] .label-size-ctrl .lbl-size-btn:hover { background: var(--zx-sunken); }
         html[data-ui^="zx"] .label-size-ctrl .lbl-size-btn:disabled { color: var(--zx-ink-3); opacity: 0.5; }
@@ -742,13 +742,13 @@
         html[data-ui^="zx"] textarea::placeholder, html[data-ui^="zx"] .meta-edit input::placeholder { color: var(--zx-ink-3); }
         html[data-ui^="zx"] textarea:focus, html[data-ui^="zx"] .meta-edit input:focus { outline: none; border-color: var(--zx-accent); box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.22); }
 
-        html[data-ui^="zx"] .btn-add { background: transparent; color: var(--zx-ink-2); border: 1.5px dashed var(--zx-line-strong); border-radius: 10px; }
+        html[data-ui^="zx"] .btn-add { background: transparent; color: var(--zx-ink-2); border: 1.5px dashed var(--zx-line-strong); border-radius: 8px; }
         html[data-ui^="zx"] .btn-add:hover { border-color: var(--zx-accent); color: var(--zx-ink); background: transparent; }
-        html[data-ui^="zx"] .btn-parse { background: var(--zx-accent); color: var(--zx-accent-ink); border-radius: 10px; box-shadow: 0 3px 10px rgba(255, 159, 10, 0.35); }
-        html[data-ui^="zx"] .btn-parse:hover { background: var(--zx-accent-hover); box-shadow: 0 4px 14px rgba(255, 159, 10, 0.45); }
-        html[data-ui^="zx"] .btn-flight-path, html[data-ui^="zx"] .btn-kml, html[data-ui^="zx"] .btn-import { background: transparent; color: var(--zx-ink); border: 1px solid var(--zx-line-strong); box-shadow: none; border-radius: 10px; }
+        html[data-ui^="zx"] .btn-parse { background: var(--zx-accent); color: var(--zx-accent-ink); border-radius: 8px; box-shadow: var(--sh-2); }
+        html[data-ui^="zx"] .btn-parse:hover { background: var(--zx-accent-hover); box-shadow: var(--sh-2); }
+        html[data-ui^="zx"] .btn-flight-path, html[data-ui^="zx"] .btn-kml, html[data-ui^="zx"] .btn-import { background: transparent; color: var(--zx-ink); border: 1px solid var(--zx-line-strong); box-shadow: none; border-radius: 8px; }
         html[data-ui^="zx"] .btn-flight-path:hover, html[data-ui^="zx"] .btn-kml:hover, html[data-ui^="zx"] .btn-import:hover { background: var(--zx-sunken); transform: none; box-shadow: none; }
-        html[data-ui^="zx"] .btn-clear { background: transparent; color: var(--zx-danger); border: 1px solid var(--zx-line-strong); border-radius: 10px; }
+        html[data-ui^="zx"] .btn-clear { background: transparent; color: var(--zx-danger); border: 1px solid var(--zx-line-strong); border-radius: 8px; }
         html[data-ui^="zx"] .btn-clear:hover { background: var(--zx-bad-bg); border-color: var(--zx-danger); color: var(--zx-danger); }
         html[data-ui^="zx"] .btn-resort { background: transparent; color: var(--zx-accent-text); border: 1px solid currentColor; }
         html[data-ui^="zx"] .kml-export-menu { background: var(--zx-panel); border-color: var(--zx-line-strong); }
@@ -760,8 +760,8 @@
         html[data-ui^="zx"] .parse-status.fail { background: var(--zx-bad-bg); border-color: var(--zx-bad-line); color: var(--zx-bad-ink); }
         html[data-ui^="zx"] .parse-status .coord-preview { color: var(--zx-ink-2); }
         html[data-ui^="zx"] .report-note { color: var(--zx-ink-3); }
-        html[data-ui^="zx"] #output-section { background: var(--zx-sunken); border-color: var(--zx-line); color: var(--zx-ink); border-radius: 10px; }
-        html[data-ui^="zx"] .area-output { background: var(--zx-panel); border-color: var(--zx-line); border-radius: 10px; }
+        html[data-ui^="zx"] #output-section { background: var(--zx-sunken); border-color: var(--zx-line); color: var(--zx-ink); border-radius: 12px; }
+        html[data-ui^="zx"] .area-output { background: var(--zx-panel); border-color: var(--zx-line); border-radius: 12px; }
         html[data-ui^="zx"] .area-output-header { color: var(--zx-ink); }
         html[data-ui^="zx"] .btn-copy-single { background: transparent; color: var(--zx-ink); border-color: var(--zx-line-strong); }
         html[data-ui^="zx"] .btn-copy-single:hover { background: var(--zx-sunken); }
@@ -809,8 +809,8 @@
         html[data-ui^="zx"] .parse-status .zx-ico, html[data-ui^="zx"] .modal-header h3 .zx-ico, html[data-ui^="zx"] .guide-section > summary .zx-ico { color: inherit; }
 
         /* ---------- Beta：地圖彈出視窗（點位編輯、刪除標籤）跟著外觀配色 ---------- */
-        html[data-ui^="zx"] .leaflet-popup-content-wrapper, html[data-ui^="zx"] .leaflet-popup-tip { background: var(--zx-panel); color: var(--zx-ink); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
-        html[data-ui^="zx"] .leaflet-popup-content-wrapper { border-radius: 10px; border: 1px solid var(--zx-line); }
+        html[data-ui^="zx"] .leaflet-popup-content-wrapper, html[data-ui^="zx"] .leaflet-popup-tip { background: var(--zx-panel); color: var(--zx-ink); box-shadow: var(--sh-3); }
+        html[data-ui^="zx"] .leaflet-popup-content-wrapper { border-radius: 12px; border: 1px solid var(--zx-line); }
         html[data-ui^="zx"] .leaflet-container a.leaflet-popup-close-button { color: var(--zx-ink-3); }
         html[data-ui^="zx"] .point-edit-popup input[type="text"] { background: var(--zx-input); color: var(--zx-ink); border-color: var(--zx-line-strong); }
         html[data-ui^="zx"] .point-edit-popup label { color: var(--zx-ink-2); }
@@ -822,7 +822,7 @@
         /* 電腦：排在收合側邊欄的 ◀ 按鈕右邊（◀ 在地圖內左 10px、上 15px、32×32），收合時跟著地圖一起移動 */
         html[data-ui^="zx"] .leaflet-top.leaflet-left { top: 11px; left: 50px; }
         html[data-ui^="zx"] .leaflet-top.leaflet-left .leaflet-control { margin: 0; }
-        html[data-ui^="zx"] .leaflet-control.zx-history { display: flex; border: none; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); }
+        html[data-ui^="zx"] .leaflet-control.zx-history { display: flex; border: none; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, 0.95); box-shadow: var(--sh-2); }
         html[data-ui^="zx"] .zx-history a { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 0; background: transparent; }
         html[data-ui^="zx"] .zx-history a + a { border-left: 1px solid #e2e8f0; }
         html[data-ui^="zx"] .zx-history a:hover { background: #edf2f7; }
@@ -836,7 +836,7 @@
         html[data-ui^="zx"] .zx-color-btn { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 50%; background: transparent; border: 1px solid var(--zx-line-strong); box-shadow: none; }
         html[data-ui^="zx"] .zx-color-btn::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--swatch, #ff0000); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); }
         html[data-ui^="zx"] .zx-color-btn:hover { border-color: var(--zx-accent); }
-        .color-popover { position: fixed; z-index: 3600; width: 236px; background: var(--zx-panel, #ffffff); color: var(--zx-ink, #2d3748); border: 1px solid var(--zx-line-strong, #cbd5e0); border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); padding: 12px; }
+        .color-popover { position: fixed; z-index: 3600; width: 236px; background: var(--zx-panel, #ffffff); color: var(--zx-ink, #2d3748); border: 1px solid var(--zx-line-strong, #cbd5e0); border-radius: 12px; box-shadow: var(--sh-3); padding: 12px; }
         .color-popover[hidden] { display: none; }
         .cp-title { font-size: 12px; font-weight: bold; color: var(--zx-ink-3, #718096); margin-bottom: 8px; letter-spacing: 0.04em; }
         .cp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
@@ -849,14 +849,14 @@
         .cp-custom-panel { display: flex; flex-direction: column; gap: 10px; }
         .cp-sv { position: relative; height: 140px; border-radius: 8px; cursor: crosshair; touch-action: none;
             background: linear-gradient(to top, #000, rgba(0, 0, 0, 0)), linear-gradient(to right, #fff, var(--hue, #f00)); border: 1px solid var(--zx-line-strong, #cbd5e0); }
-        .cp-sv-knob { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.4); pointer-events: none; }
-        .cp-hue { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; border-radius: 7px; margin: 4px 0; outline: none;
+        .cp-sv-knob { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), var(--sh-1); pointer-events: none; }
+        .cp-hue { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; border-radius: 999px; margin: 4px 0; outline: none;
             background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%); }
-        .cp-hue::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 1px 4px rgba(0, 0, 0, 0.35); cursor: pointer; }
+        .cp-hue::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), var(--sh-1); cursor: pointer; }
         .cp-hue::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4); cursor: pointer; }
         .cp-row { display: flex; gap: 8px; align-items: center; }
         .cp-preview { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0, 0, 0, 0.2); }
-        .cp-hex { flex: 1; min-width: 0; height: 34px; padding: 0 10px; font-family: monospace; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase;
+        .cp-hex { flex: 1; min-width: 0; height: 34px; padding: 0 10px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase;
             background: var(--zx-input, #fff); color: var(--zx-ink, #2d3748); border: 1px solid var(--zx-line-strong, #cbd5e0); border-radius: 8px; }
         .cp-hex:focus { outline: none; border-color: var(--zx-accent, #ff9f0a); }
         .cp-hex.invalid { border-color: var(--zx-danger, #e53e3e); }
@@ -873,11 +873,11 @@
         html[data-ui^="zx"] .zx-card-copy:hover { background: var(--zx-sunken); }
 
         /* ---------- Beta：地圖右上角按鈕合併成一條同樣大小的工具列 ---------- */
-        html[data-ui^="zx"] .leaflet-top.leaflet-right { top: 10px; right: 10px; display: flex; flex-direction: column; align-items: flex-end; padding: 4px; gap: 2px; background: rgba(255, 255, 255, 0.95); border-radius: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); pointer-events: auto; }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right { top: 10px; right: 10px; display: flex; flex-direction: column; align-items: flex-end; padding: 4px; gap: 2px; background: rgba(255, 255, 255, 0.95); border-radius: 12px; box-shadow: var(--sh-2); pointer-events: auto; }
         html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control { margin: 0; border: none; box-shadow: none; background: transparent; border-radius: 8px; float: none; clear: none; }
         html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-expanded { background: transparent; padding: 4px 8px 6px 6px; }
         html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-bar a,
-        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle { width: 40px !important; height: 40px !important; line-height: 40px !important; border: none; border-radius: 8px; background-color: transparent; font-size: 19px; }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle { width: 40px !important; height: 40px !important; line-height: 40px !important; border: none; border-radius: 8px; background-color: transparent; font-size: 18px; }
         html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle { background-size: 22px 22px; }
         html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-bar a:hover,
         html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle:hover { background-color: #edf2f7; }
@@ -889,15 +889,15 @@
         .zx-actionbar, .zx-card-copy { display: none; }
         html[data-ui^="zx"] .btn-group { display: none; }
         html[data-ui^="zx"] .zx-actionbar { display: flex; gap: 8px; position: sticky; bottom: -20px; margin: auto -20px -20px; padding: 12px 20px 16px; background: var(--zx-panel); border-top: 1px solid var(--zx-line); z-index: 5; }
-        .zx-btn-primary { flex: 1; background: var(--zx-accent); color: var(--zx-accent-ink); border-radius: 10px; padding: 12px; font-size: 14px; box-shadow: 0 3px 10px rgba(255, 159, 10, 0.35); }
+        .zx-btn-primary { flex: 1; background: var(--zx-accent); color: var(--zx-accent-ink); border-radius: 8px; padding: 12px; font-size: 15px; box-shadow: var(--sh-2); }
         .zx-btn-primary:hover { background: var(--zx-accent-hover); }
-        .zx-btn-secondary { background: transparent; color: var(--zx-ink); border: 1px solid var(--zx-line-strong); border-radius: 10px; padding: 12px; font-size: 13px; }
+        .zx-btn-secondary { background: transparent; color: var(--zx-ink); border: 1px solid var(--zx-line-strong); border-radius: 8px; padding: 12px; font-size: 13px; }
         .zx-btn-secondary:hover { background: var(--zx-sunken); }
         .zx-more-wrap { position: relative; display: flex; }
         .zx-more-btn { min-width: 46px; font-size: 18px; line-height: 1; }
-        .zx-more-menu { position: absolute; right: 0; bottom: calc(100% + 6px); min-width: 210px; background: var(--zx-panel); border: 1px solid var(--zx-line-strong); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); padding: 6px; display: flex; flex-direction: column; gap: 2px; z-index: 20; }
+        .zx-more-menu { position: absolute; right: 0; bottom: calc(100% + 6px); min-width: 210px; background: var(--zx-panel); border: 1px solid var(--zx-line-strong); border-radius: 12px; box-shadow: var(--sh-3); padding: 6px; display: flex; flex-direction: column; gap: 2px; z-index: 20; }
         .zx-more-menu[hidden] { display: none; }
-        .zx-more-menu button { justify-content: flex-start; background: transparent; color: var(--zx-ink); padding: 10px 12px; font-size: 13px; border-radius: 6px; }
+        .zx-more-menu button { justify-content: flex-start; background: transparent; color: var(--zx-ink); padding: 10px 12px; font-size: 13px; border-radius: 8px; }
         .zx-more-menu button:hover { background: var(--zx-sunken); }
         .zx-actionbar > button { white-space: nowrap; }
         .zx-actionbar .zx-btn-primary { min-width: 0; }
@@ -913,9 +913,9 @@
         .welcome-opt { width: 100%; justify-content: flex-start; gap: 12px; text-align: left; white-space: normal; background: #f7fafc; color: #2d3748; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 12px; font-weight: normal; }
         .welcome-opt:hover { background: #edf2f7; }
         .welcome-opt.main { border: 2px solid #ff9f0a; background: rgba(255, 159, 10, 0.10); }
-        .welcome-opt .wo-icon { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; font-size: 17px; background: #ffffff; border: 1px solid #e2e8f0; flex-shrink: 0; }
+        .welcome-opt .wo-icon { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; font-size: 18px; background: #ffffff; border: 1px solid #e2e8f0; flex-shrink: 0; }
         .welcome-opt .wo-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-        .welcome-opt .wo-text b { font-size: 14px; overflow-wrap: anywhere; }
+        .welcome-opt .wo-text b { font-size: 15px; overflow-wrap: anywhere; }
         .welcome-opt .wo-text small { font-size: 12px; color: #718096; }
         .welcome-news { border-left: 3px solid #ff9f0a; padding: 4px 0 4px 10px; margin: 12px 0 4px; font-size: 13px; color: #4a5568; }
         .welcome-news b { color: #b85f00; }
@@ -936,24 +936,24 @@
             .btn-theme { padding: 6px 12px; font-size: 13px; }
             html[data-ui^="zx"] .zx-actionbar { margin: auto -16px -20px; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); }
             .zx-btn-primary, .zx-btn-secondary { min-height: 48px; }
-            .zx-more-menu button { min-height: 44px; font-size: 14px; }
-            #layerTogglePanel.in-map .switch-label { min-height: 34px; font-size: 14px; }
+            .zx-more-menu button { min-height: 44px; font-size: 15px; }
+            #layerTogglePanel.in-map .switch-label { min-height: 34px; font-size: 15px; }
             /* 歡迎卡在手機上從下方滑出 */
             #welcomeModal { align-items: flex-end; padding: 0; }
-            #welcomeModal .modal-panel { height: auto; max-height: 90dvh; border-radius: 16px 16px 0 0; }
+            #welcomeModal .modal-panel { height: auto; max-height: 90dvh; border-radius: 12px 12px 0 0; }
             #welcomeModal .modal-body { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
             .welcome-opt { min-height: 60px; }
             html[data-ui^="zx"] .zx-color-btn { width: 36px; height: 36px; }
             html[data-ui^="zx"] .zx-color-btn::before { width: 16px; height: 16px; }
             .color-popover { width: 272px; }
             .cp-grid { gap: 10px; }
-            .cp-custom { min-height: 44px; font-size: 14px; }
+            .cp-custom { min-height: 44px; font-size: 15px; }
             .cp-sv { height: 160px; }
             .cp-hue { height: 18px; }
             .cp-hue::-webkit-slider-thumb { width: 28px; height: 28px; }
             .cp-hex, .cp-preview { height: 40px; }
             .cp-preview { width: 40px; }
-            .cp-back, .cp-apply { min-height: 44px; font-size: 14px; }
+            .cp-back, .cp-apply { min-height: 44px; font-size: 15px; }
             /* 手機：放在地圖左上角，面板展開時也不會被擋住；圖資來源標示移到面板上方 */
             html[data-ui^="zx"] .leaflet-top.leaflet-left { top: calc(10px + env(safe-area-inset-top)); left: calc(10px + env(safe-area-inset-left)); }
             html[data-ui^="zx"] .leaflet-bottom.leaflet-right { bottom: calc(76px + env(safe-area-inset-bottom)); }
@@ -1000,11 +1000,11 @@
         .zone-pop { font-size: 13px; line-height: 1.5; min-width: 220px; }
         .zone-pop small { color: #718096; }
         .zone-pop .zp-time { margin-top: 2px; font-size: 12px; font-weight: bold; opacity: 0.85; word-break: break-all; }
-        .zp-fmts { display: flex; gap: 2px; margin: 8px 0 6px; padding: 2px; border: 1px solid #cbd5e0; border-radius: 10px; }
+        .zp-fmts { display: flex; gap: 2px; margin: 8px 0 6px; padding: 2px; border: 1px solid #cbd5e0; border-radius: 12px; }
         .zp-fmt { flex: 1 1 0; min-width: 0; min-height: 32px; padding: 4px 1px; border: none; border-radius: 8px; background: transparent; color: #4a5568; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
         .zp-fmt.on { background: #0b7285; color: #fff; }
         @media (max-width: 400px) { .zp-fmt { font-size: 11px; letter-spacing: -0.02em; } .zone-pop { min-width: 0; } }
-        .zp-list { text-align: left; margin: 0 0 8px; padding: 6px 8px 6px 26px; max-height: 150px; overflow: auto; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace; }
+        .zp-list { text-align: left; margin: 0 0 8px; padding: 6px 8px 6px 26px; max-height: 150px; overflow: auto; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace; }
         .zp-btn { display: block; width: 100%; min-height: 38px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .zp-copy { background: #ff9f0a; color: #1b1203; border: none; }
         .zp-row { display: flex; gap: 6px; margin-top: 6px; }
@@ -1030,8 +1030,8 @@
         .tactical-dark-map { filter: grayscale(100%) invert(100%) brightness(90%) contrast(95%); }
         .gars-mode-switch, .gars-panel, .gars-center-cross { display: none; }
         /* 「禁航區｜GARS」小型切換鈕：放在說明、外觀同一排；選中的一邊用青藍色（雷達色），和橘色的主要按鈕區隔 */
-        html[data-ui^="zx"] .gars-mode-switch { display: inline-flex; align-items: center; flex-shrink: 0; margin-left: auto; padding: 2px; gap: 1px; border: 1px solid var(--zx-line-strong); border-radius: 14px; vertical-align: middle; }
-        html[data-ui^="zx"] .gms-btn { background: transparent; color: var(--zx-ink-3); border: none; border-radius: 11px; padding: 2px 8px; font-size: 11px; font-weight: bold; line-height: 1.5; letter-spacing: 0.02em; white-space: nowrap; cursor: pointer; box-shadow: none; }
+        html[data-ui^="zx"] .gars-mode-switch { display: inline-flex; align-items: center; flex-shrink: 0; margin-left: auto; padding: 2px; gap: 1px; border: 1px solid var(--zx-line-strong); border-radius: 999px; vertical-align: middle; }
+        html[data-ui^="zx"] .gms-btn { background: transparent; color: var(--zx-ink-3); border: none; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: bold; line-height: 1.5; letter-spacing: 0.02em; white-space: nowrap; cursor: pointer; box-shadow: none; }
         html[data-ui^="zx"] .gms-btn:hover { color: var(--zx-ink); }
         html[data-ui^="zx"] .gms-btn.active { background: var(--zx-mode); color: var(--zx-mode-ink); }
         /* 展開的標題列分兩排：第一排 LOGO、版本；第二排「禁航區｜GARS」切換、說明、外觀（小按鈕同一排） */
@@ -1054,25 +1054,25 @@
         .gars-note { font-size: 12px; line-height: 1.55; color: var(--zx-ink-3); }
         .gars-row { display: flex; gap: 8px; min-width: 0; }
         .gars-row input { flex: 1; min-width: 0; }
-        .gars-panel input[type="text"], .gars-textarea { background: var(--zx-input); color: var(--zx-ink); border: 1px solid var(--zx-line-strong); border-radius: 8px; padding: 9px 10px; font-size: 14px; font-family: ui-monospace, Menlo, Consolas, monospace; box-sizing: border-box; }
+        .gars-panel input[type="text"], .gars-textarea { background: var(--zx-input); color: var(--zx-ink); border: 1px solid var(--zx-line-strong); border-radius: 8px; padding: 9px 10px; font-size: 15px; font-family: ui-monospace, Menlo, Consolas, monospace; box-sizing: border-box; }
         .gars-panel input[type="text"]:focus, .gars-textarea:focus { outline: none; border-color: var(--zx-accent); box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.25); }
         .gars-textarea { width: 100%; min-height: 96px; resize: vertical; }
-        .gars-btn { flex: 0 0 auto; padding: 9px 16px; font-size: 14px; font-weight: bold; }
+        .gars-btn { flex: 0 0 auto; padding: 9px 16px; font-size: 15px; font-weight: bold; }
         .gars-row .gars-btn.zx-btn-primary { min-width: 76px; }
         .gars-row-split .gars-btn { flex: 1; }
         /* GARS 的網格、尺規開關放在地圖右上角圖層選單的「地圖顯示」裡，只在 GARS 模式出現 */
         #layerTogglePanel .switch-label.gars-only { display: none; }
         body.app-gars #layerTogglePanel .switch-label.gars-only { display: flex; }
-        html[data-ui^="zx"] .gars-btn.zx-btn-secondary { background: transparent; color: var(--zx-ink); border: 1px solid var(--zx-line-strong); border-radius: 10px; }
+        html[data-ui^="zx"] .gars-btn.zx-btn-secondary { background: transparent; color: var(--zx-ink); border: 1px solid var(--zx-line-strong); border-radius: 8px; }
 
         body.app-gars path.leaflet-interactive:focus { outline: none; }
         /* 禁航區涵蓋格清單 */
         .gars-zone-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
         html[data-ui^="zx"] .gars-copy-all { white-space: normal; line-height: 1.35; }
-        .gars-zone-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid var(--zx-line); border-radius: 10px; background: var(--zx-panel); }
+        .gars-zone-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid var(--zx-line); border-radius: 12px; background: var(--zx-panel); }
         .gars-zone-dot { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
         .gars-zone-info { flex: 1; min-width: 0; display: grid; }
-        .gars-zone-info b { font-size: 14px; color: var(--zx-ink); }
+        .gars-zone-info b { font-size: 15px; color: var(--zx-ink); }
         .gars-zone-info small { font-size: 12px; color: var(--zx-ink-3); }
         .gars-zone-row .gars-mini-btn { flex: 0 0 auto; }
         .gars-mini-btn { background: transparent; color: var(--zx-ink); border: 1px solid var(--zx-line-strong); border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap; box-shadow: none; }
@@ -1092,7 +1092,7 @@
         .gars-popup { font-size: 13px; line-height: 1.6; min-width: 0; }
         .gars-popup-code { font-family: ui-monospace, Menlo, Consolas, monospace; color: #b85f00; letter-spacing: 0.04em; }
         .gars-popup-sep { border-top: 1px solid #e2e8f0; margin: 6px 0; }
-        .gars-cover-list { max-height: 120px; overflow: auto; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px; margin: 4px 0 6px; overflow-wrap: anywhere; }
+        .gars-cover-list { max-height: 120px; overflow: auto; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px; margin: 4px 0 6px; overflow-wrap: anywhere; }
         .gars-popup-btn-2 { margin-top: 6px; background: transparent !important; color: #0b7285 !important; border: 1px solid #0b7285 !important; }
         .gars-popup-btn { width: 100%; min-height: 36px; background: #ff9f0a; color: #1b1203; border: none; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; }
 
@@ -1115,9 +1115,9 @@
                         linear-gradient(var(--gx), var(--gx)) left center / 8px 2px no-repeat, linear-gradient(var(--gx), var(--gx)) right center / 8px 2px no-repeat;
             filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5)); }
         /* 地圖左上角的 GARS 讀數（手機＝十字所在格；電腦＝滑鼠所在格），點一下複製 */
-        html[data-ui^="zx"] .leaflet-control.gars-hud { border: none; border-radius: 12px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); }
+        html[data-ui^="zx"] .leaflet-control.gars-hud { border: none; border-radius: 12px; background: rgba(255, 255, 255, 0.95); box-shadow: var(--sh-2); }
         .gars-hud-btn { display: block; width: 100%; min-height: 40px; min-width: 120px; padding: 6px 14px; border: none; background: transparent; border-radius: 12px; cursor: pointer; text-align: center;
-            font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: 20px; letter-spacing: 0.04em; line-height: 28px; color: #b85f00; }
+            font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: 18px; letter-spacing: 0.04em; line-height: 28px; color: #b85f00; }
         .gars-hud-btn:hover { background: #fff6e8; }
         .gars-hud-coords { padding: 0 12px 7px; margin-top: -4px; font: 11px/1.45 ui-monospace, Menlo, Consolas, monospace; color: #4a5568; white-space: nowrap; text-align: center; pointer-events: none; }
         body.shot-mode .gars-center-cross, body.shot-mode .leaflet-control.gars-hud { display: none !important; }
@@ -1134,7 +1134,7 @@
         }
 
         /* ---------- 共享禁航區面板（在地圖右上工具列左邊） ---------- */
-        .shared-panel { position: absolute; top: 10px; right: 66px; width: 330px; max-height: calc(100% - 60px); z-index: 1001; display: flex; flex-direction: column; background: var(--zx-panel, #fff); color: var(--zx-ink, #10233b); border: 1px solid var(--zx-line-strong, #ccc); border-radius: 12px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.3); font-size: 13px; overflow: hidden; cursor: auto; }
+        .shared-panel { position: absolute; top: 10px; right: 66px; width: 330px; max-height: calc(100% - 60px); z-index: 1001; display: flex; flex-direction: column; background: var(--zx-panel, #fff); color: var(--zx-ink, #10233b); border: 1px solid var(--zx-line-strong, #ccc); border-radius: 12px; box-shadow: var(--sh-3); font-size: 13px; overflow: hidden; cursor: auto; }
         .shared-panel[hidden] { display: none; }
         body.shot-mode .shared-panel { display: none; }
         .shared-panel .shared-head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 6px 14px; font-size: 15px; }
@@ -1143,12 +1143,12 @@
         .shared-panel .shared-icon-btn { min-width: 36px; height: 36px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--zx-ink, #10233b); font-size: 18px; line-height: 1; cursor: pointer; }
         .shared-panel .shared-icon-btn:hover { background: var(--zx-sunken, #eef2f7); }
         .shared-panel .shared-date-row { display: flex; align-items: center; gap: 4px; padding: 0 10px; }
-        .shared-panel .shared-date-row .shared-icon-btn { border-color: var(--zx-line-strong, #ccc); font-size: 20px; }
+        .shared-panel .shared-date-row .shared-icon-btn { border-color: var(--zx-line-strong, #ccc); font-size: 18px; }
         .shared-panel .shared-date-lbl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; font-weight: bold; color: var(--zx-ink-2, #44576e); }
         .shared-panel .shared-quick-row { display: flex; gap: 6px; padding: 6px 10px 0; }
         .shared-panel .shared-quick-row .shared-today-btn { flex: 1; }
         .shared-panel .shared-today-btn.on { background: #ff9f0a; border-color: #ff9f0a; color: #1b1203; font-weight: bold; }
-        .shared-panel .shared-date-lbl input { flex: 1; min-width: 0; height: 36px; padding: 0 4px; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: var(--zx-input, #fff); color: var(--zx-ink, #10233b); font-size: 14px; color-scheme: light dark; }
+        .shared-panel .shared-date-lbl input { flex: 1; min-width: 0; height: 36px; padding: 0 4px; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: var(--zx-input, #fff); color: var(--zx-ink, #10233b); font-size: 15px; color-scheme: light dark; }
         .shared-panel .shared-today-btn { height: 36px; padding: 0 10px; border: 1px solid var(--zx-line-strong, #ccc); border-radius: 8px; background: transparent; color: var(--zx-ink, #10233b); font-size: 13px; cursor: pointer; white-space: nowrap; }
         .shared-panel .shared-show { display: flex; align-items: center; gap: 6px; padding: 8px 14px 2px; min-height: 30px; cursor: pointer; }
         .shared-panel .shared-show input { width: 16px; height: 16px; margin: 0; }
@@ -1163,9 +1163,9 @@
         .shared-panel .shared-item > .shared-item-btns { grid-column: 2; grid-row: 1; align-self: start; margin: 4px 4px 0 0; position: relative; z-index: 1; }
         .shared-panel .shared-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left !important; padding: 6px; border: none; border-radius: 8px; background: transparent; color: inherit; font-size: 13px; cursor: pointer; }
         .shared-panel .shared-item-main:hover { background: var(--zx-sunken, #eef2f7); }
-        .shared-panel .shared-item-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 30px; padding-right: var(--shared-btns-w, 146px); }
+        .shared-panel .shared-item-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 30px; padding-right: var(--shared-btns-w, 162px); }
         .shared-panel .shared-item-title { word-break: break-all; }
-        .shared-panel .shared-item.is-revoked .shared-item-head { --shared-btns-w: 86px; }
+        .shared-panel .shared-item.is-revoked .shared-item-head { --shared-btns-w: 100px; }
         .shared-panel .shared-item-sub { color: var(--zx-ink-2, #44576e); font-size: 12px; }
         .shared-panel .shared-item-eye:hover { background: var(--zx-sunken, #eef2f7); }
         .shared-panel .shared-item-btns { flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
@@ -1193,7 +1193,7 @@
         .shared-tag-ended { background: #718096; }
         .shared-tag-revoked { background: #334155; }
         .shared-time-icon { background: none; border: none; }
-        .shared-time-lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, 20px); white-space: nowrap; color: #fff; font-size: 12px; font-weight: bold; line-height: 1.3; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); cursor: move; }
+        .shared-time-lbl { position: absolute; left: 0; top: 0; transform: translate(-50%, 20px); white-space: nowrap; color: #fff; border: 1px solid rgba(255, 255, 255, 0.85); cursor: move; }
         html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-shared-toggle.active { background-color: #ff9f0a !important; }
         html[data-ui^="zx"] .leaflet-bar a.leaflet-control-shared-toggle.active > .zx-ico { color: #1b1203; }
         @media (max-width: 768px) {
@@ -1201,14 +1201,153 @@
             #map .shared-panel .shared-item-eye { width: 40px; height: 40px; }
             #map .shared-panel .shared-item-eye .zx-ico { width: 19px; height: 19px; }
             #map .shared-panel .shared-item-revoke { height: 40px; min-width: 48px; }
-            #map .shared-panel .shared-item-head { min-height: 40px; --shared-btns-w: 184px; }
-            #map .shared-panel .shared-item.is-revoked .shared-item-head { --shared-btns-w: 100px; }
+            #map .shared-panel .shared-item-head { min-height: 40px; --shared-btns-w: 200px; }
+            #map .shared-panel .shared-item.is-revoked .shared-item-head { --shared-btns-w: 114px; }
             #map .shared-panel .shared-date-row { flex-direction: column; align-items: stretch; gap: 6px; }
             #map .shared-panel .shared-date-lbl input { height: 40px; font-size: 16px; }
             #map .shared-panel .shared-quick-row .shared-today-btn { height: 40px; padding: 0 4px; }
             #map .shared-panel .shared-show { min-height: 40px; padding-top: 2px; }
             #map .shared-panel .shared-show input { width: 18px; height: 18px; }
         }
+        /* ===================== Zone X 設計規格（v61 起，全站統一） =====================
+           字級：11／12／13／15／18（手機輸入框用 16，避免 iPhone 自動放大）
+           圓角：4（地圖標籤、小標記）／8（按鈕、輸入框）／12（面板、卡片、彈出視窗）／膠囊（標題列小按鈕、日期快選、提示列）
+           陰影：--sh-1 貼近（標籤、小按鈕）／--sh-2 浮起（地圖工具列、選單）／--sh-3 最上層（視窗、面板）
+           顏色分工：橘＝主要按鈕和「選中」；青＝只用在「禁航區｜GARS」切換；紅＝刪除、撤銷、清空
+           按鈕四種：主要（橘底）、次要（框線）、純圖示（無框）、危險（紅字紅框）
+           圖示：同一套線條圖示，線寬 1.8；跟文字並排 16px，單獨的圖示按鈕 20px */
+        html[data-ui^="zx"] { --zx-map-ctrl: rgba(255, 255, 255, 0.96); --zx-focus-ring: 0 0 0 3px rgba(255, 159, 10, 0.35); }
+        html[data-ui="zx-dark"] { --zx-map-ctrl: rgba(15, 36, 64, 0.96); }
+
+        /* 圖示：兩種大小 */
+        html[data-ui^="zx"] .zx-ico { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; stroke-width: 1.8; }
+        html[data-ui^="zx"] button > .zx-ico, html[data-ui^="zx"] a > .zx-ico { margin-right: 0; }
+        html[data-ui^="zx"] button > .zx-ico:not(:last-child), html[data-ui^="zx"] a > .zx-ico:not(:last-child) { margin-right: 6px; }
+        html[data-ui^="zx"] .leaflet-bar a > .zx-ico, html[data-ui^="zx"] .zx-history a > .zx-ico,
+        html[data-ui^="zx"] .shared-panel .shared-icon-btn .zx-ico, html[data-ui^="zx"] .modal-close > .zx-ico,
+        html[data-ui^="zx"] #toggle-sidebar-btn > .zx-ico, html[data-ui^="zx"] .zx-more-btn > .zx-ico { width: 20px; height: 20px; margin: 0; vertical-align: middle; }
+        html[data-ui^="zx"] .shared-panel .shared-item-eye .zx-ico { width: 16px; height: 16px; margin: 0; }
+        html[data-ui^="zx"] .modal-close, html[data-ui^="zx"] #toggle-sidebar-btn, html[data-ui^="zx"] .zx-more-btn { display: inline-flex; align-items: center; justify-content: center; }
+        html[data-ui^="zx"] .shared-panel .shared-icon-btn { display: inline-flex; align-items: center; justify-content: center; }
+        @media (max-width: 768px) {
+            html[data-ui^="zx"] #map .shared-panel .shared-item-eye .zx-ico { width: 20px; height: 20px; }
+        }
+        /* 下拉箭頭（專案）和說明的展開箭頭都用同一個線條箭頭，展開時轉向 */
+        html[data-ui^="zx"] .project-panel > summary::after, html[data-ui^="zx"] .project-panel[open] > summary::after,
+        html[data-ui^="zx"] .guide-section > summary::after {
+            content: ""; flex-shrink: 0; width: 16px; height: 16px; margin-left: auto; padding: 0; background: var(--zx-ink-3);
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+                    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+            transition: transform 0.15s ease; }
+        html[data-ui^="zx"] .project-panel[open] > summary::after, html[data-ui^="zx"] .guide-section[open] > summary::after { transform: rotate(180deg); }
+        html[data-ui^="zx"] .guide-section > summary { list-style: none; display: flex; align-items: center; gap: 0; }
+        html[data-ui^="zx"] .guide-section > summary::-webkit-details-marker { display: none; }
+        html[data-ui^="zx"] .guide-section > summary::marker { content: ""; }
+        html[data-ui^="zx"] .guide-section > summary .zx-ico { margin-right: 8px; }
+        /* 地圖小視窗的關閉鈕：同一個線條叉叉 */
+        html[data-ui^="zx"] .leaflet-container a.leaflet-popup-close-button { display: grid; place-items: center; width: 26px; height: 26px; top: 6px; right: 6px; font-size: 0; border-radius: 8px; color: var(--zx-ink-3); }
+        html[data-ui^="zx"] .leaflet-container a.leaflet-popup-close-button > span { display: none; }
+        html[data-ui^="zx"] .leaflet-container a.leaflet-popup-close-button::before {
+            content: ""; width: 16px; height: 16px; background: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+                    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat; }
+        html[data-ui^="zx"] .leaflet-container a.leaflet-popup-close-button:hover { background: var(--zx-sunken); color: var(--zx-ink); }
+        html[data-ui^="zx"] .leaflet-popup-content { margin-right: 34px; }
+
+        /* 地圖上的按鈕（右上工具列、復原／重做、GARS 讀數、收合鈕）跟著外觀變深淺 */
+        html[data-ui^="zx"] .leaflet-top.leaflet-right, html[data-ui^="zx"] .leaflet-control.zx-history, html[data-ui^="zx"] .leaflet-control.gars-hud {
+            background: var(--zx-map-ctrl); border: 1px solid var(--zx-line); border-radius: 12px; box-shadow: var(--sh-2); color: var(--zx-ink); }
+        html[data-ui^="zx"] .leaflet-bar a > .zx-ico, html[data-ui^="zx"] .zx-history a > .zx-ico { color: var(--zx-ink); }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-bar a, html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-bar a:hover { color: var(--zx-ink); }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-bar a:hover,
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle:hover,
+        html[data-ui^="zx"] .zx-history a:hover, html[data-ui^="zx"] .gars-hud-btn:hover { background-color: var(--zx-sunken); }
+        html[data-ui^="zx"] .zx-history a + a { border-left-color: var(--zx-line); }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .measure-submenu { border-top-color: var(--zx-line); }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .measure-submenu a.tool-clear-all { border-color: var(--zx-line-strong); }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-measure-toggle.active,
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .measure-submenu a.active,
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-shared-toggle.active { background-color: var(--zx-accent) !important; color: var(--zx-accent-ink); }
+        html[data-ui^="zx"] .leaflet-bar a.active > .zx-ico, html[data-ui^="zx"] .leaflet-bar a.leaflet-control-shared-toggle.active > .zx-ico { color: var(--zx-accent-ink); }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle { background-image: none !important; display: flex !important; align-items: center; justify-content: center; color: var(--zx-ink); }
+        html[data-ui^="zx"] .leaflet-top.leaflet-right .leaflet-control-layers-toggle::before {
+            content: ""; width: 20px; height: 20px; background: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M3 12.5l9 5 9-5'/%3E%3Cpath d='M3 17l9 5 9-5'/%3E%3C/svg%3E") center / contain no-repeat;
+                    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M3 12.5l9 5 9-5'/%3E%3Cpath d='M3 17l9 5 9-5'/%3E%3C/svg%3E") center / contain no-repeat; }
+        /* 圖層選單：文字、分隔線跟著外觀；單選和勾選都用橘色 */
+        html[data-ui^="zx"] .leaflet-control-layers, html[data-ui^="zx"] .leaflet-control-layers label, html[data-ui^="zx"] #layerTogglePanel.in-map .switch-label { color: var(--zx-ink); }
+        html[data-ui^="zx"] .leaflet-control-layers-separator { border-top-color: var(--zx-line); }
+        html[data-ui^="zx"] #layerTogglePanel.in-map { border-top-color: var(--zx-line); }
+        html[data-ui^="zx"] #layerTogglePanel.in-map .layer-toggle-title { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] input[type="radio"], html[data-ui^="zx"] input[type="checkbox"] { accent-color: var(--zx-accent); }
+        html[data-ui="zx-dark"] .leaflet-control-layers input { color-scheme: dark; }
+        /* GARS 讀數 */
+        html[data-ui^="zx"] .gars-hud-btn { color: var(--zx-accent-text); }
+        html[data-ui^="zx"] .gars-hud-coords { color: var(--zx-ink-2); }
+
+        /* 選中狀態一律橘色（青色只留給「禁航區｜GARS」切換） */
+        html[data-ui^="zx"] .zp-fmt.on, html[data-ui^="zx"] .gars-mini-btn.on, html[data-ui^="zx"] .shared-panel .shared-today-btn.on {
+            background: var(--zx-accent); border-color: var(--zx-accent); color: var(--zx-accent-ink); font-weight: bold; }
+        html[data-ui^="zx"] #flightModal .revoke-opt:has(input:checked) { border-color: var(--zx-accent); background: rgba(255, 159, 10, 0.12); }
+        html[data-ui^="zx"] #revokeModal .revoke-opt:has(input:checked) { border-color: var(--zx-danger); background: var(--zx-bad-bg); }
+
+        /* 按鈕：主要（橘底） */
+        html[data-ui^="zx"] .zp-copy, html[data-ui^="zx"] .gars-popup-btn, html[data-ui^="zx"] .gars-copy-all, html[data-ui^="zx"] #installModal .install-now-btn {
+            background: var(--zx-accent); color: var(--zx-accent-ink); border: none; box-shadow: none; filter: none; }
+        html[data-ui^="zx"] .zp-copy:hover, html[data-ui^="zx"] .gars-popup-btn:hover, html[data-ui^="zx"] .gars-copy-all:hover, html[data-ui^="zx"] #installModal .install-now-btn:hover { background: var(--zx-accent-hover); filter: none; }
+        html[data-ui^="zx"] .zx-btn-primary, html[data-ui^="zx"] .btn-parse { box-shadow: var(--sh-1); }
+        html[data-ui^="zx"] .zx-btn-primary:hover, html[data-ui^="zx"] .btn-parse:hover { box-shadow: var(--sh-2); }
+        /* 按鈕：次要（框線） */
+        html[data-ui^="zx"] .zp-sub, html[data-ui^="zx"] .gars-popup-btn-2, html[data-ui^="zx"] .modal-btn-secondary, html[data-ui^="zx"] .btn-vis, html[data-ui^="zx"] .btn-copy-single {
+            background: transparent !important; color: var(--zx-ink) !important; border: 1px solid var(--zx-line-strong) !important; border-radius: 8px; }
+        html[data-ui^="zx"] .zp-sub:hover, html[data-ui^="zx"] .gars-popup-btn-2:hover, html[data-ui^="zx"] .modal-btn-secondary:hover, html[data-ui^="zx"] .btn-vis:hover, html[data-ui^="zx"] .btn-copy-single:hover { background: var(--zx-sunken) !important; }
+        html[data-ui^="zx"] .btn-vis.hidden-state { color: var(--zx-ink-3) !important; border-style: dashed !important; }
+        /* 按鈕：危險（紅字、淡紅框；滑過時淡紅底） */
+        html[data-ui^="zx"] .btn-del, html[data-ui^="zx"] .btn-clear, html[data-ui^="zx"] .zx-actionbar .zx-clear-btn, html[data-ui^="zx"] .project-item .btn-proj-del,
+        html[data-ui^="zx"] .btn-label-del, html[data-ui^="zx"] .zp-del, html[data-ui^="zx"] .zp-danger, html[data-ui^="zx"] .shared-panel .shared-item-revoke {
+            background: transparent; color: var(--zx-danger); border: 1px solid var(--zx-bad-line); border-radius: 8px; }
+        html[data-ui^="zx"] .btn-del:hover, html[data-ui^="zx"] .btn-clear:hover, html[data-ui^="zx"] .zx-actionbar .zx-clear-btn:hover, html[data-ui^="zx"] .project-item .btn-proj-del:hover,
+        html[data-ui^="zx"] .btn-label-del:hover, html[data-ui^="zx"] .zp-del:hover, html[data-ui^="zx"] .zp-danger:hover, html[data-ui^="zx"] .shared-panel .shared-item-revoke:hover {
+            background: var(--zx-bad-bg); border-color: var(--zx-danger); color: var(--zx-danger); }
+        html[data-ui^="zx"] .modal-btn-danger { background: var(--zx-danger); color: #fff; }
+        html[data-ui^="zx"] .modal-btn-danger:hover { background: var(--zx-danger); filter: brightness(0.92); }
+        html[data-ui^="zx"] .shared-panel .shared-item-revoke.is-undo { color: var(--zx-ink); border-color: var(--zx-line-strong); font-weight: normal; }
+        html[data-ui^="zx"] .shared-panel .shared-item-revoke.is-undo:hover { background: var(--zx-sunken); border-color: var(--zx-line-strong); color: var(--zx-ink); }
+        html[data-ui^="zx"] .shared-panel .shared-item-revoke { display: inline-flex; align-items: center; gap: 4px; }
+        html[data-ui^="zx"] .shared-panel .shared-item-revoke .zx-ico { margin: 0; width: 14px; height: 14px; }
+        html[data-ui^="zx"] .shared-panel .shared-item-add.is-added { color: var(--zx-ok-ink); border-color: var(--zx-ok-line); }
+
+        /* 地圖上的小視窗（自己的禁航區、共享禁航區、飛行路徑、GARS）全部用外觀色 */
+        html[data-ui^="zx"] .zone-pop small, html[data-ui^="zx"] .flight-pop .fp-sub { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] .zp-fmts { border-color: var(--zx-line-strong); }
+        html[data-ui^="zx"] .zp-fmt { color: var(--zx-ink-2); }
+        html[data-ui^="zx"] .zp-fmt:not(.on):hover { background: var(--zx-sunken); }
+        html[data-ui^="zx"] .zp-list, html[data-ui^="zx"] .gars-cover-list { background: var(--zx-sunken); border-color: var(--zx-line); color: var(--zx-ink); }
+        html[data-ui^="zx"] .zp-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
+        html[data-ui^="zx"] .zp-btn .zx-ico { margin: 0; }
+        html[data-ui^="zx"] .zp-row .zp-btn { flex: 1 1 0; min-width: 0; }
+        html[data-ui^="zx"] .shared-popup .zp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        html[data-ui^="zx"] .shared-popup .zp-row .zp-btn { width: auto; padding: 0 6px; }
+        html[data-ui^="zx"] .flight-pop .fp-miss { color: var(--zx-ink-2); }
+        html[data-ui^="zx"] .flight-pop .fp-hit .zx-ico { color: var(--zx-ok-ink); }
+        html[data-ui^="zx"] .flight-pop .fp-miss .zx-ico { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] .flight-pop .fp-del { color: var(--zx-danger); }
+        html[data-ui^="zx"] .gars-popup-code { color: var(--zx-accent-text); }
+        html[data-ui^="zx"] .gars-popup-sep { border-top-color: var(--zx-line); }
+
+        /* 提示列：深色底、主要動作用橘色 */
+        html[data-ui^="zx"] .app-toast { background: #10233b; color: #ffffff; box-shadow: var(--sh-3); }
+        html[data-ui="zx-dark"] .app-toast { background: #1b3a5e; }
+        html[data-ui^="zx"] .app-toast .app-toast-action { background: var(--zx-accent); color: var(--zx-accent-ink); font-weight: bold; }
+        html[data-ui^="zx"] .welcome-credit { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] .app-credit-sep { color: var(--zx-line-strong); }
+        html[data-ui^="zx"] .app-version { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+        /* 鍵盤操作時看得到目前停在哪裡 */
+        html[data-ui^="zx"] :is(button, a, summary, [role="button"], [tabindex]):focus-visible { outline: 2px solid var(--zx-accent); outline-offset: 2px; }
+        html[data-ui^="zx"] :is(input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid var(--zx-accent); outline-offset: 2px; }
+        html[data-ui^="zx"] :is(input[type="text"], input[type="date"], input:not([type]), select):focus-visible { outline: none; border-color: var(--zx-accent); box-shadow: var(--zx-focus-ring); }
+
     </style>
 </head>
 <body>
@@ -1264,7 +1403,7 @@
 
     <div id="areaContainer"></div>
 
-    <button class="btn-add" onclick="addAreaCard()">＋ 新增禁航區</button>
+    <button class="btn-add" onclick="addAreaCard()">➕ 新增禁航區</button>
 
     <div class="btn-group">
         <button class="btn-parse" onclick="processAllData()">
@@ -1413,14 +1552,14 @@
                 <ul>
                     <li>按「繪製禁航區」時，如果偵測到多個時間段或多個區域（包括「1.…四點連線；2.…四點連線」這種條列式，以及英文、日本航警用「AREA1:」「AREA2:」或「（１）」「（２）」分開列出的多區），會詢問是否自動拆成多張卡片，並列出每張的時間和形狀；每張卡片都會帶上開頭的航警編號、時間和禁止事項。</li>
                     <li>按「確定」就自動拆開並繪製，請逐張確認結果；按「取消」則不拆，之後可按警告裡的「🔀 自動拆分」。</li>
-                    <li>無法自動拆的，請按「＋ 新增禁航區」，把每個區域分別貼到不同卡片。</li>
+                    <li>無法自動拆的，請按「➕ 新增禁航區」，把每個區域分別貼到不同卡片。</li>
                 </ul>
             </details>
 
             <details class="guide-section">
                 <summary>🗂️ 禁航區卡片</summary>
                 <ul>
-                    <li>＋ 新增禁航區：多一張卡片，一張卡片放一個區域。每張卡片都有「刪除」按鈕；只剩一張時，按「刪除」會清空它的內容。刪除後提示列上可以按「復原」。</li>
+                    <li>➕ 新增禁航區：多一張卡片，一張卡片放一個區域。每張卡片都有「刪除」按鈕；只剩一張時，按「刪除」會清空它的內容。刪除後提示列上可以按「復原」。</li>
                     <li>A− 12 A+：調整這個禁航區邊長標籤（幾浬）的字體大小，地圖會立即更新。</li>
                     <li>顏色小圓點：點一下打開顏色面板，選常用顏色；按「自訂顏色…」可以在色盤上拖曳挑色、拉滑桿選色相，或輸入色碼（例如 #FF6600），再按「套用」。</li>
                     <li>👁 顯示／🙈 隱藏：暫時在地圖上隱藏這個禁航區。</li>
@@ -1455,7 +1594,7 @@
                 <ul>
                     <li>地圖右上角的工具列，由上到下是：圖層、📐 測量與標記、⛶ 截圖模式、🌐 共享禁航區（地球圖示）。GARS 模式沒有 📐。</li>
                     <li>圖層：底圖預設是 Google 衛星圖，也可以改選「Esri 衛星圖（備用）」、OpenStreetMap、「灰調電子地圖」（GARS 模式預設，灰色、看格線比較清楚）或「暗色電子地圖」（深底淺字，禁航區和飛行路徑更醒目）；Google 衛星圖載不出來時，會自動改用 Esri 並跳出提示。也可以開啟 Google 中文地名標籤，或 Esri 英文地名／國界標籤。</li>
-                    <li>圖層裡的「地圖顯示」：顯示禁航區尺寸（邊長標籤）、防空識別區 (ADIZ)、海峽中線（紅色細線，預設關閉）、發射場位置（太原、酒泉、西昌、海南商業、文昌、山東煙臺東方航天港）；GARS 模式另外多了「顯示 GARS 網格」「顯示邊緣經緯度尺規」。</li>
+                    <li>圖層裡的「地圖顯示」：顯示禁航區尺寸（邊長標籤）、防空識別區 (ADIZ)、海峽中線（紅色細線，預設關閉）、發射場位置（太原、酒泉、西昌、海南商業、文昌、山東煙臺東方航天港；地圖上是圓形底的火箭圖示，上方寫發射場名稱）；GARS 模式另外多了「顯示 GARS 網格」「顯示邊緣經緯度尺規」。</li>
                     <li>滑鼠移到禁航區上會顯示「禁航區 #N」。</li>
                     <li>點地圖上畫好的禁航區會跳出小視窗：標題下面寫著管制時間（原文沒抓到時間時不顯示），上方選座標格式（度-分、度分秒、十進位、NOTAM），下方列出這個禁航區的所有端點座標（幾個點就列幾組；圓形是圓心，扇形是圓心和弧線兩端），按「複製座標」一次複製全部（一行一組）；「隱藏禁航區」暫時把它從地圖上拿掉（要再顯示，按提示列的「取消隱藏」或卡片上的「🙈 隱藏」）；「隱藏尺寸標籤」只收起這個禁航區的邊長標籤，再點禁航區按「顯示尺寸標籤」就回來（重新整理網頁後會恢復顯示）。按「刪除這個禁航區」會連同卡片一起刪掉，可以按提示列的「復原」救回來。格式選擇會記在這台裝置上。GARS 模式時點禁航區則是顯示它涵蓋的 GARS 格。</li>
                     <li>邊長標籤可以拖曳移位；點一下標籤可以刪除（電腦也可以按 Delete 鍵）。</li>
@@ -1469,10 +1608,10 @@
                     <li><b>是什麼：</b>所有使用者成功畫出的禁航區都會集中在一起，大家都看得到。按地圖右上角工具列最下面的地球按鈕打開「共享禁航區」面板，再按一次、按 ✕，或點面板以外的地方就會關閉（電腦版面板在工具列左邊；手機版在地圖上方）。每次打開網站時，共享的禁航區預設不顯示；打開面板後要先選日期，地圖和清單才會出現。</li>
                     <li><b>選日期：</b>在「起」「迄」選日期（只選一邊時，另一邊會自動設成同一天），地圖會框出這段期間有管制的禁航區（只要有一部分時間落在這段期間就算）。也可以直接按「今天」「明天」「未來 7 天」。迄日比起日早時，會自動調成同一天。日期以臺灣時間計算。</li>
                     <li><b>顏色：</b>紅色框＝進行中、紫色框＝還沒開始、灰色框＝已結束，畫法跟你自己的禁航區一樣。共享的禁航區畫在你自己的禁航區下面，不會擋到你自己的。</li>
-                    <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。清單很長時，往上滑整個面板，日期和勾選就會捲上去，清單可以看到更多筆。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）。每筆右上角有一排小按鈕（眼睛、＋、原文、撤銷）。眼睛按鈕可以單獨顯示或隱藏那個禁航區：眼睛睜開＝顯示，劃斜線＝隱藏（隱藏的那筆在清單裡會變淡）；你的選擇會記住，點那筆找它時也會自動顯示回來。標著「你畫的」是你自己分享出去的。</li>
-                    <li><b>＋ 加到我的專案：</b>每筆右上角的「＋」按鈕會把那個禁航區的原文放進你目前專案的一張卡片（有空白卡片就填進去，沒有就新增一張）並畫出來，之後可以照常編輯、改顏色、複製簡報文字。已經在專案裡的，按鈕會變成打勾。地圖上的小視窗也有「加到專案」。</li>
+                    <li><b>清單：</b>面板列出符合的禁航區（標題、海域、用途、時間），最上面顯示總數和最後更新時間。清單很長時，往上滑整個面板，日期和勾選就會捲上去，清單可以看到更多筆。點一筆會把地圖移到那個禁航區並打開小視窗（手機會先收起面板）。每筆右上角有一排小按鈕（眼睛、➕、原文、紅色的「撤銷」）。眼睛按鈕可以單獨顯示或隱藏那個禁航區：眼睛睜開＝顯示，劃斜線＝隱藏（隱藏的那筆在清單裡會變淡）；你的選擇會記住，點那筆找它時也會自動顯示回來。標著「你畫的」是你自己分享出去的。</li>
+                    <li><b>➕ 加到我的專案：</b>每筆右上角的「➕」按鈕會把那個禁航區的原文放進你目前專案的一張卡片（有空白卡片就填進去，沒有就新增一張）並畫出來，之後可以照常編輯、改顏色、複製簡報文字。已經在專案裡的，按鈕會變成打勾。地圖上的小視窗也有「加到專案」。</li>
                     <li><b>原文：</b>每筆右上角的文件按鈕會打開「原文」視窗，顯示畫這個禁航區時貼進來的航警或 NOTAM 原始文字，上面標出標題、海域和時間；按「複製原文」可以整段複製。已撤銷的也看得到原文。地圖上的小視窗也有「原文」。</li>
-                    <li><b>撤銷：</b>航警發布後又臨時取消時，按那筆右上角的「撤銷」，會跳出視窗請你選原因：「官方已公佈撤銷禁航區」「此禁航區資訊有誤」或「其他」（選「其他」要自己寫原因），選好後按「撤銷」，它就不會再畫在所有使用者的共享地圖上；清單裡會留在最後面、變淡，標「已撤銷」並寫出撤銷原因。按錯了可以按提示列的「復原」，或之後按那筆的「恢復」。撤銷會影響所有人，請確認真的取消了再按。地圖上的小視窗也有「撤銷」。</li>
+                    <li><b>撤銷：</b>航警發布後又臨時取消時，按那筆右上角紅色的「撤銷」，會跳出視窗請你選原因：「官方已公佈撤銷禁航區」「此禁航區資訊有誤」或「其他」（選「其他」要自己寫原因），選好後按「撤銷」，它就不會再畫在所有使用者的共享地圖上；清單裡會留在最後面、變淡，標「已撤銷」並寫出撤銷原因。按錯了可以按提示列的「復原」，或之後按那筆的「恢復」。撤銷會影響所有人，請確認真的取消了再按。地圖上的小視窗也有「撤銷」。</li>
                     <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出跟你自己的禁航區一樣的小視窗：標題下面寫著管制時間，可以切換座標格式（度-分、度分秒、十進位、NOTAM）、按「複製座標」，下面一排可以按「隱藏」把它隱藏（跳出的提示可以按「取消隱藏」），或按「原文」「加到專案」「撤銷」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑；勾選「顯示時間」會在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」。「顯示時間」預設打開、「顯示邊長／半徑」預設關閉，可以自己勾選，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
                     <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆。沒有網路時會先記著，連上網路再自動上傳。</li>
@@ -1516,7 +1655,7 @@
             </details>
 
             <details class="guide-section">
-                <summary>📐 測量與標記工具（地圖右上角 📐）</summary>
+                <summary>📐 測量與標記工具（在地圖右上角）</summary>
                 <ul>
                     <li>📏 測距：電腦逐點點選，點最後一點或雙擊結束；手機點兩下（起點、終點）就完成。</li>
                     <li>⭕ 圓形、♦️ 矩形：在地圖上按住拖曳畫出，會標示半徑或寬高。</li>
@@ -1564,7 +1703,9 @@
                 <summary>🎨 外觀</summary>
                 <ul>
                     <li>展開面板後，標題列第二排的「外觀」按鈕可以切換：Zone X 淺色（預設）、Zone X 深色（Beta，測試中）。選擇會記在這台裝置上。手機收合面板時看不到這個按鈕，往上拉開面板就有。</li>
-                    <li>地圖上的紅色禁航區和黃字黑底標籤在兩種外觀都一樣。</li>
+                    <li>地圖上的紅色禁航區和黃字黑底標籤在兩種外觀都一樣；地圖右上角的工具列、左上角的復原／重做和 GARS 讀數會跟著外觀變淺色或深色。</li>
+                    <li>顏色的用法全站一樣：橘色是主要按鈕和「選中」的項目（例如座標格式、日期快選），青色只用在「禁航區｜GARS」切換，紅色是刪除、撤銷、清空這類動作。</li>
+                    <li>用鍵盤（Tab 鍵）操作時，目前選到的按鈕會有一圈橘色外框。</li>
                 </ul>
             </details>
 
@@ -1588,7 +1729,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v60；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v61；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1696,6 +1837,14 @@
         <symbol id="zxi-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
         <symbol id="zxi-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
         <symbol id="zxi-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></symbol>
+        <symbol id="zxi-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="zxi-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+        <symbol id="zxi-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+        <symbol id="zxi-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+        <symbol id="zxi-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+        <symbol id="zxi-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></symbol>
+        <symbol id="zxi-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+        <symbol id="zxi-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
     </defs>
 </svg>
 
@@ -1879,10 +2028,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v60';
+    const APP_VERSION = 'v61';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v61', items: ['整體設計統一：全站的圖示換成同一套線條圖示，說明裡「共享禁航區」的地球、各視窗的關閉叉叉、收合箭頭、「⋯ 更多」、地圖上的發射場火箭和飛行路徑結果的打勾打叉，都不再是彩色符號。', '顏色分工更清楚：橘色是主要按鈕和「選中」的項目（座標格式、日期快選、GARS 標出格子都改成橘色），青色只用在「禁航區｜GARS」切換，紅色只用在刪除、撤銷、清空。', '深色外觀下，地圖右上角的工具列、復原／重做和 GARS 讀數也跟著變深色。', '地圖小視窗的按鈕加上跟清單一樣的圖示；共享禁航區的「撤銷」在清單和小視窗都是紅色。', '字的大小、圓角和陰影各收斂成幾種固定尺寸，發射場名稱、滑過禁航區的名稱和共享時間標籤用同一種外形；用鍵盤操作時，目前選到的按鈕會有橘色外框。'] },
         { version: 'v60', items: ['新功能：共享禁航區清單每一筆多了文件按鈕，按下去可以看到當初貼進來的航警或 NOTAM 原文，也能一鍵複製。地圖上共享禁航區的小視窗也多了「原文」。', '新增發射場：地圖上多標了「山東煙臺東方航天港」。', '改進：點地圖上的禁航區跳出的小視窗，標題下面多一行管制時間（開始和結束的日期時間），不用另外查。'] },
         { version: 'v59', items: ['新功能：圖層多了「暗色電子地圖」，深底淺字的繁體中文地圖，禁航區和飛行路徑在上面更醒目。', '改進：「飛行路徑」從發射點往反方向多畫一段虛線，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。', '改進：飛行方向的實線末端加上箭頭，一眼看出往哪裡飛。'] },
         { version: 'v58', items: ['改進：「飛行路徑」會自動判斷發射區，從發射區沿地球弧度（大圓，火箭不轉向時實際會飛的路線）往其他禁航區的方向畫出一整條弧線，不會再為了穿過每個禁航區中心而折來折去。判斷錯了可以按「換發射區」。', '新功能：畫好後會告訴你路徑實際穿過哪些禁航區；沒穿過的，點路徑可以看到最近相距幾公里。'] },
@@ -2806,15 +2956,16 @@
     launchSites.forEach(site => {
         const icon = L.divIcon({
             className: '',
-            html: '<div class="launch-site-marker">🚀</div>',
-            iconSize: [22, 22],
-            iconAnchor: [11, 11]
+            // 線條火箭放在圓形底座上，跟網站其他圖示同一套
+            html: '<div class="launch-site-marker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#zxi-rocket"/></svg></div>',
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
         });
         const marker = L.marker([site.lat, site.lon], { icon });
         marker.bindTooltip(site.name, {
             permanent: true,
             direction: 'top',
-            offset: [0, -10],
+            offset: [0, -12],
             className: 'launch-site-label'
         });
         launchSiteLayerGroup.addLayer(marker);
@@ -3358,10 +3509,10 @@
         return `<div class="zone-pop" data-card="${cardId}"><b>禁航區 #${escapeHtml(String(area.num))}</b>　<small>${note}</small>${timeLine}` +
             `<div class="zp-fmts" role="group" aria-label="座標格式">${tabs}</div>` +
             `<ol class="zp-list">${zoneCoordListHtml(lines)}</ol>` +
-            `<button type="button" class="zp-btn zp-copy" onclick="copyZoneCoords('${cardId}')">複製座標</button>` +
-            `<div class="zp-row"><button type="button" class="zp-btn zp-sub" onclick="hideZoneFromPopup('${cardId}')">隱藏禁航區</button>` +
-            `<button type="button" class="zp-btn zp-sub zp-lbl" onclick="toggleZoneLabels('${cardId}')">${labelsHidden ? '顯示尺寸標籤' : '隱藏尺寸標籤'}</button></div>` +
-            `<button type="button" class="zp-btn zp-del" onclick="removeAreaCard('${cardId}', true)">刪除這個禁航區</button></div>`;
+            `<button type="button" class="zp-btn zp-copy" onclick="copyZoneCoords('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-copy"/></svg>複製座標</button>` +
+            `<div class="zp-row"><button type="button" class="zp-btn zp-sub" onclick="hideZoneFromPopup('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-eye-off"/></svg>隱藏禁航區</button>` +
+            `<button type="button" class="zp-btn zp-sub zp-lbl" onclick="toggleZoneLabels('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-ruler"/></svg><span class="zp-lbl-text">${labelsHidden ? '顯示尺寸標籤' : '隱藏尺寸標籤'}</span></button></div>` +
+            `<button type="button" class="zp-btn zp-del" onclick="removeAreaCard('${cardId}', true)"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-trash"/></svg>刪除這個禁航區</button></div>`;
     }
 
     function zoneCoordListHtml(lines) { return lines.map(l => `<li>${escapeHtml(l)}</li>`).join(''); }
@@ -3378,7 +3529,7 @@
             else if (!map.hasLayer(m)) m.addTo(map);
         });
         const box = currentZonePopBox(cardId);
-        const btn = box && box.querySelector('.zp-lbl');
+        const btn = box && box.querySelector('.zp-lbl .zp-lbl-text');
         if (btn) btn.textContent = hide ? '顯示尺寸標籤' : '隱藏尺寸標籤';
         const area = allParsedAreas.find(a => a.cardId === cardId);
         showToast(hide ? `已隱藏禁航區 #${area ? area.num : ''} 的尺寸標籤` : `已顯示禁航區 #${area ? area.num : ''} 的尺寸標籤`);
@@ -6186,7 +6337,10 @@ ${coords}
         '📥': 'download', '📍': 'pin', '🗑': 'trash', '📐': 'measure', '📏': 'ruler', '⭕': 'circle', '♦': 'rect',
         '⛶': 'fullscreen', '✅': 'check-circle', '⚠': 'alert', '🔄': 'refresh', '🔀': 'split', '📮': 'send',
         '📖': 'book', '🎉': 'sparkle', '📲': 'phone', '🔎': 'search', '↩': 'undo', '➕': 'plus', '✔': 'check',
-        '📝': 'edit', '🗂': 'cards', '🗺': 'map', 'ℹ': 'info'
+        '📝': 'edit', '🗂': 'cards', '🗺': 'map', 'ℹ': 'info',
+        // 介面上當圖示用的文字符號也一起換成線條圖示，整站同一套
+        '🌐': 'globe', '✕': 'close', '❌': 'x-circle', '◀': 'chevron-left', '▶': 'chevron-right', '▾': 'chevron-down',
+        '⋯': 'more', '↻': 'refresh', '←': 'arrow-left'
     };
     const EMOJI_RE = new RegExp('(' + Object.keys(EMOJI_ICONS).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\uFE0F? ?', 'gu');
     let iconObserver = null;
@@ -6709,11 +6863,11 @@ ${coords}
             (timeText ? `<div class="zp-time">${escapeHtml(timeText)}</div>` : '') +
             `<div class="zp-fmts" role="group" aria-label="座標格式">${tabs}</div>` +
             `<ol class="zp-list">${zoneCoordListHtml(lines)}</ol>` +
-            `<button type="button" class="zp-btn zp-copy" onclick="sharedCopyCoords('${id}')">複製座標</button>` +
-            `<div class="zp-row"><button type="button" class="zp-btn zp-sub shared-hide-btn" onclick="sharedHideFromPopup('${id}')" title="在地圖上隱藏這個禁航區">隱藏</button>` +
-            (z.text ? `<button type="button" class="zp-btn zp-sub shared-raw-btn" onclick="map.closePopup(); sharedShowRawText('${id}')" title="看這個禁航區的原文">原文</button>` : '') +
-            (z.text ? `<button type="button" class="zp-btn zp-sub shared-add-btn" onclick="map.closePopup(); sharedAddToProject('${id}')" title="加到我的專案">加到專案</button>` : '') +
-            (sharedCanRevoke ? `<button type="button" class="zp-btn zp-sub shared-revoke-btn" onclick="map.closePopup(); sharedRevoke('${id}')" title="撤銷禁航區">撤銷</button>` : '') + `</div></div>`;
+            `<button type="button" class="zp-btn zp-copy" onclick="sharedCopyCoords('${id}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-copy"/></svg>複製座標</button>` +
+            `<div class="zp-row"><button type="button" class="zp-btn zp-sub shared-hide-btn" onclick="sharedHideFromPopup('${id}')" title="在地圖上隱藏這個禁航區"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-eye-off"/></svg>隱藏</button>` +
+            (z.text ? `<button type="button" class="zp-btn zp-sub shared-raw-btn" onclick="map.closePopup(); sharedShowRawText('${id}')" title="看這個禁航區的原文"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-file-text"/></svg>原文</button>` : '') +
+            (z.text ? `<button type="button" class="zp-btn zp-sub shared-add-btn" onclick="map.closePopup(); sharedAddToProject('${id}')" title="加到我的專案"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-plus"/></svg>加到專案</button>` : '') +
+            (sharedCanRevoke ? `<button type="button" class="zp-btn zp-danger shared-revoke-btn" onclick="map.closePopup(); sharedRevoke('${id}')" title="撤銷禁航區"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-ban"/></svg>撤銷</button>` : '') + `</div></div>`;
     }
     function sharedSetCoordFmt(id, fmt) {
         zoneCoordFmt = fmt;
@@ -6926,8 +7080,8 @@ ${coords}
             const addBtn = rev ? '' : `<button type="button" class="shared-item-eye shared-item-add${added ? ' is-added' : ''}" onclick="sharedAddToProject('${zid}')" title="${added ? '已經在你的專案裡' : '加到我的專案（新增一張禁航區卡片並畫出來）'}" aria-label="${added ? '已加入我的專案' : '加到我的專案'}"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-${added ? 'check' : 'plus'}"/></svg></button>`;
             const rawBtn = z.text ? `<button type="button" class="shared-item-eye shared-item-raw" onclick="sharedShowRawText('${zid}')" title="看原文（貼進來的航警或 NOTAM 文字）" aria-label="看原文"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-file-text"/></svg></button>` : '';
             const revokeBtn = !sharedCanRevoke ? '' : rev
-                ? `<button type="button" class="shared-item-revoke is-undo" onclick="sharedRevoke('${zid}', true)" title="恢復：讓這個禁航區重新畫在大家的共享地圖上"${busy ? ' disabled' : ''}>恢復</button>`
-                : `<button type="button" class="shared-item-revoke" onclick="sharedRevoke('${zid}')" title="撤銷：這個禁航區已取消，從大家的共享地圖上拿掉"${busy ? ' disabled' : ''}>撤銷</button>`;
+                ? `<button type="button" class="shared-item-revoke is-undo" onclick="sharedRevoke('${zid}', true)" title="恢復：讓這個禁航區重新畫在大家的共享地圖上"${busy ? ' disabled' : ''}><svg class="zx-ico" aria-hidden="true"><use href="#zxi-undo"/></svg>恢復</button>`
+                : `<button type="button" class="shared-item-revoke" onclick="sharedRevoke('${zid}')" title="撤銷：這個禁航區已取消，從大家的共享地圖上拿掉"${busy ? ' disabled' : ''}><svg class="zx-ico" aria-hidden="true"><use href="#zxi-ban"/></svg>撤銷</button>`;
             return `<li class="shared-item${hid && !rev ? ' is-hidden' : ''}${rev ? ' is-revoked' : ''}">
                 <button type="button" class="shared-item-main" onclick="sharedFocus('${escapeHtml(z.id)}')" title="${rev ? '已撤銷，地圖上不會畫出' : '在地圖上找到這個禁航區'}">
                     <span class="shared-item-head">${tag}${sharedIsMine(z) ? '<span class="shared-mine">你畫的</span>' : ''}</span>
