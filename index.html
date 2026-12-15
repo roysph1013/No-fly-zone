@@ -1327,6 +1327,7 @@
                     <li>中文：<code>北緯35度58分00秒、東經121度34分00秒</code></li>
                     <li>FAA／ICAO：<code>390000N1200000E</code>、<code>N390000.50E1200000.25</code>、<code>N3424E12152</code>（只寫到分也可以）</li>
                     <li>十進位：<code>30.5, 125.0</code></li>
+                    <li>全形數字也可以，例如日本航行警報的 <code>２６−４４．９９Ｎ　１２９−０９．１４Ｅ</code>。</li>
                     <li>座標前面有條列編號或點位標籤也沒關係，例如 <code>1. 25-30.00N 121-30.00E</code>、<code>2、…</code>、<code>(3) …</code>、<code>P1 …</code>、<code>點1 …</code>，編號會自動略過。</li>
                     <li>只貼經緯度也可以：一行一個點，3 點以上會畫成多邊形、2 點畫成線。上面幾種寫法都行，也可以只用空白分隔，例如 <code>27 120.83</code>（十進位）、<code>27 00 00 120 50 00</code>（度 分 秒 度 分 秒）、<code>27 00 120 50</code>（度 分 度 分）。只有 1 個點無法畫成禁航區。</li>
                     <li>形狀：多邊形（幾點連線）、圓形（以…為中心、半徑…海里或公里；寫成「海浬」「海裡」「海哩」也可以）、扇形、兩點連線的航段管制。</li>
@@ -1348,7 +1349,7 @@
             <details class="guide-section">
                 <summary>🔀 一段文字含多個禁航區</summary>
                 <ul>
-                    <li>按「繪製禁航區」時，如果偵測到多個時間段或多個區域（包括「1.…四點連線；2.…四點連線」這種條列式），會詢問是否自動拆成多張卡片，並列出每張的時間和形狀；每張卡片都會帶上開頭的航警編號、時間和禁止事項。</li>
+                    <li>按「繪製禁航區」時，如果偵測到多個時間段或多個區域（包括「1.…四點連線；2.…四點連線」這種條列式，以及英文、日本航警用「AREA1:」「AREA2:」或「（１）」「（２）」分開列出的多區），會詢問是否自動拆成多張卡片，並列出每張的時間和形狀；每張卡片都會帶上開頭的航警編號、時間和禁止事項。</li>
                     <li>按「確定」就自動拆開並繪製，請逐張確認結果；按「取消」則不拆，之後可按警告裡的「🔀 自動拆分」。</li>
                     <li>無法自動拆的，請按「＋ 新增禁航區」，把每個區域分別貼到不同卡片。</li>
                 </ul>
@@ -1520,7 +1521,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v54；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v55；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1747,10 +1748,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v54';
+    const APP_VERSION = 'v55';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v55', items: ['修正：同一則航警分成「AREA1」「AREA2」或「（１）」「（２）」好幾區時，不會再被連成一個怪形狀；會先擋下，並詢問要不要自動拆成多張卡片分開畫。', '修正：日本航行警報常見的全形座標（例如「２６−４４．９９Ｎ　１２９−０９．１４Ｅ」）原本讀不到任何點，現在可以正常畫出。'] },
         { version: 'v54', items: ['修正：座標前面有條列編號（例如「1. 25-30.00N 121-30.00E」「2、…」「10. …」）時，編號不會再被算進緯度、把點畫到赤道附近；「P1」「點1」這類點位標籤，和座標前面的高度「FL350」也一樣不會干擾。'] },
         { version: 'v53', items: ['修正：方位字母寫在前面、只寫到「分」的座標（例如 N3424E12152-N3413E12137，中國 NOTAM 常見），原本只抓到 1 個點、其他被當成超出範圍，現在能正確畫出。', '修正：「N25 30 E121 30」這種用空白分開的寫法也不會再抓錯點。'] },
         { version: 'v52', items: [
@@ -3586,8 +3588,17 @@
             .replace(/\bFL\s?\d{2,3}\b/gi, ' ');
     }
 
+    // 全形數字／英文字母／小數點／減號（日本、部分中文來源常見，例如「２６−４４．９９Ｎ」）轉成半形，
+    // 全形空白轉成一般空白。只轉座標會用到的字元，中文標點（，；：（））保持原樣，避免影響其他判斷。
+    function normalizeWideChars(text) {
+        return text
+            .replace(/[０-９Ａ-Ｚａ-ｚ．－＋]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+            .replace(/[−‐‑‒﹣]/g, '-')
+            .replace(/\u3000/g, ' ');
+    }
+
     function parseCoordinates(text) {
-        text = fixLetterOAsZero(text);
+        text = fixLetterOAsZero(normalizeWideChars(text));
         // 「海裡」「海哩」是「海里」的常見錯字／異體，統一成「海里」才抓得到半徑單位
         text = text.replace(/海[裡哩]/g, '海里');
         // 只貼了幾行純數字座標（一行一點，例如「27 120.83」「27 00 00 120 50 00」，沒有 N／E）：
@@ -4316,7 +4327,7 @@
         const shapeMarkerCount = shapeSegments.length > 1 ? shapeSegments.filter(seg => COORD_START_REGEX.test(seg)).length : 0;
         // 「X月X日HHHH時至」是每個獨立時間區段開頭的固定寫法，出現 2 次以上代表疑似有多個時間區段
         const timeClauseStartCount = (rawText.match(/\d{1,2}月\d{1,2}日\s*\d{4}\s*(?:[時时])?\s*(?:至|-|~|—)/g) || []).length;
-        return shapeMarkerCount >= 2 || timeClauseStartCount >= 2;
+        return shapeMarkerCount >= 2 || timeClauseStartCount >= 2 || splitByAreaLabels(rawText) !== null;
     }
 
     // ============================================================
@@ -4330,7 +4341,8 @@
 
     function splitMultiAreaText(text) {
         const timeParts = splitByTimeClauses(text) || [text];
-        const parts = timeParts.flatMap(part => splitByShapeDescriptions(part) || [part]);
+        const parts = timeParts.flatMap(part => splitByShapeDescriptions(part) || [part])
+            .flatMap(part => splitByAreaLabels(part) || [part]);
         if (parts.length < 2) return null;
         if (parts.some(part => parseCoordinates(part).points.length === 0)) return null;
         return parts;
@@ -4379,6 +4391,38 @@
                 .replace(/^(?:\d{1,2}[.、．]|[（(]\d{1,2}[)）])\s*(?=\d{1,3}\s*[-°度])/, '');
             return (header + body + tail).trim();
         });
+    }
+
+    // 用區域標題分開列出的多個區域：FAA／日本 NOTAM 的「AREA1:」「AREA 2」「AREA A」，
+    // 或「（１）」「(2)」後面各接一整組座標（日本航行警報常見）。
+    // 只在每個標題後面都是一個完整形狀（3 點以上的多邊形，或有半徑的圓）、標題前面沒有座標時才拆，
+    // 所以「(1) 一個點 (2) 一個點…」這種逐點編號不會被拆開。
+    // 每段補上標題前的開頭（編號、時間）和最後一區後面空一行接的共同結尾（高度、備註）。
+    const AREA_LABEL_REGEX = /(?:^|(?<=[\s:：,，;；.。]))(?:AREA|Area|area|ＡＲＥＡ)[ \t]*[-－]?[ \t]*(?:[0-9０-９]{1,2}|[A-ZＡ-Ｚ])(?![A-Za-z0-9０-９)）])[ \t]*[:：.．]?|(?:^|(?<=[\s:：,，;；。]))[（(][ \t]*[0-9０-９]{1,2}[ \t]*[)）]/gm;
+
+    function splitByAreaLabels(text) {
+        const labels = [...text.matchAll(AREA_LABEL_REGEX)].map(m => m.index);
+        if (labels.length < 2) return null;
+        const header = text.slice(0, labels[0]);
+        if (parseCoordinates(header).points.length > 0) return null;
+
+        const bodies = labels.map((start, i) => text.slice(start, i + 1 < labels.length ? labels[i + 1] : undefined));
+        // 最後一區後面空一行之後的內容（例如 ALTITUDE、RMK）是各區共用的結尾
+        const last = bodies[bodies.length - 1];
+        const blank = last.search(/\r?\n[ \t\u3000]*\r?\n/);
+        let tail = '';
+        if (blank !== -1 && parseCoordinates(last.slice(blank)).points.length === 0) {
+            tail = last.slice(blank);
+            bodies[bodies.length - 1] = last.slice(0, blank);
+        }
+
+        const parts = bodies.map(body => (header + body.trim() + tail).trim());
+        const isWholeShape = part => {
+            const r = parseCoordinates(part);
+            return (r.type === 'polygon' && r.points.length >= 3) || (r.type === 'circle' && r.points.length >= 1);
+        };
+        if (!bodies.every(body => isWholeShape(body))) return null;
+        return parts;
     }
 
     function describeSplitPart(text) {
