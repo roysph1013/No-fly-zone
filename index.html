@@ -1013,7 +1013,7 @@
         @media (max-width: 400px) { .zone-pop { min-width: 0; } }
         .zp-list { text-align: left; margin: 8px 0 8px; padding: 6px 8px 6px 26px; max-height: 150px; overflow: auto; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px; font: 12px/1.6 ui-monospace, Menlo, Consolas, monospace; }
         .zp-btn { display: block; width: 100%; min-height: 38px; border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; }
-        .zp-copy { background: #ff9f0a; color: #1b1203; border: none; }
+        .zp-copy { margin-top: 10px; background: #ff9f0a; color: #1b1203; border: none; }
         .zp-row { display: flex; gap: 6px; margin-top: 6px; }
         .zp-sub { flex: 1; background: transparent; color: #2d3748; border: 1px solid #cbd5e0; font-size: 12px; }
         .zp-sub:hover { background: #f7fafc; }
@@ -1612,7 +1612,7 @@
                     <li>圖層：底圖預設是 Google 衛星圖，也可以改選「Esri 衛星圖（備用）」、OpenStreetMap、「灰調電子地圖」（GARS 模式預設，灰色、看格線比較清楚）或「暗色電子地圖」（深底淺字，禁航區和飛行路徑更醒目）；Google 衛星圖載不出來時，會自動改用 Esri 並跳出提示。也可以開啟 Google 中文地名標籤，或 Esri 英文地名／國界標籤。</li>
                     <li>圖層裡的「地圖顯示」：顯示禁航區尺寸（邊長標籤）、防空識別區 (ADIZ)、海峽中線（紅色細線，預設關閉）、發射場位置（太原、酒泉、西昌、海南商業、文昌、山東煙臺東方航天港；地圖上是圓形底的火箭圖示，上方寫發射場名稱）；GARS 模式另外多了「顯示 GARS 網格」「顯示邊緣經緯度尺規」。</li>
                     <li>滑鼠移到禁航區上會顯示「禁航區 #N」。</li>
-                    <li>點地圖上畫好的禁航區會跳出小視窗：標題下面寫著管制時間（原文沒抓到時間時不顯示），下面列出這個禁航區的所有端點座標（幾個點就列幾組；圓形是圓心，扇形是圓心和弧線兩端）。按「複製座標」會問你要哪種格式（度-分、度分秒、十進位、NOTAM），點一種就一次複製全部（一行一組），上面的清單也會換成那個格式，不想複製按「取消」；「隱藏禁航區」暫時把它從地圖上拿掉（要再顯示，按提示列的「取消隱藏」或卡片上的「🙈 隱藏」）；「隱藏尺寸標籤」只收起這個禁航區的邊長標籤，再點禁航區按「顯示尺寸標籤」就回來（重新整理網頁後會恢復顯示）。按「刪除這個禁航區」會連同卡片一起刪掉，可以按提示列的「復原」救回來。上次選的格式會記在這台裝置上，下次打開小視窗清單就用那個格式，格式選項裡也會用橘色框標出來。GARS 模式時點禁航區則是顯示它涵蓋的 GARS 格。</li>
+                    <li>點地圖上畫好的禁航區會跳出小視窗：標題下面寫著管制時間（原文沒抓到時間時不顯示），小視窗不列座標，按「複製座標」會問你要哪種格式（度-分、度分秒、十進位、NOTAM），點一種就一次複製這個禁航區的所有端點座標（一行一組；圓形是圓心，扇形是圓心和弧線兩端），不想複製按「取消」；「隱藏禁航區」暫時把它從地圖上拿掉（要再顯示，按提示列的「取消隱藏」或卡片上的「🙈 隱藏」）；「隱藏尺寸標籤」只收起這個禁航區的邊長標籤，再點禁航區按「顯示尺寸標籤」就回來（重新整理網頁後會恢復顯示）。按「刪除這個禁航區」會連同卡片一起刪掉，可以按提示列的「復原」救回來。上次選的格式會記在這台裝置上，格式選項裡會用橘色框標出來。GARS 模式時點禁航區則是顯示它涵蓋的 GARS 格。</li>
                     <li>邊長標籤可以拖曳移位；點一下標籤可以刪除（電腦也可以按 Delete 鍵）。</li>
                     <li>電腦版可按左上角 ◀ 收合側邊欄，讓地圖更大。</li>
                 </ul>
@@ -2048,7 +2048,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v61', items: ['整體設計統一：全站的圖示換成同一套線條圖示，說明裡「共享禁航區」的地球、各視窗的關閉叉叉、收合箭頭、「⋯ 更多」、地圖上的發射場火箭和飛行路徑結果的打勾打叉，都不再是彩色符號。', '顏色分工更清楚：橘色是主要按鈕和「選中」的項目（日期快選、GARS 標出格子都改成橘色），青色只用在「禁航區｜GARS」切換，紅色只用在刪除、撤銷、清空。', '地圖上禁航區的小視窗不再一直顯示座標格式選項，按「複製座標」才問你要哪種格式（度-分、度分秒、十進位、NOTAM），點一種就複製，清單也跟著換；上次用的格式會記住。標題旁邊的「幾個端點」也拿掉了。自己畫的和共享的禁航區都一樣。', '深色外觀下，地圖右上角的工具列、復原／重做和 GARS 讀數也跟著變深色。', 'GARS 模式地圖左上角的 GARS 碼和下面的座標，在電腦上字變大了，比較好讀。', '地圖小視窗的按鈕加上跟清單一樣的圖示；共享禁航區的「撤銷」在清單和小視窗都是紅色。', '字的大小、圓角和陰影各收斂成幾種固定尺寸，發射場名稱、滑過禁航區的名稱和共享時間標籤用同一種外形；用鍵盤操作時，目前選到的按鈕會有橘色外框。'] },
+        { version: 'v61', items: ['整體設計統一：全站的圖示換成同一套線條圖示，說明裡「共享禁航區」的地球、各視窗的關閉叉叉、收合箭頭、「⋯ 更多」、地圖上的發射場火箭和飛行路徑結果的打勾打叉，都不再是彩色符號。', '顏色分工更清楚：橘色是主要按鈕和「選中」的項目（日期快選、GARS 標出格子都改成橘色），青色只用在「禁航區｜GARS」切換，紅色只用在刪除、撤銷、清空。', '地圖上禁航區的小視窗不再一直顯示座標格式選項，按「複製座標」才問你要哪種格式（度-分、度分秒、十進位、NOTAM），點一種就複製；上次用的格式會記住。小視窗也不再列出座標，標題旁邊的「幾個端點」也拿掉了，畫面更精簡。自己畫的和共享的禁航區都一樣。', '深色外觀下，地圖右上角的工具列、復原／重做和 GARS 讀數也跟著變深色。', 'GARS 模式地圖左上角的 GARS 碼和下面的座標，在電腦上字變大了，比較好讀。', '地圖小視窗的按鈕加上跟清單一樣的圖示；共享禁航區的「撤銷」在清單和小視窗都是紅色。', '字的大小、圓角和陰影各收斂成幾種固定尺寸，發射場名稱、滑過禁航區的名稱和共享時間標籤用同一種外形；用鍵盤操作時，目前選到的按鈕會有橘色外框。'] },
         { version: 'v60', items: ['新功能：共享禁航區清單每一筆多了文件按鈕，按下去可以看到當初貼進來的航警或 NOTAM 原文，也能一鍵複製。地圖上共享禁航區的小視窗也多了「原文」。', '新增發射場：地圖上多標了「山東煙臺東方航天港」。', '改進：點地圖上的禁航區跳出的小視窗，標題下面多一行管制時間（開始和結束的日期時間），不用另外查。'] },
         { version: 'v59', items: ['新功能：圖層多了「暗色電子地圖」，深底淺字的繁體中文地圖，禁航區和飛行路徑在上面更醒目。', '改進：「飛行路徑」從發射點往反方向多畫一段虛線，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。', '改進：飛行方向的實線末端加上箭頭，一眼看出往哪裡飛。'] },
         { version: 'v58', items: ['改進：「飛行路徑」會自動判斷發射區，從發射區沿地球弧度（大圓，火箭不轉向時實際會飛的路線）往其他禁航區的方向畫出一整條弧線，不會再為了穿過每個禁航區中心而折來折去。判斷錯了可以按「換發射區」。', '新功能：畫好後會告訴你路徑實際穿過哪些禁航區；沒穿過的，點路徑可以看到最近相距幾公里。'] },
@@ -3516,12 +3516,10 @@
     function zoneActionPopupHtml(cardId) {
         const area = allParsedAreas.find(a => a.cardId === cardId);
         if (!area) return '';
-        const { lines } = zoneCoordLines(area);
         const labelsHidden = hiddenLabelCards.has(cardId);
         const timeText = String((area.meta && area.meta.timeRange) || '').trim();
         const timeLine = timeText && !/X/.test(timeText) ? `<div class="zp-time">${escapeHtml(timeText)}</div>` : '';
         return `<div class="zone-pop" data-card="${cardId}"><b>禁航區 #${escapeHtml(String(area.num))}</b>${timeLine}` +
-            `<ol class="zp-list">${zoneCoordListHtml(lines)}</ol>` +
             `<button type="button" class="zp-btn zp-copy" aria-expanded="false" onclick="toggleZoneCopyPick(this)"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-copy"/></svg>複製座標</button>` +
             zoneCopyPickHtml(k => `copyZoneCoords('${cardId}', '${k}')`) +
             `<div class="zp-row"><button type="button" class="zp-btn zp-sub" onclick="hideZoneFromPopup('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-eye-off"/></svg>隱藏禁航區</button>` +
@@ -6899,14 +6897,12 @@ ${coords}
             return { type: 'sector', center: points[0], points, radiusNM: calculateDistanceNM(points[0].lat, points[0].lon, points[1].lat, points[1].lon) };
         return { type: z.type === 'line' ? 'line' : 'polygon', points };
     }
-    // 跟自己畫的禁航區一樣的小視窗：座標、複製座標（按了再選格式），另外可以隱藏
+    // 跟自己畫的禁航區一樣的小視窗：複製座標（按了再選格式），另外可以隱藏
     function sharedPopupHtml(z) {
-        const { lines } = zoneCoordLines(sharedAsArea(z));
         const id = escapeHtml(z.id);
         const timeText = z.timeText || ((isFinite(z.start) && isFinite(z.end)) ? sharedTimeLabelText(z) : '');
         return `<div class="zone-pop" data-shared="${id}"><b>${escapeHtml(z.title || '禁航區')}</b>` +
             (timeText ? `<div class="zp-time">${escapeHtml(timeText)}</div>` : '') +
-            `<ol class="zp-list">${zoneCoordListHtml(lines)}</ol>` +
             `<button type="button" class="zp-btn zp-copy" aria-expanded="false" onclick="toggleZoneCopyPick(this)"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-copy"/></svg>複製座標</button>` +
             zoneCopyPickHtml(k => `sharedCopyCoords('${id}', '${k}')`) +
             `<div class="zp-row"><button type="button" class="zp-btn zp-sub shared-hide-btn" onclick="sharedHideFromPopup('${id}')" title="在地圖上隱藏這個禁航區"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-eye-off"/></svg>隱藏</button>` +
