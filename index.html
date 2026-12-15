@@ -3539,6 +3539,8 @@
         if (!pick) return;
         pick.hidden = !pick.hidden;
         btn.setAttribute('aria-expanded', String(!pick.hidden));
+        // 小視窗變高了，重新排版並把它整個移進畫面（不然標題會被切到）
+        try { if (map._popup && map._popup.isOpen()) map._popup.update(); } catch (e) {}
         if (!pick.hidden) { const cur = pick.querySelector('.zp-fmt.on') || pick.querySelector('.zp-fmt'); if (cur) cur.focus(); }
     }
     function closeZoneCopyPick(el) {
@@ -3547,6 +3549,7 @@
         const pick = box.querySelector('.zp-pick'), btn = box.querySelector('.zp-copy');
         if (pick) pick.hidden = true;
         if (btn) { btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+        try { if (map._popup && map._popup.isOpen()) map._popup.update(); } catch (e) {}
     }
     // 選好格式後：記住格式、清單改成這個格式、收起選擇
     function applyZoneCoordFmtToBox(box, fmt, lines) {
