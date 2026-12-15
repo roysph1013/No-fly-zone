@@ -139,6 +139,8 @@
         #flightModal .flight-guess { color: #718096; font-weight: normal; }
         #flightModal .revoke-note { font-size: 12px; color: #718096; margin-top: 8px; }
         #flightModal .revoke-note[hidden] { display: none; }
+        .flight-arrow { background: none; border: none; }
+        .flight-arrow svg { display: block; overflow: visible; }
         html[data-ui^="zx"] #flightModal .revoke-opt { border-color: var(--zx-line-strong); }
         html[data-ui^="zx"] #flightModal .revoke-note, html[data-ui^="zx"] #flightModal .flight-guess { color: var(--zx-ink-3); }
         html[data-ui^="zx"] #revokeModal .revoke-opt, html[data-ui^="zx"] #revokeModal .revoke-other { border-color: var(--zx-line-strong); }
@@ -1521,7 +1523,8 @@
                 <ul>
                     <li>按面板底部的「🚀 飛行路徑」，會自動判斷發射區（相距最遠的兩端中，離已知發射場較近的那一端）和飛行方向，直接畫出路徑。</li>
                     <li>路徑從發射區中心出發，沿地球弧度（大圓，地球表面上的最短路線）朝其他禁航區的方向畫出去，取最貼近其他禁航區的方向，是一整條不轉折的弧線。地圖是平面的，所以長路徑看起來會微微彎曲。</li>
-                    <li>畫好後下方會告訴你路徑穿過哪些禁航區。點一下路徑可以看每個禁航區有沒有穿過、沒穿過的最近相距幾公里。發射區判斷錯了，按提示列或小視窗的「換發射區」改選就會重畫。路徑起點的黃色圓點就是發射點。</li>
+                    <li>黃色圓點是發射點，實線是飛行方向，末端的箭頭指向火箭飛去的方向；虛線是從發射點往反方向延伸 2,500 公里，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。</li>
+                    <li>畫好後下方會告訴你路徑穿過哪些禁航區。點一下路徑可以看每個禁航區有沒有穿過、沒穿過的最近相距幾公里。發射區判斷錯了，按提示列或小視窗的「換發射區」改選就會重畫。</li>
                     <li>只用地圖上顯示中的禁航區計算，按「🙈 隱藏」的不算。只有一個禁航區時，沿它的長邊方向往兩邊畫；單一圓形無法判斷方向。</li>
                     <li>飛行路徑和選的發射區會跟著專案一起儲存，重新打開專案時會自動畫回來。</li>
                 </ul>
@@ -1574,7 +1577,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v57；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v59；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1845,10 +1848,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v58';
+    const APP_VERSION = 'v59';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v59', items: ['改進：「飛行路徑」從發射點往反方向多畫一段虛線，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。', '改進：飛行方向的實線末端加上箭頭，一眼看出往哪裡飛。'] },
         { version: 'v58', items: ['改進：「飛行路徑」會自動判斷發射區，從發射區沿地球弧度（大圓，火箭不轉向時實際會飛的路線）往其他禁航區的方向畫出一整條弧線，不會再為了穿過每個禁航區中心而折來折去。判斷錯了可以按「換發射區」。', '新功能：畫好後會告訴你路徑實際穿過哪些禁航區；沒穿過的，點路徑可以看到最近相距幾公里。'] },
         { version: 'v57', items: ['改進：共享禁航區清單的按鈕變小、排成一列放在每筆右上角，標題和時間可以用整行寬度，清單更好讀。地圖小視窗的「隱藏」「加到專案」「撤銷」也併成一列。'] },
         { version: 'v56', items: ['新功能：共享禁航區清單每一筆多了「＋」按鈕，按一下就把那個禁航區加到你目前的專案（新增一張卡片並畫出來），之後可以照常編輯、複製簡報文字。已經在專案裡的會顯示打勾。', '新功能：共享禁航區清單每一筆多了「撤銷」按鈕。航警發布後又臨時取消時，按「撤銷」並選原因（官方已公佈撤銷、資訊有誤，或其他自己寫），就會從所有人的共享地圖上拿掉；清單裡會留著並標「已撤銷」和原因，按錯了可以按「恢復」。'] },
@@ -4246,6 +4250,7 @@
     const FLIGHT_PATH_BEYOND_KM = 1500;  // 最遠的禁航區之後再多畫這麼長
     const FLIGHT_PATH_MAX_KM = 15000;
     const FLIGHT_SINGLE_HALF_KM = 2500;  // 單一禁航區時往兩邊各畫這麼長
+    const FLIGHT_BACK_KM = 2500;         // 發射點往反方向畫的虛線長度（看是不是從陸上發射場發射）
     // 已知發射場，只用來猜對話框預選哪一個當發射區（使用者可以改選）
     const KNOWN_LAUNCH_SITES = [
         { lat: 40.96, lon: 100.29 },  // 酒泉
@@ -4440,12 +4445,16 @@
         const farthest = Math.max(0, ...otherCenters.map(alongKm));
         const totalKm = Math.min(FLIGHT_PATH_MAX_KM, Math.max(FLIGHT_PATH_MIN_KM, farthest + FLIGHT_PATH_BEYOND_KM));
 
+        // 反方向虛線和往前的實線一起展開經度，兩段才會在發射點接在一起（跨 180° 時也一樣）
         const drawPts = [];
         const drawStep = 10;
-        for (let k = 0; k <= totalKm; k += drawStep) drawPts.push(gcAlong(L, d, k));
+        for (let k = -FLIGHT_BACK_KM; k <= totalKm; k += drawStep) drawPts.push(gcAlong(L, d, k));
+        const allPts = unwrapLatLngs(drawPts);
+        const startIdx = Math.round(FLIGHT_BACK_KM / drawStep);
+        const line = allPts.slice(startIdx);
+        const backLine = allPts.slice(0, startIdx + 1).reverse();
         const samples = [];
         for (let k = 0; k <= totalKm; k += 1) samples.push(gcAlong(L, d, k));
-        const line = unwrapLatLngs(drawPts);
         const samp = unwrapLatLngs(samples);
 
         const results = others.map((area, i) => {
@@ -4455,7 +4464,7 @@
         });
         // 依沿路徑的先後順序排（穿過的在前面）
         results.sort((a, b) => (b.crossed - a.crossed) || (alongKm(getAreaCenterPoint(a.area)) - alongKm(getAreaCenterPoint(b.area))));
-        return { start: L0, line, results, totalKm };
+        return { start: L0, line, backLine, backKm: FLIGHT_BACK_KM, results, totalKm };
     }
 
     // 單一禁航區：沿它自己的長軸方向畫大圓，往兩邊各延伸
@@ -4550,7 +4559,7 @@
             return;
         }
         flightLaunchNum = String(launch.num);
-        drawFlightPathLayer(res.line, launch, res);
+        drawFlightPathLayer(res.line, launch, res, res.backLine);
         if (!quiet) {
             const hit = res.results.filter(r => r.crossed);
             const from = `從 #${launch.num} 發射${guessed ? '（推測）' : ''}`;
@@ -4572,13 +4581,34 @@
             return `<li class="fp-miss">❌ 沒穿過 ${name}（${r.behind ? '在發射區後方，' : ''}最近相距約 ${km} 公里）</li>`;
         }).join('');
         return `<div class="flight-pop"><b>🚀 從 ${escapeHtml(flightZoneLabel(launch))} 發射</b>` +
-               `<div class="fp-sub">沿地球弧度（大圓）畫出 ${Math.round(res.totalKm).toLocaleString()} 公里</div>` +
+               `<div class="fp-sub">實線：沿地球弧度（大圓）往飛行方向畫 ${Math.round(res.totalKm).toLocaleString()} 公里，箭頭是飛行方向。` +
+               `虛線：從發射點往反方向延伸 ${Math.round(res.backKm).toLocaleString()} 公里，可以看是不是從陸上的發射場發射。</div>` +
                `<ul>${rows}</ul>` +
                `<div class="zp-row"><button class="zp-btn zp-sub" onclick="changeFlightLaunch()">換發射區</button>` +
                `<button class="zp-btn zp-sub fp-del" onclick="deleteFlightPath()">刪除路徑</button></div></div>`;
     }
 
-    function drawFlightPathLayer(line, launch, res) {
+    // 地圖（麥卡托投影）上從 a 往 b 的角度，0 度朝東、順時針為正；和縮放等級無關，所以算一次就好
+    function flightScreenAngleDeg(a, b) {
+        const merc = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+        return Math.atan2(-(merc(b.lat) - merc(a.lat)), (b.lon - a.lon) * Math.PI / 180) * 180 / Math.PI;
+    }
+
+    // 實線末端的箭頭：三角形的尖端就在圖示中心，旋轉時尖端剛好落在路徑終點
+    function flightArrowMarker(line) {
+        const n = line.length;
+        const end = line[n - 1];
+        const prev = line[Math.max(0, n - 3)];
+        const deg = flightScreenAngleDeg(prev, end);
+        const svg = `<svg width="36" height="36" viewBox="0 0 36 36" style="transform:rotate(${deg.toFixed(1)}deg)">` +
+                    `<polygon points="18,18 2,9 6,18 2,27" fill="#ffe100" stroke="#1a202c" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+        return L.marker([end.lat, end.lon], {
+            icon: L.divIcon({ className: 'flight-arrow', html: svg, iconSize: [36, 36], iconAnchor: [18, 18] }),
+            keyboard: false
+        });
+    }
+
+    function drawFlightPathLayer(line, launch, res, backLine) {
         removeFlightPathLayer();
         const linePoints = line.map(p => [p.lat, p.lon]);
         // smoothFactor 0：不讓 Leaflet 簡化頂點，弧線才不會出現小折角
@@ -4586,7 +4616,14 @@
         // 線只有 3px，手機上手指很難剛好點中；疊一條看不見的粗線當點擊範圍
         const hitLine = L.polyline(linePoints, { color: '#000000', weight: 24, opacity: 0 });
         const layers = [visibleLine, hitLine];
+        if (backLine && backLine.length > 1) {
+            // 發射點往反方向的虛線：火箭也可能是從後方陸地上的發射場打出來的
+            const backPoints = backLine.map(p => [p.lat, p.lon]);
+            layers.push(L.polyline(backPoints, { color: '#ffe100', weight: 2.5, opacity: 0.85, dashArray: '8 8', smoothFactor: 0 }));
+            layers.push(L.polyline(backPoints, { color: '#000000', weight: 24, opacity: 0 }));
+        }
         if (launch) {
+            layers.push(flightArrowMarker(line));
             // 發射點：路徑起點畫一個小圓點
             layers.push(L.circleMarker(linePoints[0], { radius: 7, color: '#1a202c', weight: 2, fillColor: '#ffe100', fillOpacity: 1 }));
         }
