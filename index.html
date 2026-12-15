@@ -2043,7 +2043,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v61', items: ['整體設計統一：全站的圖示換成同一套線條圖示，說明裡「共享禁航區」的地球、各視窗的關閉叉叉、收合箭頭、「⋯ 更多」、地圖上的發射場火箭和飛行路徑結果的打勾打叉，都不再是彩色符號。', '顏色分工更清楚：橘色是主要按鈕和「選中」的項目（日期快選、GARS 標出格子都改成橘色），青色只用在「禁航區｜GARS」切換，紅色只用在刪除、撤銷、清空。', '地圖上禁航區的小視窗不再一直顯示座標格式選項，按「複製座標」才問你要哪種格式（度-分、度分秒、十進位、NOTAM），點一種就複製，清單也跟著換；上次用的格式會記住。自己畫的和共享的禁航區都一樣。', '深色外觀下，地圖右上角的工具列、復原／重做和 GARS 讀數也跟著變深色。', '地圖小視窗的按鈕加上跟清單一樣的圖示；共享禁航區的「撤銷」在清單和小視窗都是紅色。', '字的大小、圓角和陰影各收斂成幾種固定尺寸，發射場名稱、滑過禁航區的名稱和共享時間標籤用同一種外形；用鍵盤操作時，目前選到的按鈕會有橘色外框。'] },
+        { version: 'v61', items: ['整體設計統一：全站的圖示換成同一套線條圖示，說明裡「共享禁航區」的地球、各視窗的關閉叉叉、收合箭頭、「⋯ 更多」、地圖上的發射場火箭和飛行路徑結果的打勾打叉，都不再是彩色符號。', '顏色分工更清楚：橘色是主要按鈕和「選中」的項目（日期快選、GARS 標出格子都改成橘色），青色只用在「禁航區｜GARS」切換，紅色只用在刪除、撤銷、清空。', '地圖上禁航區的小視窗不再一直顯示座標格式選項，按「複製座標」才問你要哪種格式（度-分、度分秒、十進位、NOTAM），點一種就複製，清單也跟著換；上次用的格式會記住。標題旁邊的「幾個端點」也拿掉了。自己畫的和共享的禁航區都一樣。', '深色外觀下，地圖右上角的工具列、復原／重做和 GARS 讀數也跟著變深色。', '地圖小視窗的按鈕加上跟清單一樣的圖示；共享禁航區的「撤銷」在清單和小視窗都是紅色。', '字的大小、圓角和陰影各收斂成幾種固定尺寸，發射場名稱、滑過禁航區的名稱和共享時間標籤用同一種外形；用鍵盤操作時，目前選到的按鈕會有橘色外框。'] },
         { version: 'v60', items: ['新功能：共享禁航區清單每一筆多了文件按鈕，按下去可以看到當初貼進來的航警或 NOTAM 原文，也能一鍵複製。地圖上共享禁航區的小視窗也多了「原文」。', '新增發射場：地圖上多標了「山東煙臺東方航天港」。', '改進：點地圖上的禁航區跳出的小視窗，標題下面多一行管制時間（開始和結束的日期時間），不用另外查。'] },
         { version: 'v59', items: ['新功能：圖層多了「暗色電子地圖」，深底淺字的繁體中文地圖，禁航區和飛行路徑在上面更醒目。', '改進：「飛行路徑」從發射點往反方向多畫一段虛線，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。', '改進：飛行方向的實線末端加上箭頭，一眼看出往哪裡飛。'] },
         { version: 'v58', items: ['改進：「飛行路徑」會自動判斷發射區，從發射區沿地球弧度（大圓，火箭不轉向時實際會飛的路線）往其他禁航區的方向畫出一整條弧線，不會再為了穿過每個禁航區中心而折來折去。判斷錯了可以按「換發射區」。', '新功能：畫好後會告訴你路徑實際穿過哪些禁航區；沒穿過的，點路徑可以看到最近相距幾公里。'] },
@@ -3511,11 +3511,11 @@
     function zoneActionPopupHtml(cardId) {
         const area = allParsedAreas.find(a => a.cardId === cardId);
         if (!area) return '';
-        const { lines, note } = zoneCoordLines(area);
+        const { lines } = zoneCoordLines(area);
         const labelsHidden = hiddenLabelCards.has(cardId);
         const timeText = String((area.meta && area.meta.timeRange) || '').trim();
         const timeLine = timeText && !/X/.test(timeText) ? `<div class="zp-time">${escapeHtml(timeText)}</div>` : '';
-        return `<div class="zone-pop" data-card="${cardId}"><b>禁航區 #${escapeHtml(String(area.num))}</b>　<small>${note}</small>${timeLine}` +
+        return `<div class="zone-pop" data-card="${cardId}"><b>禁航區 #${escapeHtml(String(area.num))}</b>${timeLine}` +
             `<ol class="zp-list">${zoneCoordListHtml(lines)}</ol>` +
             `<button type="button" class="zp-btn zp-copy" aria-expanded="false" onclick="toggleZoneCopyPick(this)"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-copy"/></svg>複製座標</button>` +
             zoneCopyPickHtml(k => `copyZoneCoords('${cardId}', '${k}')`) +
@@ -6887,10 +6887,10 @@ ${coords}
     }
     // 跟自己畫的禁航區一樣的小視窗：座標、複製座標（按了再選格式），另外可以隱藏
     function sharedPopupHtml(z) {
-        const { lines, note } = zoneCoordLines(sharedAsArea(z));
+        const { lines } = zoneCoordLines(sharedAsArea(z));
         const id = escapeHtml(z.id);
         const timeText = z.timeText || ((isFinite(z.start) && isFinite(z.end)) ? sharedTimeLabelText(z) : '');
-        return `<div class="zone-pop" data-shared="${id}"><b>${escapeHtml(z.title || '禁航區')}</b>　<small>${note}</small>` +
+        return `<div class="zone-pop" data-shared="${id}"><b>${escapeHtml(z.title || '禁航區')}</b>` +
             (timeText ? `<div class="zp-time">${escapeHtml(timeText)}</div>` : '') +
             `<ol class="zp-list">${zoneCoordListHtml(lines)}</ol>` +
             `<button type="button" class="zp-btn zp-copy" aria-expanded="false" onclick="toggleZoneCopyPick(this)"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-copy"/></svg>複製座標</button>` +
