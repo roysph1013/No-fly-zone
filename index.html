@@ -140,7 +140,7 @@
         #flightModal .revoke-note { font-size: 12px; color: #718096; margin-top: 8px; }
         #flightModal .revoke-note[hidden] { display: none; }
         .flight-arrow { background: none; border: none; }
-        .flight-arrow svg { display: block; overflow: visible; }
+        .flight-arrow svg { display: block; overflow: visible; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.55)); }
         html[data-ui^="zx"] #flightModal .revoke-opt { border-color: var(--zx-line-strong); }
         html[data-ui^="zx"] #flightModal .revoke-note, html[data-ui^="zx"] #flightModal .flight-guess { color: var(--zx-ink-3); }
         html[data-ui^="zx"] #revokeModal .revoke-opt, html[data-ui^="zx"] #revokeModal .revoke-other { border-color: var(--zx-line-strong); }
@@ -4601,7 +4601,7 @@
         const prev = line[Math.max(0, n - 3)];
         const deg = flightScreenAngleDeg(prev, end);
         const svg = `<svg width="36" height="36" viewBox="0 0 36 36" style="transform:rotate(${deg.toFixed(1)}deg)">` +
-                    `<polygon points="14,9 33,18 14,27" fill="#ffe100" stroke="#1a202c" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+                    `<path d="M31,18 L13,10.5 L17,18 L13,25.5 Z" fill="#ffe100" stroke="#ffe100" stroke-width="1" stroke-linejoin="round"/></svg>`;
         return L.marker([end.lat, end.lon], {
             icon: L.divIcon({ className: 'flight-arrow', html: svg, iconSize: [36, 36], iconAnchor: [18, 18] }),
             keyboard: false
