@@ -4594,14 +4594,14 @@
         return Math.atan2(-(merc(b.lat) - merc(a.lat)), (b.lon - a.lon) * Math.PI / 180) * 180 / Math.PI;
     }
 
-    // 實線末端的箭頭：三角形的尖端就在圖示中心，旋轉時尖端剛好落在路徑終點
+    // 實線末端的箭頭：路徑終點落在三角形底邊內側（圖示中心），尖端往前凸出，線頭被箭頭蓋住不會露出來
     function flightArrowMarker(line) {
         const n = line.length;
         const end = line[n - 1];
         const prev = line[Math.max(0, n - 3)];
         const deg = flightScreenAngleDeg(prev, end);
         const svg = `<svg width="36" height="36" viewBox="0 0 36 36" style="transform:rotate(${deg.toFixed(1)}deg)">` +
-                    `<polygon points="18,18 2,9 6,18 2,27" fill="#ffe100" stroke="#1a202c" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+                    `<polygon points="14,9 33,18 14,27" fill="#ffe100" stroke="#1a202c" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
         return L.marker([end.lat, end.lon], {
             icon: L.divIcon({ className: 'flight-arrow', html: svg, iconSize: [36, 36], iconAnchor: [18, 18] }),
             keyboard: false
