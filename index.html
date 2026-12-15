@@ -376,9 +376,9 @@
             border-color: #2b6cb0;
             color: #1a4b80;
         }
-        .leaflet-tooltip-top.launch-site-label.sea::before { border-top-color: #2b6cb0; }
-        .leaflet-tooltip-left.launch-site-label.sea::before { border-top-color: transparent; border-left-color: #2b6cb0; }
-        .leaflet-tooltip-right.launch-site-label.sea::before { border-top-color: transparent; border-right-color: #2b6cb0; }
+        .leaflet-tooltip.launch-site-label.sea::before {
+            border-top-color: #2b6cb0;
+        }
         .launch-sea-pop { font-size: 12px; line-height: 1.5; min-width: 180px; }
         .launch-sea-pop b { font-size: 13px; }
         .launch-sea-note { margin-top: 4px; opacity: 0.7; font-size: 11px; }
@@ -2819,9 +2819,9 @@
         { name: '海南文昌航天發射場', lat: 19.614472, lon: 110.951097 },
         { name: '山東煙臺東方航天港', lat: 36.6716, lon: 121.2426 },
         // 海上發射點：取自海事局航警的發射中心（度分換算為十進位），每次發射位置不一定相同
-        { name: '陽江海上發射點', lat: 21.1367, lon: 112.6867, sea: true, dir: 'right', nav: '粤航警874/26', time: '2026/11/30–12/1（力箭一號 12/1 發射）' },
-        { name: '日照海上發射點（10月）', lat: 35.3917, lon: 119.5987, sea: true, dir: 'left', nav: '鲁航警906/26', time: '2026/10/19–10/21' },
-        { name: '日照海上發射點（12月）', lat: 35.1502, lon: 120.7722, sea: true, dir: 'right', nav: '鲁航警1089/26', time: '2026/12/14–12/16' },
+        { name: '陽江海上發射點', lat: 21.1367, lon: 112.6867, sea: true, nav: '粤航警874/26', time: '2026/11/30–12/1（力箭一號 12/1 發射）' },
+        { name: '日照海上發射點（10月）', lat: 35.3917, lon: 119.5987, sea: true, nav: '鲁航警906/26', time: '2026/10/19–10/21' },
+        { name: '日照海上發射點（12月）', lat: 35.1502, lon: 120.7722, sea: true, nav: '鲁航警1089/26', time: '2026/12/14–12/16' },
         { name: '上海東部海上發射點', lat: 31.2030, lon: 123.7115, sea: true, nav: '沪航警561/26', time: '2026/7/20–7/22' }
     ];
 
@@ -2836,8 +2836,8 @@
         const marker = L.marker([site.lat, site.lon], { icon });
         marker.bindTooltip(site.name, {
             permanent: true,
-            direction: site.dir || 'top',   // 日照兩個海上發射點靠很近，標籤分左右放才不會疊在一起
-            offset: site.dir === 'left' ? [-10, 0] : site.dir === 'right' ? [10, 0] : [0, -10],
+            direction: 'top',
+            offset: [0, -10],
             className: site.sea ? 'launch-site-label sea' : 'launch-site-label'
         });
         if (site.sea) {
