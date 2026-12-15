@@ -122,7 +122,7 @@
         .whatsnew-list { padding-left: 22px; }
 
         /* 網頁內確認視窗與提示列 */
-        #confirmModal .modal-panel, #revokeModal .modal-panel { max-width: 420px; }
+        #confirmModal .modal-panel, #revokeModal .modal-panel, #flightModal .modal-panel { max-width: 420px; }
         #revokeModal .revoke-zone { font-weight: bold; margin-bottom: 8px; word-break: break-all; }
         #revokeModal .revoke-opts { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 8px; }
         #revokeModal .revoke-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border: 1px solid #cbd5e0; border-radius: 8px; cursor: pointer; }
@@ -132,6 +132,15 @@
         #revokeModal .revoke-other[hidden] { display: none; }
         #revokeModal .revoke-note { font-size: 12px; color: #718096; margin-top: 8px; }
         #revokeModal .modal-footer button:disabled { opacity: 0.45; cursor: not-allowed; }
+        #flightModal .revoke-opts { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+        #flightModal .revoke-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border: 1px solid #cbd5e0; border-radius: 8px; cursor: pointer; word-break: break-all; }
+        #flightModal .revoke-opt:has(input:checked) { border-color: #d69e2e; background: rgba(214, 158, 46, 0.12); }
+        #flightModal .revoke-opt input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
+        #flightModal .flight-guess { color: #718096; font-weight: normal; }
+        #flightModal .revoke-note { font-size: 12px; color: #718096; margin-top: 8px; }
+        #flightModal .revoke-note[hidden] { display: none; }
+        html[data-ui^="zx"] #flightModal .revoke-opt { border-color: var(--zx-line-strong); }
+        html[data-ui^="zx"] #flightModal .revoke-note, html[data-ui^="zx"] #flightModal .flight-guess { color: var(--zx-ink-3); }
         html[data-ui^="zx"] #revokeModal .revoke-opt, html[data-ui^="zx"] #revokeModal .revoke-other { border-color: var(--zx-line-strong); }
         html[data-ui^="zx"] #revokeModal .revoke-other { background: var(--zx-input, var(--zx-panel)); color: var(--zx-ink); }
         html[data-ui^="zx"] #revokeModal .revoke-note { color: var(--zx-ink-3); }
@@ -244,8 +253,8 @@
             .btn-help { padding: 6px 12px; font-size: 13px; }
             .guide-section > summary { padding: 12px; }
             /* 更新重點、確認視窗在手機上維持置中的小視窗，不佔滿全螢幕 */
-            #whatsNewModal, #confirmModal, #contactModal, #revokeModal { padding: 20px 16px; }
-            #contactModal .modal-panel, #whatsNewModal .modal-panel, #confirmModal .modal-panel, #revokeModal .modal-panel { height: auto; max-height: 80dvh; border-radius: 12px; }
+            #whatsNewModal, #confirmModal, #contactModal, #revokeModal, #flightModal { padding: 20px 16px; }
+            #contactModal .modal-panel, #whatsNewModal .modal-panel, #confirmModal .modal-panel, #revokeModal .modal-panel, #flightModal .modal-panel { height: auto; max-height: 80dvh; border-radius: 12px; }
             /* 手機的提示列放在上方，避免被底部控制面板蓋住 */
             .app-toast { top: calc(12px + env(safe-area-inset-top)); bottom: auto; }
             .app-toast .app-toast-action { min-height: 36px; }
@@ -994,6 +1003,14 @@
         .zp-sub:hover { background: #f7fafc; }
         .shared-popup .zp-row .zp-btn { width: auto; padding: 0 4px; white-space: nowrap; }
         .shared-popup .shared-revoke-btn { color: #b91c1c; }
+        .flight-pop { font-size: 13px; line-height: 1.5; min-width: 230px; }
+        .flight-pop .fp-sub { color: #718096; font-size: 12px; }
+        .flight-pop ul { list-style: none; margin: 6px 0 4px; padding: 0; }
+        .flight-pop li { padding: 2px 0; }
+        .flight-pop .fp-miss { color: #4a5568; }
+        .flight-pop .fp-del { color: #b91c1c; }
+        .flight-pop .btn-label-del { margin-top: 6px; }
+        @media (max-width: 400px) { .flight-pop { min-width: 0; } }
         .zp-del { margin-top: 6px; background: transparent; color: #c53030; border: 1px solid #feb2b2; }
         .zp-del:hover { background: #fff5f5; }
 
@@ -1404,7 +1421,7 @@
                 <summary>🪄 面板底部的按鈕</summary>
                 <ul>
                     <li>🪄 繪製禁航區：解析所有卡片的原文並畫到地圖上。</li>
-                    <li>🚀 飛行路徑：依禁航區位置畫出推估的飛行路徑（見「飛行路徑」）。</li>
+                    <li>🚀 飛行路徑：自動判斷發射區，沿地球弧度畫出火箭路徑，並告訴你穿過哪些禁航區（見「飛行路徑」）。</li>
                     <li>🗑️ 清空：清空所有卡片的原文和地圖上的禁航區、飛行路徑，會先跟你確認；已存的專案不會被刪除，清空後 10 秒內可以按「復原」。很窄的手機上只顯示垃圾桶圖示。</li>
                     <li>⋯ 更多：匯出禁航區 KML、匯出測量與標記 KML、匯入 KML。</li>
                     <li>這排按鈕固定在面板最下面，往下捲也一直看得到。</li>
@@ -1502,10 +1519,11 @@
             <details class="guide-section">
                 <summary>🚀 飛行路徑</summary>
                 <ul>
-                    <li>按面板底部的「🚀 飛行路徑」，會依禁航區位置畫出一條推估方向的直線。</li>
-                    <li>兩個以上禁航區：穿過各區中心；單一禁航區：沿它的長邊方向。單一圓形無法判斷方向。</li>
-                    <li>只用地圖上顯示中的禁航區計算；按「🙈 隱藏」的不會算進去。</li>
-                    <li>點一下路徑線可以刪除。飛行路徑會跟著專案一起儲存，重新打開專案時會自動畫回來。</li>
+                    <li>按面板底部的「🚀 飛行路徑」，會自動判斷發射區（相距最遠的兩端中，離已知發射場較近的那一端）和飛行方向，直接畫出路徑。</li>
+                    <li>路徑從發射區中心出發，沿地球弧度（大圓，地球表面上的最短路線）朝其他禁航區的方向畫出去，取最貼近其他禁航區的方向，是一整條不轉折的弧線。地圖是平面的，所以長路徑看起來會微微彎曲。</li>
+                    <li>畫好後下方會告訴你路徑穿過哪些禁航區。點一下路徑可以看每個禁航區有沒有穿過、沒穿過的最近相距幾公里。發射區判斷錯了，按提示列或小視窗的「換發射區」改選就會重畫。路徑起點的黃色圓點就是發射點。</li>
+                    <li>只用地圖上顯示中的禁航區計算，按「🙈 隱藏」的不算。只有一個禁航區時，沿它的長邊方向往兩邊畫；單一圓形無法判斷方向。</li>
+                    <li>飛行路徑和選的發射區會跟著專案一起儲存，重新打開專案時會自動畫回來。</li>
                 </ul>
             </details>
 
@@ -1725,6 +1743,25 @@
     </div>
 </div>
 
+<!-- 飛行路徑：選發射區 -->
+<div id="flightModal" class="modal-overlay" hidden onclick="if (event.target === this) closeFlightLaunchPicker(false)">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="flightTitle">
+        <div class="modal-header">
+            <h3 id="flightTitle">🚀 選擇發射區</h3>
+            <button class="modal-close" onclick="closeFlightLaunchPicker(false)" aria-label="關閉">✕</button>
+        </div>
+        <div class="modal-body">
+            <div>火箭從哪一個禁航區發射？會從那裡沿地球弧度往其他禁航區的方向重畫路徑，並告訴你實際穿過哪些禁航區。</div>
+            <div class="revoke-opts" id="flightLaunchList" role="radiogroup" aria-label="發射區"></div>
+            <div class="revoke-note" id="flightLaunchNote">標「推測」的是自動判斷的發射區（離已知發射場最近的一端）。</div>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn-secondary" onclick="closeFlightLaunchPicker(false)">取消</button>
+            <button class="modal-btn-primary" onclick="closeFlightLaunchPicker(true)">重畫路徑</button>
+        </div>
+    </div>
+</div>
+
 <!-- 共享禁航區：撤銷時選原因 -->
 <div id="revokeModal" class="modal-overlay" hidden onclick="if (event.target === this) closeRevokeDialog(false)">
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="revokeTitle">
@@ -1808,10 +1845,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v57';
+    const APP_VERSION = 'v58';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v58', items: ['改進：「飛行路徑」會自動判斷發射區，從發射區沿地球弧度（大圓，火箭不轉向時實際會飛的路線）往其他禁航區的方向畫出一整條弧線，不會再為了穿過每個禁航區中心而折來折去。判斷錯了可以按「換發射區」。', '新功能：畫好後會告訴你路徑實際穿過哪些禁航區；沒穿過的，點路徑可以看到最近相距幾公里。'] },
         { version: 'v57', items: ['改進：共享禁航區清單的按鈕變小、排成一列放在每筆右上角，標題和時間可以用整行寬度，清單更好讀。地圖小視窗的「隱藏」「加到專案」「撤銷」也併成一列。'] },
         { version: 'v56', items: ['新功能：共享禁航區清單每一筆多了「＋」按鈕，按一下就把那個禁航區加到你目前的專案（新增一張卡片並畫出來），之後可以照常編輯、複製簡報文字。已經在專案裡的會顯示打勾。', '新功能：共享禁航區清單每一筆多了「撤銷」按鈕。航警發布後又臨時取消時，按「撤銷」並選原因（官方已公佈撤銷、資訊有誤，或其他自己寫），就會從所有人的共享地圖上拿掉；清單裡會留著並標「已撤銷」和原因，按錯了可以按「恢復」。'] },
         { version: 'v55', items: ['修正：同一則航警分成「AREA1」「AREA2」或「（１）」「（２）」好幾區時，不會再被連成一個怪形狀；會先擋下，並詢問要不要自動拆成多張卡片分開畫。', '修正：日本航行警報常見的全形座標（例如「２６−４４．９９Ｎ　１２９−０９．１４Ｅ」）原本讀不到任何點，現在可以正常畫出。'] },
@@ -4192,12 +4230,34 @@
     }
 
     // ============================================================
-    // 飛行路徑生成：依禁航區資料自動擬合一條代表彈道方向的直線
-    // - 2 個以上禁航區：取各禁航區中心點，做最小平方法（PCA）擬合出最佳直線
-    // - 單一禁航區：改用該禁航區自己的頂點分佈，算出長軸方向（同一套算法，只是輸入點不同）
-    // - 圓形禁航區沒有方向性，若只有單一圓形則無法判斷方向
+    // 飛行路徑：從發射區沿大圓（地球表面上的最短路徑，也就是火箭不轉向時的軌跡）往外畫，
+    // 再逐一檢查這條路徑實際穿過哪些禁航區。
+    // - 2 個以上禁航區：先選發射區。從發射區中心出發，找一條「其他禁航區中心偏離它的距離平方和最小」
+    //   的大圓，只往其他禁航區那一側畫。不會硬穿過每個中心，所以不會折來折去；
+    //   沒穿過的禁航區會標出最近相距幾公里。
+    // - 單一禁航區：沿它自己的長軸方向畫大圓，往兩邊延伸（沒有發射區可選）。
+    // - 計算全部用球面（三維單位向量），高緯度、長距離都不會失真；地圖上大圓看起來是一條弧線。
     // ============================================================
     let flightPathLayer = null;
+    let flightLaunchNum = null;          // 發射區是「禁航區 #幾」，跟著專案一起儲存
+    let flightPickerCandidates = [];     // 選發射區對話框裡列出的禁航區
+    const EARTH_RADIUS_KM = 6371.0088;
+    const FLIGHT_PATH_MIN_KM = 2500;     // 路徑至少畫這麼長
+    const FLIGHT_PATH_BEYOND_KM = 1500;  // 最遠的禁航區之後再多畫這麼長
+    const FLIGHT_PATH_MAX_KM = 15000;
+    const FLIGHT_SINGLE_HALF_KM = 2500;  // 單一禁航區時往兩邊各畫這麼長
+    // 已知發射場，只用來猜對話框預選哪一個當發射區（使用者可以改選）
+    const KNOWN_LAUNCH_SITES = [
+        { lat: 40.96, lon: 100.29 },  // 酒泉
+        { lat: 38.85, lon: 111.61 },  // 太原
+        { lat: 28.25, lon: 102.03 },  // 西昌
+        { lat: 19.61, lon: 110.95 },  // 文昌
+        { lat: 36.69, lon: 121.25 },  // 海陽（黃海海上發射）
+        { lat: 35.42, lon: 119.53 },  // 日照（黃海海上發射）
+        { lat: 39.66, lon: 124.70 },  // 北韓西海
+        { lat: 30.40, lon: 130.97 },  // 種子島
+        { lat: 31.25, lon: 131.08 }   // 內之浦
+    ];
 
     function getAreaCenterPoint(area) {
         if (area.type === 'circle') return { lat: area.points[0].lat, lon: area.points[0].lon };
@@ -4206,9 +4266,7 @@
     }
 
     // 多邊形面積質心公式（shoelace-based centroid）：不受旋轉角度影響，
-    // 傾斜的矩形／不規則多邊形也能算出精確幾何中心，跟原本用外框最大最小值算出的
-    // computeBoundingBoxCenter 不同 —— 外框中心只適用於正南北/正東西方向的矩形，
-    // 旋轉過的矩形用外框中心會偏移，導致飛行路徑線沒有準確穿過禁航區中心。
+    // 傾斜的矩形／不規則多邊形也能算出精確幾何中心（外框中心只適用於正南北/正東西方向的矩形）。
     function computePolygonCentroid(points) {
         const n = points.length;
         if (n < 3) return computeBoundingBoxCenter(points);
@@ -4232,111 +4290,317 @@
         return { lat: cy / (6 * A), lon: cx / (6 * A) };
     }
 
-    // 對一組經緯度點做主軸方向擬合（PCA／總體最小平方法），可處理任意角度（含接近垂直的情況）
-    // 有先用該點集平均緯度的 cos 值修正經度比例尺，避免高緯度地區經度被拉伸而算錯方向。
-    // centerOverride：強制指定擬合中心點（而非用這組點自己的平均值）。用在單一禁航區時，
-    // 讓擬合中心與後面畫線時「一定要通過」的保險點（多邊形質心）是同一個點，
-    // 否則兩種中心點算法不同，畫出來的線會在保險點那裡折一個角度，不是純直線。
-    function fitPrincipalAxis(points, centerOverride) {
-        const n = points.length;
-        const meanLat = centerOverride ? centerOverride.lat : points.reduce((s, p) => s + p.lat, 0) / n;
-        const meanLon = centerOverride ? centerOverride.lon : points.reduce((s, p) => s + p.lon, 0) / n;
-        const cosLat = Math.cos(meanLat * Math.PI / 180) || 1e-9;
-
+    // ---- 球面小工具：經緯度 ↔ 三維單位向量 ----
+    const GC_D2R = Math.PI / 180;
+    function gcVec(lat, lon) {
+        const p = lat * GC_D2R, l = lon * GC_D2R;
+        return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)];
+    }
+    function gcDot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function gcLatLon(v) {
+        const n = Math.hypot(v[0], v[1], v[2]) || 1;
+        return { lat: Math.asin(Math.max(-1, Math.min(1, v[2] / n))) / GC_D2R, lon: Math.atan2(v[1], v[0]) / GC_D2R };
+    }
+    function gcDistKm(a, b) {   // 兩個經緯度點之間的大圓距離（公里）
+        const A = gcVec(a.lat, a.lon), B = gcVec(b.lat, b.lon);
+        const c = [A[1] * B[2] - A[2] * B[1], A[2] * B[0] - A[0] * B[2], A[0] * B[1] - A[1] * B[0]];
+        return Math.atan2(Math.hypot(c[0], c[1], c[2]), gcDot(A, B)) * EARTH_RADIUS_KM;
+    }
+    // 從起點 L 沿切線方向 d（都是單位向量、互相垂直）走 km 公里到達的點
+    function gcAlong(L, d, km) {
+        const s = km / EARTH_RADIUS_KM, c = Math.cos(s), n = Math.sin(s);
+        return gcLatLon([L[0] * c + d[0] * n, L[1] * c + d[1] * n, L[2] * c + d[2] * n]);
+    }
+    // 在 origin 的切平面上，找出這些點分佈最長的方向（主軸，正負號未定）。
+    // 等同於找一條通過 origin 的大圓，讓這些點偏離它的距離（正弦值）平方和最小。
+    function gcPrincipalDirection(origin, pts) {
+        const l = origin.lon * GC_D2R, p = origin.lat * GC_D2R;
+        const east = [-Math.sin(l), Math.cos(l), 0];
+        const north = [-Math.sin(p) * Math.cos(l), -Math.sin(p) * Math.sin(l), Math.cos(p)];
         let sxx = 0, syy = 0, sxy = 0;
-        points.forEach(p => {
-            const dx = (p.lon - meanLon) * cosLat;
-            const dy = (p.lat - meanLat);
-            sxx += dx * dx;
-            syy += dy * dy;
-            sxy += dx * dy;
+        pts.forEach(pt => {
+            const v = gcVec(pt.lat, pt.lon);
+            const a = gcDot(v, east), b = gcDot(v, north);
+            sxx += a * a; syy += b * b; sxy += a * b;
         });
+        if (sxx + syy < 1e-14) return null;   // 所有點都疊在 origin 上，沒有方向
+        const th = 0.5 * Math.atan2(2 * sxy, sxx - syy);
+        const c = Math.cos(th), s = Math.sin(th);
+        return [east[0] * c + north[0] * s, east[1] * c + north[1] * s, east[2] * c + north[2] * s];
+    }
+    // 把一串經緯度點的經度接成連續的（跨過 180 度經線時不會從地圖另一邊折回來）
+    function unwrapLatLngs(pts) {
+        let prev = null;
+        return pts.map(p => {
+            let lon = p.lon;
+            if (prev !== null) { while (lon - prev > 180) lon -= 360; while (lon - prev < -180) lon += 360; }
+            prev = lon;
+            return { lat: p.lat, lon };
+        });
+    }
+    function lonNear(lon, ref) { while (lon - ref > 180) lon -= 360; while (lon - ref < -180) lon += 360; return lon; }
 
-        const theta = 0.5 * Math.atan2(2 * sxy, sxx - syy);
-        let dLonProj = Math.cos(theta);
-        let dLat = Math.sin(theta);
-        let dLon = dLonProj / cosLat; // 換算回真實經度比例
-
-        const norm = Math.sqrt(dLon * dLon + dLat * dLat) || 1;
-        return { meanLat, meanLon, dLat: dLat / norm, dLon: dLon / norm };
+    // 禁航區在提示裡的名字：「#2 A6505/26」「#3 魯航警1089/26」
+    function flightZoneLabel(area) {
+        const t = area.text || '';
+        const m = t.match(/[一-龥]{1,2}航警\s*[\d\/]+(?:-\d+)?/) || t.match(/\b[A-Z]\d{4}\/\d{2}\b/i);
+        return `#${area.num}${m ? ' ' + m[0].replace(/\s+/g, '') : ''}`;
     }
 
-    // 飛行路徑延伸長度固定不變（不依賴 map.getBounds()，徹底跟目前縮放/視角脫鉤）。
-    // 延伸方式沿用跟 fitPrincipalAxis 同一套經緯度平面座標系做線性外插，
-    // 只有 2 個端點、單純一條直線，不會有轉折，也不會因為球面公式在長距離下失真。
-    const FLIGHT_PATH_HALF_LENGTH_KM = 2500;
-
-    // silent：還原專案或復原時重畫，不跳任何提示
-    function generateFlightPath(silent) {
-        const warn = silent === true ? () => {} : msg => alert(msg);
-        if (flightPathLayer && map.hasLayer(flightPathLayer)) {
-            map.removeLayer(flightPathLayer);
-            flightPathLayer = null;
+    // ---- 判斷路徑有沒有穿過某個禁航區 ----
+    // 把禁航區換成要比對的形狀：圓（中心＋半徑）、封閉多邊形（多邊形／扇形）、折線（航段）
+    function flightZoneShape(area, refLon) {
+        if (area.type === 'circle') {
+            return { kind: 'circle', center: area.points[0], rKm: (parseFloat(area.radiusNM) || 0) * 1.852 };
         }
+        const pts = area.points.map(p => ({ lat: p.lat, lon: lonNear(p.lon, refLon) }));
+        return { kind: area.type === 'line' ? 'line' : 'ring', pts };
+    }
+    function segCross(a, b, c, d) {   // 平面上兩線段是否相交（x=經度、y=緯度）
+        const o = (p, q, r) => (q.lon - p.lon) * (r.lat - p.lat) - (q.lat - p.lat) * (r.lon - p.lon);
+        const d1 = o(c, d, a), d2 = o(c, d, b), d3 = o(a, b, c), d4 = o(a, b, d);
+        if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return true;
+        const on = (p, q, r) => Math.min(p.lon, q.lon) - 1e-12 <= r.lon && r.lon <= Math.max(p.lon, q.lon) + 1e-12 &&
+                                Math.min(p.lat, q.lat) - 1e-12 <= r.lat && r.lat <= Math.max(p.lat, q.lat) + 1e-12;
+        return (d1 === 0 && on(c, d, a)) || (d2 === 0 && on(c, d, b)) || (d3 === 0 && on(a, b, c)) || (d4 === 0 && on(a, b, d));
+    }
+    function pointInRing(pt, ring) {
+        let inside = false;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+            const a = ring[i], b = ring[j];
+            if ((a.lat > pt.lat) !== (b.lat > pt.lat) &&
+                pt.lon < (b.lon - a.lon) * (pt.lat - a.lat) / (b.lat - a.lat) + a.lon) inside = !inside;
+        }
+        return inside;
+    }
+    // 點到線段的距離（公里，在點附近用等距平面近似，禁航區尺度內誤差可忽略）
+    function pointSegKm(p, a, b) {
+        const k = Math.cos(p.lat * GC_D2R) * 111.32;
+        const ax = (a.lon - p.lon) * k, ay = (a.lat - p.lat) * 110.57;
+        const bx = (b.lon - p.lon) * k, by = (b.lat - p.lat) * 110.57;
+        const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+        const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
+        return Math.hypot(ax + t * dx, ay + t * dy);
+    }
+    // samples：沿路徑每 1 公里一個點（經度已接成連續）。回傳 { crossed, distKm }
+    function flightPathVsZone(samples, area) {
+        const shape = flightZoneShape(area, samples[0].lon);
+        let best = Infinity;
+        if (shape.kind === 'circle') {
+            for (const s of samples) {
+                const d = gcDistKm(s, shape.center) - shape.rKm;
+                if (d <= 0) return { crossed: true, distKm: 0 };
+                if (d < best) best = d;
+            }
+            return { crossed: false, distKm: best };
+        }
+        const pts = shape.pts;
+        const edges = [];
+        for (let i = 0; i + 1 < pts.length; i++) edges.push([pts[i], pts[i + 1]]);
+        if (shape.kind === 'ring' && pts.length >= 3) edges.push([pts[pts.length - 1], pts[0]]);
+        if (shape.kind === 'ring' && pts.length >= 3 && pointInRing(samples[0], pts)) return { crossed: true, distKm: 0 };
+        for (let i = 0; i + 1 < samples.length; i++) {
+            const a = samples[i], b = samples[i + 1];
+            for (const e of edges) if (segCross(a, b, e[0], e[1])) return { crossed: true, distKm: 0 };
+        }
+        for (let i = 0; i < samples.length; i += 2) {
+            for (const e of edges) { const d = pointSegKm(samples[i], e[0], e[1]); if (d < best) best = d; }
+        }
+        return { crossed: false, distKm: best };
+    }
+
+    // 猜哪一個是發射區：找出彼此相距最遠的兩個禁航區當兩端，選離已知發射場比較近的那一端；
+    // 兩端都離發射場很遠（超過 1200 公里）時，選卡片編號比較小的那一端。
+    function guessLaunchArea(areas) {
+        if (areas.length < 2) return areas[0] || null;
+        const centers = areas.map(getAreaCenterPoint);
+        let bi = 0, bj = 1, bd = -1;
+        for (let i = 0; i < areas.length; i++) for (let j = i + 1; j < areas.length; j++) {
+            const d = gcDistKm(centers[i], centers[j]);
+            if (d > bd) { bd = d; bi = i; bj = j; }
+        }
+        const siteDist = i => Math.min(...KNOWN_LAUNCH_SITES.map(s => gcDistKm(centers[i], s)));
+        const di = siteDist(bi), dj = siteDist(bj);
+        if (Math.min(di, dj) > 1200) return Number(areas[bi].num) <= Number(areas[bj].num) ? areas[bi] : areas[bj];
+        return di <= dj ? areas[bi] : areas[bj];
+    }
+
+    // 從發射區沿大圓往外的路徑，以及每個禁航區有沒有被穿過。純計算，不碰地圖（方便測試）。
+    function computeFlightPath(launch, areas) {
+        const L0 = getAreaCenterPoint(launch);
+        const L = gcVec(L0.lat, L0.lon);
+        const others = areas.filter(a => a !== launch);
+        const otherCenters = others.map(getAreaCenterPoint);
+        let d = gcPrincipalDirection(L0, otherCenters);
+        if (!d) return null;
+        // 方向朝向其他禁航區比較多的那一側
+        const sum = otherCenters.reduce((s, c) => s + gcDot(gcVec(c.lat, c.lon), d), 0);
+        if (sum < 0) d = d.map(x => -x);
+        const alongKm = c => { const v = gcVec(c.lat, c.lon); return Math.atan2(gcDot(v, d), gcDot(v, L)) * EARTH_RADIUS_KM; };
+        const farthest = Math.max(0, ...otherCenters.map(alongKm));
+        const totalKm = Math.min(FLIGHT_PATH_MAX_KM, Math.max(FLIGHT_PATH_MIN_KM, farthest + FLIGHT_PATH_BEYOND_KM));
+
+        const drawPts = [];
+        const drawStep = 10;
+        for (let k = 0; k <= totalKm; k += drawStep) drawPts.push(gcAlong(L, d, k));
+        const samples = [];
+        for (let k = 0; k <= totalKm; k += 1) samples.push(gcAlong(L, d, k));
+        const line = unwrapLatLngs(drawPts);
+        const samp = unwrapLatLngs(samples);
+
+        const results = others.map((area, i) => {
+            const behind = alongKm(otherCenters[i]) < 0;
+            const r = flightPathVsZone(samp, area);
+            return { area, crossed: r.crossed, distKm: r.distKm, behind: behind && !r.crossed };
+        });
+        // 依沿路徑的先後順序排（穿過的在前面）
+        results.sort((a, b) => (b.crossed - a.crossed) || (alongKm(getAreaCenterPoint(a.area)) - alongKm(getAreaCenterPoint(b.area))));
+        return { start: L0, line, results, totalKm };
+    }
+
+    // 單一禁航區：沿它自己的長軸方向畫大圓，往兩邊各延伸
+    function computeSingleAreaPath(area) {
+        const c = getAreaCenterPoint(area);
+        const d = gcPrincipalDirection(c, area.points);
+        if (!d) return null;
+        const L = gcVec(c.lat, c.lon);
+        const pts = [];
+        for (let k = -FLIGHT_SINGLE_HALF_KM; k <= FLIGHT_SINGLE_HALF_KM; k += 10) pts.push(gcAlong(L, d, k));
+        return { line: unwrapLatLngs(pts) };
+    }
+
+    function flightVisibleAreas() {
+        // 只用目前顯示在地圖上的禁航區計算（按「隱藏」的不算），畫出來的路徑才會跟畫面一致
+        return allParsedAreas.filter(a => !areaMapObjects[a.cardId] || areaMapObjects[a.cardId].visible !== false);
+    }
+
+    // 按「飛行路徑」。silent：還原專案或復原時重畫，不跳任何提示，也不問發射區（用存起來的）
+    function generateFlightPath(silent) {
+        const quiet = silent === true;
+        const warn = quiet ? () => {} : msg => alert(msg);
 
         if (allParsedAreas.length === 0) {
+            removeFlightPathLayer();
             warn('請先貼上禁航區座標並按「🪄 繪製禁航區」，再產生飛行路徑。');
             return;
         }
-
-        // 只用目前顯示在地圖上的禁航區計算（按「隱藏」的不算），畫出來的路徑才會跟畫面一致
-        const areas = allParsedAreas.filter(a => !areaMapObjects[a.cardId] || areaMapObjects[a.cardId].visible !== false);
+        const areas = flightVisibleAreas();
         if (areas.length === 0) {
+            removeFlightPathLayer();
             warn('地圖上的禁航區都被隱藏了，請至少顯示一個禁航區再產生飛行路徑。');
             return;
         }
 
-        let axisPoints;
-        let insurancePoints; // 一定要確實通過的點（多個禁航區=各自中心點；單一禁航區=自己的中心點）
         if (areas.length === 1) {
             const area = areas[0];
             if (area.type === 'circle') {
+                removeFlightPathLayer();
                 warn('單一圓形禁航區沒有方向性，無法判斷飛行路徑方向。\n請改用矩形／多邊形禁航區，或至少提供兩個禁航區。');
                 return;
             }
-            axisPoints = area.points; // 用該禁航區自己的頂點分佈算長軸方向
-            insurancePoints = [getAreaCenterPoint(area)]; // 保險：一定要通過這個禁航區自己的中心點
-        } else {
-            axisPoints = areas.map(getAreaCenterPoint); // 用各禁航區中心點做最佳擬合直線
-            insurancePoints = axisPoints; // 這裡本身就是各中心點
+            const res = computeSingleAreaPath(area);
+            if (!res) { removeFlightPathLayer(); warn('這個禁航區的形狀看不出方向，無法畫出飛行路徑。'); return; }
+            drawFlightPathLayer(res.line, null, null);
+            if (!quiet) showToast('只有一個禁航區：沿它的長邊方向畫出路徑。加入同一次發射的其他禁航區，就能畫出從發射區出發的路徑，並看會穿過哪些區。', null, null, 6000);
+            scheduleWorkspaceSave();
+            return;
         }
 
+        // 圖台上通常只放同一次發射有關的禁航區，所以直接判斷發射區和方向畫出來，不先問；
+        // 判斷錯了再點路徑按「換發射區」。之前選過的發射區還在就沿用。
+        const saved = areas.find(a => String(a.num) === String(flightLaunchNum));
+        drawFlightPathFrom(saved || guessLaunchArea(areas), quiet, !saved);
+    }
 
-        // 單一禁航區時，用保險點（多邊形質心）當擬合中心，確保跟後面強制通過的點是同一個，畫出來才會是純直線
-        const centerOverride = (areas.length === 1) ? insurancePoints[0] : null;
-        const { meanLat, meanLon, dLat, dLon } = fitPrincipalAxis(axisPoints, centerOverride);
+    // 點路徑小視窗的「換發射區」
+    function changeFlightLaunch() {
+        map.closePopup();
+        const areas = flightVisibleAreas();
+        if (areas.length < 2) return;
+        openFlightLaunchPicker(areas, areas.find(a => String(a.num) === String(flightLaunchNum)) || null);
+    }
 
-        // 把「每單位 t 對應的實際公里數」換算出來，才能用固定公里數控制延伸長度
-        const cosLat = Math.cos(meanLat * Math.PI / 180) || 1e-9;
-        const kmPerUnitT = 111.32 * Math.sqrt(dLat * dLat + (dLon * cosLat) * (dLon * cosLat));
-        const tMax = FLIGHT_PATH_HALF_LENGTH_KM / kmPerUnitT;
+    function openFlightLaunchPicker(areas, saved) {
+        const guess = guessLaunchArea(areas);
+        const pre = saved || guess;
+        flightPickerCandidates = areas;
+        const list = document.getElementById('flightLaunchList');
+        list.innerHTML = areas.map((a, i) =>
+            `<label class="revoke-opt"><input type="radio" name="flightLaunch" value="${i}"${a === pre ? ' checked' : ''}> ` +
+            `${escapeHtml(flightZoneLabel(a))}${!saved && a === guess ? ' <small class="flight-guess">（推測）</small>' : ''}</label>`).join('');
+        document.getElementById('flightLaunchNote').hidden = !!saved;
+        document.getElementById('flightModal').hidden = false;
+    }
 
-        const endA = { lat: meanLat + tMax * dLat, lon: meanLon + tMax * dLon };
-        const endB = { lat: meanLat - tMax * dLat, lon: meanLon - tMax * dLon };
+    function closeFlightLaunchPicker(ok) {
+        const modal = document.getElementById('flightModal');
+        if (modal.hidden) return;
+        modal.hidden = true;
+        if (!ok) return;
+        const checked = document.querySelector('#flightLaunchList input[name="flightLaunch"]:checked');
+        const launch = checked ? flightPickerCandidates[Number(checked.value)] : null;
+        if (launch) drawFlightPathFrom(launch, false);
+    }
 
-        // 保險做法：不只依賴「擬合直線方程式」在畫的時候會自動通過中心點，
-        // 而是直接把 insurancePoints（不管單一或多個禁航區）明確插進線段頂點，
-        // 依照沿著擬合方向的投影位置排序，這樣畫出來的線一定會確實經過每個禁航區的中心點。
-        const projectT = (p) => (p.lat - meanLat) * dLat + (p.lon - meanLon) * dLon;
-        const sortedInsurancePoints = [...insurancePoints].sort((a, b) => projectT(a) - projectT(b));
+    function drawFlightPathFrom(launch, quiet, guessed) {
+        const res = computeFlightPath(launch, flightVisibleAreas());
+        if (!res) {
+            removeFlightPathLayer();
+            if (!quiet) alert('其他禁航區都跟發射區疊在一起，看不出方向，無法畫出飛行路徑。');
+            return;
+        }
+        flightLaunchNum = String(launch.num);
+        drawFlightPathLayer(res.line, launch, res);
+        if (!quiet) {
+            const hit = res.results.filter(r => r.crossed);
+            const from = `從 #${launch.num} 發射${guessed ? '（推測）' : ''}`;
+            showToast(hit.length
+                ? `${from}，路徑穿過 ${hit.length} 個禁航區：${hit.map(r => '#' + r.area.num).join('、')}。`
+                : `${from}，路徑沒有穿過其他禁航區。點路徑看各區相距多遠。`,
+                '換發射區', changeFlightLaunch, 8000);
+        }
+        scheduleWorkspaceSave();
+    }
 
-        const linePoints = [endB, ...sortedInsurancePoints, endA].map(p => [p.lat, p.lon]);
+    function flightPopupHtml(launch, res) {
+        const del = '<button class="btn-label-del" onclick="deleteFlightPath()">🗑️ 刪除飛行路徑</button>';
+        if (!launch) return `<div class="flight-pop"><b>🚀 飛行路徑</b><div>沿禁航區長邊方向畫的大圓。</div>${del}</div>`;
+        const rows = res.results.map(r => {
+            const name = escapeHtml(flightZoneLabel(r.area));
+            if (r.crossed) return `<li class="fp-hit">✅ 穿過 ${name}</li>`;
+            const km = r.distKm < 1 ? '不到 1' : String(Math.round(r.distKm));
+            return `<li class="fp-miss">❌ 沒穿過 ${name}（${r.behind ? '在發射區後方，' : ''}最近相距約 ${km} 公里）</li>`;
+        }).join('');
+        return `<div class="flight-pop"><b>🚀 從 ${escapeHtml(flightZoneLabel(launch))} 發射</b>` +
+               `<div class="fp-sub">沿地球弧度（大圓）畫出 ${Math.round(res.totalKm).toLocaleString()} 公里</div>` +
+               `<ul>${rows}</ul>` +
+               `<div class="zp-row"><button class="zp-btn zp-sub" onclick="changeFlightLaunch()">換發射區</button>` +
+               `<button class="zp-btn zp-sub fp-del" onclick="deleteFlightPath()">刪除路徑</button></div></div>`;
+    }
 
+    function drawFlightPathLayer(line, launch, res) {
+        removeFlightPathLayer();
+        const linePoints = line.map(p => [p.lat, p.lon]);
         const visibleLine = L.polyline(linePoints, { color: '#ffe100', weight: 3, opacity: 0.9, dashArray: null });
         // 線只有 3px，手機上手指很難剛好點中；疊一條看不見的粗線當點擊範圍
         const hitLine = L.polyline(linePoints, { color: '#000000', weight: 24, opacity: 0 });
-        flightPathLayer = L.featureGroup([visibleLine, hitLine]).addTo(map);
+        const layers = [visibleLine, hitLine];
+        if (launch) {
+            // 發射點：路徑起點畫一個小圓點
+            layers.push(L.circleMarker(linePoints[0], { radius: 7, color: '#1a202c', weight: 2, fillColor: '#ffe100', fillOpacity: 1 }));
+        }
+        flightPathLayer = L.featureGroup(layers).addTo(map);
+        flightPathLayer.bindPopup(flightPopupHtml(launch, res), { closeButton: false, maxWidth: 320 });
+    }
 
-        flightPathLayer.bindPopup('<button class="btn-label-del" onclick="deleteFlightPath()">🗑️ 刪除飛行路徑</button>', { closeButton: false });
-        scheduleWorkspaceSave();
+    function removeFlightPathLayer() {
+        if (flightPathLayer && map.hasLayer(flightPathLayer)) map.removeLayer(flightPathLayer);
+        flightPathLayer = null;
     }
 
     function deleteFlightPath() {
         const had = !!flightPathLayer;
-        if (flightPathLayer && map.hasLayer(flightPathLayer)) {
-            map.removeLayer(flightPathLayer);
-        }
-        flightPathLayer = null;
+        removeFlightPathLayer();
         if (had) scheduleWorkspaceSave();
     }
 
@@ -5438,6 +5702,7 @@ ${coords}
             cards,
             drawn: allParsedAreas.length > 0,
             flightPath: !!(flightPathLayer && map.hasLayer(flightPathLayer)),
+            flightLaunch: flightLaunchNum,
             features: {
                 lines: drawnFeatures.lines.map(f => f.latlngs),
                 circles: drawnFeatures.circles.map(f => ({ center: f.center, radiusNm: f.radiusNm })),
@@ -5497,6 +5762,7 @@ ${coords}
         cardParsedResults = {};
         Object.keys(labelFontSizes).forEach(id => delete labelFontSizes[id]);
         deleteFlightPath();
+        flightLaunchNum = null;
         removeAllDrawnFeatures();
         document.getElementById('areaContainer').innerHTML = '';
         cardCount = 0;
@@ -5536,6 +5802,7 @@ ${coords}
                     }
                 });
                 if (metaRestored) renderAreaOutputs();
+                flightLaunchNum = ws.flightLaunch || null;
                 if (ws.flightPath && allParsedAreas.length) generateFlightPath(true);
             }
         } finally {
@@ -5782,6 +6049,7 @@ ${coords}
             if (document.body.classList.contains('shot-mode')) exitScreenshotMode();
             if (!document.getElementById('confirmModal').hidden) closeConfirmDialog(false);
             if (!document.getElementById('revokeModal').hidden) closeRevokeDialog(false);
+            if (!document.getElementById('flightModal').hidden) closeFlightLaunchPicker(false);
         }
     });
 
