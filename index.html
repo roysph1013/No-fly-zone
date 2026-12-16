@@ -5034,7 +5034,7 @@
             const label = idx >= 0 ? `第 ${idx + 1} 點` : '有一點';
             if (w.kind === 'shared') {
                 const t = w.title ? `「${escapeHtml(w.title)}」` : '禁航區';
-                return `共享清單裡同時段的${t}，這一點是 <b>${fmt(w.suggest)}</b>，你貼的${label}是 <b>${fmt(w)}</b>，請確認哪個才對。`;
+                return `你貼的${label}是 <b>${fmt(w)}</b>，共享清單裡同時段的${t}是 <b>${fmt(w.suggest)}</b>，請確認哪個才對。`;
             }
             return w.suggest
                 ? `${label} <b>${fmt(w)}</b> 離其他點特別遠，可能是 <b>${fmt(w.suggest)}</b>，請確認有沒有打錯。`
