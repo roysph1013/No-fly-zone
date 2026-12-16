@@ -5464,8 +5464,10 @@
                 cardParsedResults[cardId] = result;
             }
             // 防呆：某一點特別遠、或和共享清單同時段的禁航區只差一兩點
-            if (!result.coordWarnings) {
+            // 共享清單更新過就重新比對一次
+            if (!result.coordWarnings || result.coordWarningsAt !== sharedFetchedAt) {
                 try { result.coordWarnings = coordWarningsFor(result, text); } catch (e) { result.coordWarnings = []; }
+                result.coordWarningsAt = sharedFetchedAt;
             }
 
             renderParseStatus(cardId, result, text);
@@ -7502,6 +7504,7 @@ ${coords}
     })();
     sharedRender();
     if (sharedShowOnMap) { sharedRefresh(true); sharedStartAutoRefresh(); }
+    else if (Date.now() - sharedFetchedAt > 10 * 60e3) sharedRefresh(true);   // 背景抓一次共享清單，畫禁航區時才能比對同時段的座標
     setTimeout(sharedFlushQueue, 3000);
     applyUiTheme(getUiTheme());
 
