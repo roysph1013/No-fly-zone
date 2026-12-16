@@ -403,6 +403,7 @@
         .leaflet-tooltip.launch-site-label.site-target-label { border-color: #e53e3e; color: #c53030; }
         .leaflet-tooltip.launch-site-label.site-target-label::before { border-top-color: #e53e3e; }
         .zone-pop.site-pop { min-width: 0; }
+        .site-kind-ico { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .site-kind-site { color: var(--map-launch-ink); }
         .site-kind-pad { color: #553c9a; }
         .site-kind-target { color: #c53030; }
@@ -3022,9 +3023,9 @@
     // --- 發射場、發射陣地、靶標區（預設標示，度分秒座標已換算為十進位）---
     // 三類分開：site 航天發射場（發射衛星，橘色圓底火箭）、pad 火箭軍發射陣地（軍用，紫色方底發射架）、target 靶標區（紅色靶心）
     const SITE_KINDS = {
-        site: { label: '航天發射場（發射衛星）', icon: 'zxi-rocket', cls: 'launch-site-marker', tip: 'launch-site-label', toggle: 'toggleLaunchSites' },
-        pad: { label: '火箭軍發射陣地（軍用）', icon: 'zxi-launcher', cls: 'launch-site-marker site-pad', tip: 'launch-site-label site-pad-label', toggle: 'togglePads' },
-        target: { label: '靶標區', icon: 'zxi-target', cls: 'launch-site-marker site-target', tip: 'launch-site-label site-target-label', toggle: 'toggleTargets' }
+        site: { label: '航天發射場', note: '發射衛星', icon: 'zxi-rocket', cls: 'launch-site-marker', tip: 'launch-site-label', toggle: 'toggleLaunchSites' },
+        pad: { label: '火箭軍發射陣地', note: '軍用', icon: 'zxi-launcher', cls: 'launch-site-marker site-pad', tip: 'launch-site-label site-pad-label', toggle: 'togglePads' },
+        target: { label: '靶標區', note: '', icon: 'zxi-target', cls: 'launch-site-marker site-target', tip: 'launch-site-label site-target-label', toggle: 'toggleTargets' }
     };
     const launchSites = [
         { name: '山西太原衛星發射中心', lat: 38.849086, lon: 111.608497, kind: 'site' },
@@ -3053,7 +3054,7 @@
             iconSize: [24, 24],
             iconAnchor: [12, 12]
         });
-        const marker = L.marker([site.lat, site.lon], { icon, title: `${site.name}（${k.label}）` });
+        const marker = L.marker([site.lat, site.lon], { icon, title: `${site.name}：${k.label}` });
         marker.bindTooltip(site.name, {
             permanent: true,
             direction: 'top',
@@ -3061,7 +3062,7 @@
             className: k.tip
         });
         // 點圖示跳出小視窗：名稱和類別（類別前面放同一個圖示，三類一眼分得出來）
-        marker.bindPopup(`<div class="zone-pop site-pop"><b>${escapeHtml(site.name)}</b><div class="zp-time site-kind site-kind-${site.kind}">${k.label}</div></div>`, { closeButton: false, offset: [0, -8] });
+        marker.bindPopup(`<div class="zone-pop site-pop"><b>${escapeHtml(site.name)}</b><div class="zp-time site-kind site-kind-${site.kind}"><svg class="site-kind-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#${k.icon}"/></svg>${k.label}${k.note ? `（${k.note}）` : ''}</div></div>`, { closeButton: false, offset: [0, -8] });
         (siteLayerGroups[site.kind] || siteLayerGroups.site).addLayer(marker);
     });
     Object.values(siteLayerGroups).forEach(g => g.addTo(map)); // 預設顯示
