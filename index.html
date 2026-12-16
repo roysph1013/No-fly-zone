@@ -124,7 +124,7 @@
         .cross-warn div + div { margin-top: 4px; }
         .cross-warn b { white-space: nowrap; }
         .cross-seg button.on[data-view="mine"] { background: #e53e3e; color: #ffffff; }
-        .cross-seg button.on[data-view="shared"] { background: #2b6cb0; color: #ffffff; }
+        .cross-seg button.on[data-view="shared"] { background: #0891b2; color: #ffffff; }
         .cross-raw-toggle { display: block; width: 100%; margin: -2px 0 10px; padding: 6px 8px; background: none; border: 1px dashed #cbd5e0; border-radius: 8px; color: #2b6cb0; font-size: 13px; font-weight: 600; cursor: pointer; }
         .cross-raw { margin: -4px 0 10px; max-height: 38vh; overflow: auto; }
         .cross-raw-h { font-size: 12px; font-weight: 700; color: #4a5568; margin: 6px 0 2px; }
@@ -1592,7 +1592,7 @@
                     <li>✅ 成功：會列出抓到的座標，請對照原文確認是否正確。</li>
                     <li>⚠️ 線段交叉：點的順序可能有誤。按「繪製禁航區」時會先不畫，先在地圖上用虛線畫出照你貼的座標連起來的樣子，旁邊的小面板可以切換「原始順序」和「重新排列」，地圖跟著換，選好再按「畫出來」；按 ✕ 關掉面板的話先不畫，可以檢查座標，之後在卡片上按「看預覽」再打開。還有交叉時不會分享到共享禁航區。</li>
                     <li>⚠️ 座標可能打錯：多邊形裡如果有某一點離其他點特別遠（常見是度數打錯一位），按「繪製禁航區」時會先不畫，在地圖上用虛線預覽，可能打錯的點用紅底標出來，並告訴你可能的正確值。先改好座標再畫，或確定沒錯就按「畫出來」。</li>
-                    <li>🔍 和共享清單比對：如果共享清單裡同時段有一筆幾乎一樣、只差一兩點的禁航區，會先不畫，跳出比對面板。上面切換「你貼的」（紅）和「共享清單的」（藍），地圖一次只顯示一個；按「對照原文」可以看兩段原文，不一樣的座標會標出來。看完直接按「用你貼的」或「用共享清單的」，選共享清單的就會把卡片換成那筆的原文再畫。</li>
+                    <li>🔍 和共享清單比對：如果共享清單裡同時段有一筆幾乎一樣、只差一兩點的禁航區，會先不畫，跳出比對面板。上面切換「你貼的」（紅）和「共享清單的」（青藍），地圖一次只顯示一個；按「對照原文」可以看兩段原文，不一樣的座標會標出來。看完直接按「用你貼的」或「用共享清單的」，選共享清單的就會把卡片換成那筆的原文再畫。</li>
                     <li>⚠️ 疑似多個禁航區：一段文字含多個區域時會先擋下不畫，避免畫錯（見下一節）。</li>
                     <li>⚠️ 解析失敗：座標不足或格式無法辨識，請檢查原文。</li>
                     <li>解析失敗的原文和原因會自動回報給開發者，用來改善工具；回報時結果下方會出現「📮 已自動回報」。請勿貼上不宜外傳的內容。</li>
@@ -5055,7 +5055,7 @@
     }
 
     let crossPreview = null;
-    const CROSS_COLORS = { bad: '#ff3b30', warn: '#ff9500', good: '#34c759', shared: '#2b6cb0' };
+    const CROSS_COLORS = { bad: '#ff3b30', warn: '#ff9500', good: '#34c759', shared: '#00c2e0' };
     function crossPreviewLayer(points, style, suspectList) {
         const color = CROSS_COLORS[style] || CROSS_COLORS.bad;
         const suspect = new Set((suspectList || []).map(w => w.lat + ',' + w.lon));
@@ -5528,12 +5528,16 @@
         if (coordLines.length) {
             const waitingW = !isRestoringWorkspace && ((result.sharedMismatch && !result.sharedDecided) || !result.crossDecided);
             warningBanner += `<div style="color: #c53030; margin-bottom: 4px;">${coordLines.map(l => `<div>⚠️ ${l}</div>`).join('')}</div>`;
-            if (waitingW && (!result.hasSelfIntersection || result.crossDecided)) warningBanner += `<div style="color: #c53030; font-weight: bold; margin-bottom: 4px;">還沒畫出來，看過預覽確認沒問題再畫。</div><button class="btn-resort" onclick="reopenCrossPanel('${cardId}')">看預覽</button>`;
+            const sharedWaiting = !isRestoringWorkspace && result.sharedMismatch && !result.sharedDecided;
+            if (sharedWaiting) warningBanner += `<div style="color: #c53030; font-weight: bold; margin-bottom: 4px;">還沒畫出來，先選要用你貼的還是共享清單的。</div><button class="btn-resort" onclick="reopenCrossPanel('${cardId}')">比對</button>`;
+            else if (waitingW && (!result.hasSelfIntersection || result.crossDecided)) warningBanner += `<div style="color: #c53030; font-weight: bold; margin-bottom: 4px;">還沒畫出來，看過預覽確認沒問題再畫。</div><button class="btn-resort" onclick="reopenCrossPanel('${cardId}')">看預覽</button>`;
         }
         // 多區域混在一起時線段交叉是必然的，重排也排不對，不顯示重排提示以免誤導
         if (result.hasSelfIntersection && !isMultiArea) {
             const waiting = result.type === 'polygon' && !result.crossDecided && !isRestoringWorkspace;
-            warningBanner += `
+            const sharedFirst = !isRestoringWorkspace && result.sharedMismatch && !result.sharedDecided;
+            if (sharedFirst) warningBanner += `<div style="color: #c53030; font-weight: bold; margin-bottom: 4px;">⚠️ 警告：偵測到點位連接線段交叉！</div>`;
+            else warningBanner += `
                 <div style="color: #c53030; font-weight: bold; margin-bottom: 4px;">
                     ⚠️ 警告：偵測到點位連接線段交叉！${waiting ? '還沒畫出來，看過預覽再決定要不要重新排列。' : '（交叉的禁航區不會分享到共享禁航區）'}
                 </div>
