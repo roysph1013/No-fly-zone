@@ -1556,7 +1556,7 @@
                 <summary>✅ 看懂解析結果</summary>
                 <ul>
                     <li>✅ 成功：會列出抓到的座標，請對照原文確認是否正確。</li>
-                    <li>⚠️ 線段交叉：點的順序可能有誤，可按「🔄 嘗試順序重排」。還有交叉時不會分享到共享禁航區。</li>
+                    <li>⚠️ 線段交叉：點的順序可能有誤。按「繪製禁航區」時會先不畫，跳出視窗問你要「重排後畫出」還是「照原樣畫」；關掉視窗的話先不畫，可以檢查座標，或之後在卡片上按「🔄 嘗試順序重排」或「照原樣畫」。還有交叉時不會分享到共享禁航區。</li>
                     <li>⚠️ 疑似多個禁航區：一段文字含多個區域時會先擋下不畫，避免畫錯（見下一節）。</li>
                     <li>⚠️ 解析失敗：座標不足或格式無法辨識，請檢查原文。</li>
                     <li>解析失敗的原文和原因會自動回報給開發者，用來改善工具；回報時結果下方會出現「📮 已自動回報」。請勿貼上不宜外傳的內容。</li>
@@ -1917,7 +1917,7 @@
         </div>
         <div class="modal-body" id="confirmMessage"></div>
         <div class="modal-footer">
-            <button class="modal-btn-secondary" onclick="closeConfirmDialog(false)">取消</button>
+            <button class="modal-btn-secondary" id="confirmCancelBtn" onclick="closeConfirmDialog('alt')">取消</button>
             <button class="modal-btn-primary" id="confirmOkBtn" onclick="closeConfirmDialog(true)">確定</button>
         </div>
     </div>
@@ -2048,7 +2048,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v62', items: ['修正：偵測到「線段交叉」的禁航區不會再分享出去，等你按「嘗試順序重排」或改好座標、不再交叉後才上傳，避免共享清單出現畫錯的形狀。', '修正：共享禁航區清單裡，時間和端點都一樣、只是連線順序不同的重複禁航區，現在只顯示一筆，留下線段沒有交叉的那筆。'] },
+        { version: 'v62', items: ['改進：按「繪製禁航區」時偵測到線段交叉，會先不畫，跳出視窗問你要「重排後畫出」還是「照原樣畫」，不會先畫出怪形狀。', '修正：偵測到「線段交叉」的禁航區不會再分享出去，等你重排或改好座標、不再交叉後才上傳，避免共享清單出現畫錯的形狀。', '修正：共享禁航區清單裡，時間和端點都一樣、只是連線順序不同的重複禁航區，現在只顯示一筆，留下線段沒有交叉的那筆。'] },
         { version: 'v61', items: ['整體設計統一：全站的圖示換成同一套線條圖示，說明裡「共享禁航區」的地球、各視窗的關閉叉叉、收合箭頭、「⋯ 更多」、地圖上的發射場火箭和飛行路徑結果的打勾打叉，都不再是彩色符號。', '顏色分工更清楚：橘色是主要按鈕和「選中」的項目（日期快選、GARS 標出格子都改成橘色），青色只用在「禁航區｜GARS」切換，紅色只用在刪除、撤銷、清空。', '地圖上禁航區的小視窗不再一直顯示座標格式選項，按「複製座標」才問你要哪種格式（度-分、度分秒、十進位、NOTAM），點一種就複製；上次用的格式會記住。小視窗也不再列出座標，標題旁邊的「幾個端點」也拿掉了，畫面更精簡。自己畫的和共享的禁航區都一樣。', '深色外觀下，地圖右上角的工具列、復原／重做和 GARS 讀數也跟著變深色。', 'GARS 模式地圖左上角的 GARS 碼和下面的座標，在電腦上字變大了，比較好讀。', '地圖小視窗的按鈕加上跟清單一樣的圖示；共享禁航區的「撤銷」在清單和小視窗都是紅色。', '字的大小、圓角和陰影各收斂成幾種固定尺寸，發射場名稱、滑過禁航區的名稱和共享時間標籤用同一種外形；用鍵盤操作時，目前選到的按鈕會有橘色外框。'] },
         { version: 'v60', items: ['新功能：共享禁航區清單每一筆多了文件按鈕，按下去可以看到當初貼進來的航警或 NOTAM 原文，也能一鍵複製。地圖上共享禁航區的小視窗也多了「原文」。', '新增發射場：地圖上多標了「山東煙臺東方航天港」。', '改進：點地圖上的禁航區跳出的小視窗，標題下面多一行管制時間（開始和結束的日期時間），不用另外查。'] },
         { version: 'v59', items: ['新功能：圖層多了「暗色電子地圖」，深底淺字的繁體中文地圖，禁航區和飛行路徑在上面更醒目。', '改進：「飛行路徑」從發射點往反方向多畫一段虛線，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。', '改進：飛行方向的實線末端加上箭頭，一眼看出往哪裡飛。'] },
@@ -4915,8 +4915,30 @@
         if (res.type === 'polygon' && res.points.length >= 3) {
             res.points = sortPolygonPointsClockwise(res.points);
             res.hasSelfIntersection = checkSelfIntersection(res.points);
+            res.crossDecided = true;
             processAllData();
         }
+    }
+    // 交叉的禁航區照使用者給的順序畫（不會分享）
+    function drawCrossAsIs(cardId) {
+        if (!cardParsedResults[cardId]) return;
+        cardParsedResults[cardId].crossDecided = true;
+        processAllData();
+    }
+    // 繪製時偵測到交叉：先不畫，跳出視窗問要不要重排（一次問一張，處理完再問下一張）
+    const crossAskedTexts = new Set();
+    function askCrossResort({ cardId, num }) {
+        const res = cardParsedResults[cardId];
+        if (!res || crossAskedTexts.has(res.rawText)) return;
+        crossAskedTexts.add(res.rawText);
+        openConfirmDialog({
+            title: `禁航區 #${num} 的連線有交叉`,
+            message: `照座標的順序連起來，線段會交叉成怪形狀，通常是點的順序寫錯或有座標打錯。\n\n要自動重排點的順序再畫嗎？也可以照原樣畫，或先關掉這個視窗檢查座標（交叉的禁航區不會分享給其他人）。`,
+            okText: '重排後畫出',
+            cancelText: '照原樣畫',
+            onOk: () => resortAreaPoints(cardId),
+            onCancel: () => drawCrossAsIs(cardId)
+        });
     }
 
     // 粗略偵測：這段文字疑似包含「不只一個」禁航區（例如同時出現多組座標範圍描述，
@@ -5195,11 +5217,13 @@
         let warningBanner = "";
         // 多區域混在一起時線段交叉是必然的，重排也排不對，不顯示重排提示以免誤導
         if (result.hasSelfIntersection && !isMultiArea) {
+            const waiting = result.type === 'polygon' && !result.crossDecided && !isRestoringWorkspace;
             warningBanner = `
                 <div style="color: #c53030; font-weight: bold; margin-bottom: 4px;">
-                    ⚠️ 警告：偵測到點位連接線段交叉！
+                    ⚠️ 警告：偵測到點位連接線段交叉！${waiting ? '還沒畫出來，請選擇要重排還是照原樣畫。' : '（交叉的禁航區不會分享到共享禁航區）'}
                 </div>
                 <button class="btn-resort" onclick="resortAreaPoints('${cardId}')">🔄 嘗試順序重排</button>
+                ${waiting ? `<button class="btn-resort" onclick="drawCrossAsIs('${cardId}')">照原樣畫</button>` : ''}
             `;
         }
 
@@ -5234,6 +5258,7 @@
 
         const cards = document.querySelectorAll('.area-card');
         let featureGroup = L.featureGroup();
+        const crossPending = [];
 
         cards.forEach((card) => {
             const cardId = card.id;
@@ -5260,6 +5285,11 @@
             if (result.type === 'circle' && result.points.length < 1) return;
             if (result.type === 'sector' && result.points.length < 3) return;
             if (result.type === 'line' && result.points.length < 2) return;
+            // 線段交叉：先不畫，等使用者決定要重排還是照原樣畫（還原專案時照舊畫出來）
+            if (result.type === 'polygon' && result.hasSelfIntersection && !result.crossDecided && !isRestoringWorkspace) {
+                crossPending.push({ cardId, num });
+                return;
+            }
 
             const meta = extractMetadata(text);
             const areaData = { cardId, num, text, type: result.type, points: result.points, center: result.center, radiusNM: result.radiusNM, meta, selfCross: result.type === 'polygon' && !!result.hasSelfIntersection };
@@ -5384,8 +5414,9 @@
             }
         });
 
+        if (crossPending.length) askCrossResort(crossPending[0]);
         if (allParsedAreas.length === 0) {
-            alert('沒有解析到任何有效的禁航區座標！請查看各區塊下方的解析狀態提示。');
+            if (!crossPending.length) alert('沒有解析到任何有效的禁航區座標！請查看各區塊下方的解析狀態提示。');
             document.getElementById('output-section').style.display = 'none';
             renderCardCopyButtons();
             return;
@@ -7435,22 +7466,31 @@ ${coords}
 
     // ===================== 網頁內確認視窗 =====================
     let confirmDialogOnOk = null;
+    let confirmDialogOnCancel = null;
 
-    function openConfirmDialog({ title, message, okText = '確定', danger = false, onOk }) {
+    // cancelText／onCancel：第二個按鈕的字和動作（沒給就是單純「取消」）；點外面、叉叉、Esc 只關視窗
+    function openConfirmDialog({ title, message, okText = '確定', danger = false, onOk, cancelText = '取消', onCancel = null }) {
         document.getElementById('confirmTitle').textContent = title;
-        document.getElementById('confirmMessage').textContent = message;
+        const msgEl = document.getElementById('confirmMessage');
+        msgEl.textContent = message;
+        msgEl.style.whiteSpace = 'pre-line';
         const okBtn = document.getElementById('confirmOkBtn');
         okBtn.textContent = okText;
         okBtn.className = danger ? 'modal-btn-danger' : 'modal-btn-primary';
+        document.getElementById('confirmCancelBtn').textContent = cancelText;
         confirmDialogOnOk = onOk;
+        confirmDialogOnCancel = onCancel;
         document.getElementById('confirmModal').hidden = false;
+        okBtn.focus();
     }
 
     function closeConfirmDialog(ok) {
         document.getElementById('confirmModal').hidden = true;
-        const cb = confirmDialogOnOk;
+        const cb = confirmDialogOnOk, alt = confirmDialogOnCancel;
         confirmDialogOnOk = null;
-        if (ok && cb) cb();
+        confirmDialogOnCancel = null;
+        if (ok === true && cb) cb();
+        else if (ok === 'alt' && alt) alt();
     }
 
     // ===================== 提示列（幾秒後自動消失，可附一個按鈕，例如「復原」） =====================
