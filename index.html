@@ -109,22 +109,27 @@
         .modal-btn-primary:hover { background: #2b6cb0; }
         .modal-btn-secondary { background: #edf2f7; color: #2d3748; }
         .modal-btn-secondary:hover { background: #e2e8f0; }
-        /* 交叉時並排比較兩種畫法 */
-        .cross-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-        .cross-opt { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; border-radius: 10px; border: 2px solid #e2e8f0; background: #f7fafc; color: #2d3748; cursor: pointer; text-align: center; font: inherit; }
-        .cross-opt:hover, .cross-opt:focus-visible { border-color: #ff9f0a; }
-        .cross-opt svg { width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; border-radius: 6px; background: #ffffff; }
-        .cross-opt-title { font-weight: 700; font-size: 14px; }
-        .cross-opt-sub { font-size: 12px; color: #718096; line-height: 1.4; }
-        .cross-opt.is-bad .cross-opt-title { color: #c53030; }
-        .cross-opt.is-ok .cross-opt-title { color: #276749; }
-        html[data-ui^="zx"] .cross-opt { background: var(--zx-card); border-color: var(--zx-line-strong); color: var(--zx-ink); }
-        html[data-ui^="zx"] .cross-opt:hover, html[data-ui^="zx"] .cross-opt:focus-visible { border-color: var(--zx-accent); }
-        html[data-ui^="zx"] .cross-opt svg { background: var(--zx-sunken); }
-        html[data-ui^="zx"] .cross-opt-sub { color: var(--zx-ink-3); }
-        html[data-ui^="zx"] .cross-opt.is-bad .cross-opt-title { color: var(--zx-danger); }
-        html[data-ui^="zx"] .cross-opt.is-ok .cross-opt-title { color: var(--zx-ok-ink); }
-        @media (max-width: 360px) { .cross-compare { gap: 6px; } .cross-opt { padding: 6px; } .cross-opt-title { font-size: 13px; } }
+        /* 交叉時：地圖上虛線預覽 + 不擋地圖的小面板 */
+        .cross-panel { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: 380px; max-width: calc(100% - 24px); z-index: 1002; background: #ffffff; color: #2d3748; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: var(--sh-3); padding: 12px 14px; font-size: 14px; line-height: 1.55; cursor: auto; }
+        .cross-panel-head { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+        .cross-panel-head b { color: #c53030; }
+        .cross-panel-x { margin-left: auto; background: none; color: #4a5568; font-size: 16px; padding: 2px 8px; }
+        .cross-panel-text { margin: 6px 0 10px; font-size: 13px; color: #4a5568; }
+        .cross-seg { display: flex; gap: 0; border: 1px solid #cbd5e0; border-radius: 999px; padding: 2px; margin-bottom: 10px; }
+        .cross-seg button { flex: 1; background: none; color: #4a5568; border-radius: 999px; padding: 5px 8px; font-size: 13px; font-weight: 600; }
+        .cross-seg button.on[data-view="asis"] { background: #e53e3e; color: #ffffff; }
+        .cross-seg button.on[data-view="sorted"] { background: #2f9e6e; color: #ffffff; }
+        .cross-panel-actions { display: flex; gap: 8px; }
+        .cross-panel-actions button { flex: 1; }
+        .cross-pt-icon span { display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #ffffff; border: 2px solid; font: 700 12px/1 system-ui, sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+        html[data-ui^="zx"] .cross-panel { background: var(--zx-panel); color: var(--zx-ink); border-color: var(--zx-line-strong); }
+        html[data-ui^="zx"] .cross-panel-head b { color: var(--zx-danger); }
+        html[data-ui^="zx"] .cross-panel-x { color: var(--zx-ink-2); }
+        html[data-ui^="zx"] .cross-panel-text { color: var(--zx-ink-2); }
+        html[data-ui^="zx"] .cross-seg { border-color: var(--zx-line-strong); }
+        html[data-ui^="zx"] .cross-seg button { color: var(--zx-ink-2); }
+        body.shot-mode .cross-panel { display: none; }
+        @media (max-width: 768px) { .cross-panel { top: 10px; bottom: auto; left: 10px; right: 64px; width: auto; max-width: none; transform: none; padding: 10px 12px; } .cross-panel-text { margin: 4px 0 8px; } }
         .guide-quickstart { background: #ebf8ff; border: 1px solid #90cdf4; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
         .guide-quickstart b { color: #1a365d; }
         .guide-quickstart ol { padding-left: 20px; margin: 4px 0; }
@@ -1572,7 +1577,7 @@
                 <summary>✅ 看懂解析結果</summary>
                 <ul>
                     <li>✅ 成功：會列出抓到的座標，請對照原文確認是否正確。</li>
-                    <li>⚠️ 線段交叉：點的順序可能有誤。按「繪製禁航區」時會先不畫，跳出視窗並排兩張小圖：照原樣（會交叉）和重排後的形狀，點一張就照那樣畫；關掉視窗的話先不畫，可以檢查座標，或之後在卡片上按「🔄 嘗試順序重排」或「照原樣畫」。還有交叉時不會分享到共享禁航區。</li>
+                    <li>⚠️ 線段交叉：點的順序可能有誤。按「繪製禁航區」時會先不畫，先在地圖上用虛線畫出照你貼的座標連起來的樣子，旁邊的小面板可以切換看「照原樣」和「重排後」，再按「照原樣畫」或「重排後畫出」；按 ✕ 關掉面板的話先不畫，可以檢查座標，或之後在卡片上按「🔄 嘗試順序重排」或「照原樣畫」。還有交叉時不會分享到共享禁航區。</li>
                     <li>⚠️ 疑似多個禁航區：一段文字含多個區域時會先擋下不畫，避免畫錯（見下一節）。</li>
                     <li>⚠️ 解析失敗：座標不足或格式無法辨識，請檢查原文。</li>
                     <li>解析失敗的原文和原因會自動回報給開發者，用來改善工具；回報時結果下方會出現「📮 已自動回報」。請勿貼上不宜外傳的內容。</li>
@@ -2064,7 +2069,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v62', items: ['改進：按「繪製禁航區」時偵測到線段交叉，會先不畫，跳出視窗並排兩張小圖：照原樣畫（會交叉）和重排後的形狀，點一張就照那樣畫，不會先畫出怪形狀。', '修正：偵測到「線段交叉」的禁航區不會再分享出去，等你重排或改好座標、不再交叉後才上傳，避免共享清單出現畫錯的形狀。', '修正：共享禁航區清單裡，時間和端點都一樣、只是連線順序不同的重複禁航區，現在只顯示一筆，留下線段沒有交叉的那筆。'] },
+        { version: 'v62', items: ['改進：按「繪製禁航區」時偵測到線段交叉，會先不畫，先在地圖上用虛線畫出照座標連起來的真實樣子，旁邊的小面板可以切換看「照原樣」和「重排後」，看完再選要怎麼畫。', '修正：偵測到「線段交叉」的禁航區不會再分享出去，等你重排或改好座標、不再交叉後才上傳，避免共享清單出現畫錯的形狀。', '修正：共享禁航區清單裡，時間和端點都一樣、只是連線順序不同的重複禁航區，現在只顯示一筆，留下線段沒有交叉的那筆。'] },
         { version: 'v61', items: ['整體設計統一：全站的圖示換成同一套線條圖示，說明裡「共享禁航區」的地球、各視窗的關閉叉叉、收合箭頭、「⋯ 更多」、地圖上的發射場火箭和飛行路徑結果的打勾打叉，都不再是彩色符號。', '顏色分工更清楚：橘色是主要按鈕和「選中」的項目（日期快選、GARS 標出格子都改成橘色），青色只用在「禁航區｜GARS」切換，紅色只用在刪除、撤銷、清空。', '地圖上禁航區的小視窗不再一直顯示座標格式選項，按「複製座標」才問你要哪種格式（度-分、度分秒、十進位、NOTAM），點一種就複製；上次用的格式會記住。小視窗也不再列出座標，標題旁邊的「幾個端點」也拿掉了，畫面更精簡。自己畫的和共享的禁航區都一樣。', '深色外觀下，地圖右上角的工具列、復原／重做和 GARS 讀數也跟著變深色。', 'GARS 模式地圖左上角的 GARS 碼和下面的座標，在電腦上字變大了，比較好讀。', '地圖小視窗的按鈕加上跟清單一樣的圖示；共享禁航區的「撤銷」在清單和小視窗都是紅色。', '字的大小、圓角和陰影各收斂成幾種固定尺寸，發射場名稱、滑過禁航區的名稱和共享時間標籤用同一種外形；用鍵盤操作時，目前選到的按鈕會有橘色外框。'] },
         { version: 'v60', items: ['新功能：共享禁航區清單每一筆多了文件按鈕，按下去可以看到當初貼進來的航警或 NOTAM 原文，也能一鍵複製。地圖上共享禁航區的小視窗也多了「原文」。', '新增發射場：地圖上多標了「山東煙臺東方航天港」。', '改進：點地圖上的禁航區跳出的小視窗，標題下面多一行管制時間（開始和結束的日期時間），不用另外查。'] },
         { version: 'v59', items: ['新功能：圖層多了「暗色電子地圖」，深底淺字的繁體中文地圖，禁航區和飛行路徑在上面更醒目。', '改進：「飛行路徑」從發射點往反方向多畫一段虛線，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。', '改進：飛行方向的實線末端加上箭頭，一眼看出往哪裡飛。'] },
@@ -4941,54 +4946,83 @@
         cardParsedResults[cardId].crossDecided = true;
         processAllData();
     }
-    // 繪製時偵測到交叉：先不畫，跳出視窗問要不要重排（一次問一張，處理完再問下一張）
-    const crossAskedTexts = new Set();
+    // 繪製時偵測到交叉：先不正式畫，在地圖上用虛線畫出真實座標連起來的樣子，
+    // 旁邊放一個不擋地圖的小面板，可切換看「照原樣」和「重排後」，看完再選要怎麼畫
+    let crossPreview = null;
+    function crossPreviewLayer(points, bad) {
+        const color = bad ? '#ff3b30' : '#34c759';
+        const g = L.featureGroup();
+        L.polygon(points.map(p => [p.lat, p.lon]), { color, weight: 3, dashArray: '8, 6', fillColor: color, fillOpacity: 0.18, interactive: false }).addTo(g);
+        points.forEach((p, i) => L.marker([p.lat, p.lon], {
+            interactive: false, keyboard: false,
+            icon: L.divIcon({ className: 'cross-pt-icon', html: `<span style="border-color:${color};color:${bad ? '#c53030' : '#1f7a52'}">${i + 1}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] })
+        }).addTo(g));
+        return g;
+    }
+    function showCrossView(view, fit) {
+        if (!crossPreview) return;
+        if (crossPreview.layer) map.removeLayer(crossPreview.layer);
+        const bad = view === 'asis';
+        crossPreview.view = view;
+        crossPreview.layer = crossPreviewLayer(bad ? crossPreview.asIs : crossPreview.sorted, bad).addTo(map);
+        crossPreview.panel.querySelectorAll('[data-view]').forEach(b => {
+            const on = b.dataset.view === view;
+            b.classList.toggle('on', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (fit) {
+            const h = crossPreview.panel.offsetHeight;
+            const b = crossPreview.layer.getBounds();
+            if (isMobileLayout()) map.fitBounds(b, { paddingTopLeft: [30, h + 40], paddingBottomRight: [74, 130] });
+            else map.fitBounds(b, { paddingTopLeft: [60, 60], paddingBottomRight: [60, h + 70] });
+        }
+    }
+    function closeCrossPreview() {
+        if (!crossPreview) return;
+        if (crossPreview.layer) map.removeLayer(crossPreview.layer);
+        crossPreview.panel.remove();
+        crossPreview = null;
+    }
     function askCrossResort({ cardId, num }) {
         const res = cardParsedResults[cardId];
-        if (!res || crossAskedTexts.has(res.rawText)) return;
-        crossAskedTexts.add(res.rawText);
-        const sorted = sortPolygonPointsClockwise(res.points);
-        const compare = document.createElement('div');
-        compare.className = 'cross-compare';
-        const makeOpt = (cls, title, sub, pts, choice) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'cross-opt ' + cls;
-            btn.innerHTML = crossPreviewSvg(pts, cls === 'is-bad')
-                + `<span class="cross-opt-title">${title}</span><span class="cross-opt-sub">${sub}</span>`;
-            btn.onclick = () => closeConfirmDialog(choice);
-            return btn;
-        };
-        compare.appendChild(makeOpt('is-bad', '照原樣畫', '照座標順序連線（會交叉）', res.points, 'alt'));
-        compare.appendChild(makeOpt('is-ok', '重排後畫出', '自動重排點的順序', sorted, true));
-        openConfirmDialog({
-            title: `禁航區 #${num} 的連線有交叉`,
-            message: `照座標的順序連起來線段會交叉，通常是點的順序寫錯或有座標打錯。點一張圖選要怎麼畫，或先關掉視窗檢查座標（交叉的禁航區不會分享給其他人）。`,
-            okText: '重排後畫出',
-            cancelText: '照原樣畫',
-            onOk: () => resortAreaPoints(cardId),
-            onCancel: () => drawCrossAsIs(cardId),
-            extra: compare
+        if (!res || res.type !== 'polygon') return;
+        closeCrossPreview();
+        const panel = document.createElement('div');
+        panel.className = 'cross-panel';
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-label', `禁航區 #${num} 的連線有交叉`);
+        panel.innerHTML = `
+            <div class="cross-panel-head"><b>禁航區 #${num} 的連線有交叉</b><button type="button" class="cross-panel-x" data-act="close" aria-label="關閉">✕</button></div>
+            <div class="cross-panel-text">地圖上的虛線是照你貼的座標連起來的樣子，還沒正式畫，也不會分享。可以切換看重排後的樣子，再選要怎麼畫。</div>
+            <div class="cross-seg" role="group" aria-label="地圖上預覽">
+                <button type="button" data-view="asis">看照原樣</button>
+                <button type="button" data-view="sorted">看重排後</button>
+            </div>
+            <div class="cross-panel-actions">
+                <button type="button" class="modal-btn-secondary" data-act="asis">照原樣畫</button>
+                <button type="button" class="modal-btn-primary" data-act="sorted">重排後畫出</button>
+            </div>`;
+        map.getContainer().appendChild(panel);
+        L.DomEvent.disableClickPropagation(panel);
+        L.DomEvent.disableScrollPropagation(panel);
+        crossPreview = { cardId, panel, layer: null, view: 'asis', asIs: res.points.slice(), sorted: sortPolygonPointsClockwise(res.points) };
+        panel.addEventListener('click', e => {
+            const v = e.target.closest('[data-view]');
+            if (v) { showCrossView(v.dataset.view, false); return; }
+            const a = e.target.closest('[data-act]');
+            if (!a) return;
+            const act = a.dataset.act;
+            closeCrossPreview();
+            if (act === 'asis') drawCrossAsIs(cardId);
+            else if (act === 'sorted') resortAreaPoints(cardId);
         });
+        // 滑鼠移到按鈕上，地圖就換成那個樣子
+        panel.querySelector('[data-act="asis"]').addEventListener('mouseenter', () => showCrossView('asis', false));
+        panel.querySelector('[data-act="sorted"]').addEventListener('mouseenter', () => showCrossView('sorted', false));
+        if (isMobileLayout()) toggleMobileSheet(false);
+        showCrossView('asis', true);
     }
-    // 交叉比較用的小圖：把點投影到 160×120 的框裡，標上點的順序
-    function crossPreviewSvg(points, bad) {
-        const W = 160, H = 120, PAD = 16;
-        const midLat = points.reduce((a, p) => a + p.lat, 0) / points.length;
-        const k = Math.cos(midLat * Math.PI / 180) || 1;
-        const xy = points.map(p => ({ x: p.lon * k, y: -p.lat }));
-        const xs = xy.map(q => q.x), ys = xy.map(q => q.y);
-        const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-        const scale = Math.min((W - PAD * 2) / ((maxX - minX) || 1e-9), (H - PAD * 2) / ((maxY - minY) || 1e-9));
-        const ox = (W - (maxX - minX) * scale) / 2, oy = (H - (maxY - minY) * scale) / 2;
-        const pts = xy.map(q => [ox + (q.x - minX) * scale, oy + (q.y - minY) * scale]);
-        const color = bad ? '#e53e3e' : '#2f9e6e';
-        const poly = pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
-        const dots = pts.map((q, i) => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="7" fill="#ffffff" stroke="${color}" stroke-width="1.5"/>`
-            + `<text x="${q[0].toFixed(1)}" y="${(q[1] + 3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="${color}">${i + 1}</text>`).join('');
-        return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${bad ? '照原樣畫的形狀' : '重排後的形狀'}">`
-            + `<polygon points="${poly}" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>${dots}</svg>`;
-    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && crossPreview) closeCrossPreview(); });
 
     // 粗略偵測：這段文字疑似包含「不只一個」禁航區（例如同時出現多組座標範圍描述，
     // 或有多個獨立的時間區段）。目前架構是「一張卡片只能畫一個形狀」，硬解析下去
@@ -5287,6 +5321,7 @@
     }
 
     function processAllData() {
+        closeCrossPreview();
         scheduleWorkspaceSave();
         // 繪製前先檢查有沒有「一段文字含多個時間段禁航區」的卡片，有的話詢問是否自動拆分
         // （還原專案時不詢問；使用者這次拒絕過的同一段文字也不再重複詢問）
@@ -5471,7 +5506,7 @@
             return;
         }
 
-        map.fitBounds(featureGroup.getBounds(), { padding: [50, 50] });
+        if (!crossPending.length) map.fitBounds(featureGroup.getBounds(), { padding: [50, 50] });
 
         setTimeout(() => {
             map.invalidateSize();
@@ -5505,6 +5540,7 @@
     }
 
     function doClearAllData() {
+        closeCrossPreview();
         deselectCurrentLabel();
         Object.keys(areaMapObjects).forEach(cardId => removeAreaFromMap(cardId));
         areaMapObjects = {};
