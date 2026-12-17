@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v65 / v66 飛行路徑比對</title>
+<link rel="stylesheet" href="../vendor/leaflet-1.9.4/leaflet.css">
+<style>html,body{margin:0;height:100%;font-family:sans-serif}#map{position:absolute;top:34px;bottom:0;left:0;right:0}
+#bar{height:34px;line-height:34px;padding:0 10px;font-size:15px;background:#111;color:#fff}</style></head>
+<body><div id="bar"></div><div id="map"></div>
+<script src="../vendor/leaflet-1.9.4/leaflet.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode') || 'both', z = Number(q.get('z') || 5);
+const lat = Number(q.get('lat') || 4), lon = Number(q.get('lon') || 123.5);
+const map = L.map('map', { zoomControl: false, attributionControl: false }).setView([lat, lon], z);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18 }).addTo(map);
+// 和 index.html v66 一樣的類別
+const FlightPolyline = L.Polyline.extend({
+  _projectLatlngs: function (latlngs, result, projectedBounds) {
+    if (latlngs.length && latlngs[0] instanceof L.LatLng) {
+      const origin = this._map.getPixelOrigin();
+      const ring = latlngs.map(ll => this._map.project(ll)._subtract(origin));
+      ring.forEach(pt => projectedBounds.extend(pt));
+      result.push(ring);
+    } else for (const part of latlngs) this._projectLatlngs(part, result, projectedBounds);
+  }
+});
+// 大圓，每 10 公里一點（和 Zone X 的畫法一樣）
+const R = 6371, rad = Math.PI / 180;
+const v = (a, b) => [Math.cos(a*rad)*Math.cos(b*rad), Math.cos(a*rad)*Math.sin(b*rad), Math.sin(a*rad)];
+const A = v(13.2, 117.6), B0 = v(-3.6, 129.6);
+const dot = (p, q) => p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+let d = B0.map((x, i) => x - dot(A, B0) * A[i]); const n = Math.hypot(...d); d = d.map(x => x / n);
+const pts = [];
+for (let k = 0; k <= 2100; k += 10) { const t = k / R; const p = A.map((x, i) => x*Math.cos(t) + d[i]*Math.sin(t));
+  pts.push([Math.asin(p[2]) / rad, Math.atan2(p[1], p[0]) / rad]); }
+// 一個路徑剛好擦過角落的禁航區，看穿過的位置有沒有變
+const zone = [[6.6, 121.55], [6.6, 122.4], [5.7, 122.4], [5.7, 121.55]];
+L.polygon(zone, { color: '#ff8c00', weight: 2, fillOpacity: 0.25 }).addTo(map);
+const oldStyle = { color: '#ffe100', weight: 3, opacity: 0.9, smoothFactor: 0 };
+if (mode === 'old') L.polyline(pts, oldStyle).addTo(map);
+if (mode === 'new') new FlightPolyline(pts, oldStyle).addTo(map);
+if (mode === 'both') {
+  L.polyline(pts, { color: '#ff2d2d', weight: 5, opacity: 1, smoothFactor: 0 }).addTo(map);
+  new FlightPolyline(pts, { color: '#ffe100', weight: 2, opacity: 1, smoothFactor: 0 }).addTo(map);
+}
+document.getElementById('bar').textContent = { old: '修正前 v65', new: '修正後 v66', both: '疊圖：紅＝v65、黃＝v66' }[mode] + '（縮放 ' + z + '）';
+</script></body></html>
