@@ -2110,10 +2110,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v65';
+    const APP_VERSION = 'v66';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v66', items: ['修正：地圖拉遠時，黃色飛行路徑（實線和反方向虛線）不會再一格一格像鋸齒，任何縮放都是平順的弧線。線的位置和弧度跟之前完全一樣，穿過哪些禁航區也不變，只是畫得比較細緻。'] },
         { version: 'v65', items: ['修正：NOTAM 的 D) 項寫了實際管制的時段時（例如「D)1300-1518 ON 17, 0220-0438 ON 18」或每天同一段的「D)1000/1300」），時間不會再寫成 B)～C) 一整段，會照原文分段換算成臺灣時間，例如「12月17日2100時至2318時、12月18日1020時至1238時」或「12月26日至12月31日，每日1800時至2100時」。簡報文字、小視窗和共享清單都照這個寫。', '改進：共享地圖上分段管制的禁航區，只有在管制時段內才是紅色（進行中），兩段之間顯示紫色（等下一段）；時間標籤一段一行。之前上傳、還沒分段的 NOTAM 也會從原文自動重算。'] },
         { version: 'v64', items: ['改進：圖層選單把航天發射場、火箭軍發射陣地、靶標區三個開關，和「顯示名稱」一起放在「發射場與靶標」小標題下，一看就知道是哪些地點的名稱。', '改進：地圖拉很遠時，發射場、發射陣地、靶標區的名稱會自動收起只留圖示，放大就出現；點圖示一樣看得到名稱。', '改進：圖層選單裡底圖、地名標籤和下面的開關字一樣大。'] },
         { version: 'v63', items: ['新增：地圖上多標了 6 個火箭軍發射陣地（內蒙古吉蘭泰、青海大柴旦、青海都蘭、新疆庫爾勒、陝西神木、新疆且末，紫色方形底的火箭圖示）和 2 個靶標區（新疆若羌東北、新疆若羌西南，紅色靶標圖示），和發射衛星的航天發射場分開。', '改進：航天發射場（太原、酒泉、西昌、海南、煙臺東方航天港）的圖示改成衛星，和火箭軍發射陣地的火箭圖示分得清楚。', '改進：圖層選單把航天發射場、火箭軍發射陣地、靶標區分成三個開關。點圖示會跳出小視窗寫名稱和類別。', '新增：圖層選單多一個「顯示地點名稱」開關，關掉後發射場、發射陣地、靶標區的文字標籤會收起來，只留圖示。', '改進：畫飛行路徑時，靠近火箭軍發射陣地的禁航區也會優先猜成發射區。'] },
@@ -5085,18 +5086,34 @@
         });
     }
 
+    // 飛行路徑專用的線：Leaflet 預設會把每個點對齊到整數像素。弧線每 10 公里一個點，
+    // 地圖拉遠時相鄰兩點在螢幕上只差 1～2 像素，對齊後斜線就變成一格一格的鋸齒。
+    // 這裡改成不對齊、保留小數像素，每個點都還在原本的大圓上，只是畫得平順，弧度和穿過禁航區的位置都不變。
+    const FlightPolyline = L.Polyline.extend({
+        _projectLatlngs: function (latlngs, result, projectedBounds) {
+            if (latlngs.length && latlngs[0] instanceof L.LatLng) {
+                const origin = this._map.getPixelOrigin();
+                const ring = latlngs.map(ll => this._map.project(ll)._subtract(origin));
+                ring.forEach(pt => projectedBounds.extend(pt));
+                result.push(ring);
+            } else {
+                for (const part of latlngs) this._projectLatlngs(part, result, projectedBounds);
+            }
+        }
+    });
+
     function drawFlightPathLayer(line, launch, res, backLine) {
         removeFlightPathLayer();
         const linePoints = line.map(p => [p.lat, p.lon]);
         // smoothFactor 0：不讓 Leaflet 簡化頂點，弧線才不會出現小折角
-        const visibleLine = L.polyline(linePoints, { color: '#ffe100', weight: 3, opacity: 0.9, dashArray: null, smoothFactor: 0 });
+        const visibleLine = new FlightPolyline(linePoints, { color: '#ffe100', weight: 3, opacity: 0.9, dashArray: null, smoothFactor: 0 });
         // 線只有 3px，手機上手指很難剛好點中；疊一條看不見的粗線當點擊範圍
         const hitLine = L.polyline(linePoints, { color: '#000000', weight: 24, opacity: 0 });
         const layers = [visibleLine, hitLine];
         if (backLine && backLine.length > 1) {
             // 發射點往反方向的虛線：火箭也可能是從後方陸地上的發射場打出來的
             const backPoints = backLine.map(p => [p.lat, p.lon]);
-            layers.push(L.polyline(backPoints, { color: '#ffe100', weight: 2.5, opacity: 0.85, dashArray: '8 8', smoothFactor: 0 }));
+            layers.push(new FlightPolyline(backPoints, { color: '#ffe100', weight: 2.5, opacity: 0.85, dashArray: '8 8', smoothFactor: 0 }));
             layers.push(L.polyline(backPoints, { color: '#000000', weight: 24, opacity: 0 }));
         }
         if (launch) {
