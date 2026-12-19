@@ -393,7 +393,8 @@
         .launch-site-marker svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
         /* 發射陣地：方底；靶標區：紅色圓底靶心（和圓底的航天發射場分開） */
         .launch-site-marker.site-pad { border-radius: 6px; border-color: #805ad5; color: #553c9a; }
-        #map.hide-site-names .leaflet-tooltip.launch-site-label { display: none; }
+        /* 收起名稱用 visibility 而不是 display:none：Leaflet 縮放時會量標籤寬高來置中，display:none 量到 0，再出現時標籤就會偏到圖示右邊 */
+        #map.hide-site-names .leaflet-tooltip.launch-site-label { visibility: hidden; }
         .leaflet-tooltip.launch-site-label.site-pad-label { border-color: #805ad5; color: #553c9a; }
         .leaflet-tooltip.launch-site-label.site-pad-label::before { border-top-color: #805ad5; }
         .launch-site-marker.site-target { border-color: #e53e3e; color: #c53030; }
@@ -1813,7 +1814,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v64；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v68；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -2128,10 +2129,11 @@
 <script>
     // 版本號：每次更新網頁都要遞增（v1 → v2 → …），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v67';
+    const APP_VERSION = 'v68';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v68', items: ['修正：地圖從很遠的地方放大時，發射場、發射陣地、靶標區的名稱不會再偏到圖示右邊或蓋住圖示，任何縮放都貼在自己的圖示正上方。關掉「顯示名稱」再打開也一樣。'] },
         { version: 'v67', items: ['修正：中文航警寫了好幾天、日期不連續時（例如「12月22日和24日每天0800時至1700時」「12月22日、24日」「12月22、24日」），不會再只讀到第一天，會寫成「12月22日0800時至1700時、12月24日0800時至1700時」，每一天都畫進共享地圖。「12月22日至24日每天…」這種結束日沒寫月份的也會讀成每日管制。', '修正：NOTAM 的 D) 項寫成「0000-0900 ON 22 AND 24」（時段在前、後面接好幾天）時，不會再漏掉後面的日子。', '新增：防呆提醒。原文提到的日期如果沒有都讀進時間，按「繪製禁航區」後會跳出「⚠️ 時間可能沒讀完整」視窗，說是哪一張、漏了哪一天，這筆先不分享到共享禁航區；照原文把日期改成一天一段，再按一次「繪製禁航區」，不再跳出視窗就會自動分享。'] },
         { version: 'v66', items: ['修正：地圖拉遠時，黃色飛行路徑（實線和反方向虛線）不會再一格一格像鋸齒，任何縮放都是平順的弧線。線的位置和弧度跟之前完全一樣，穿過哪些禁航區也不變，只是畫得比較細緻。'] },
         { version: 'v65', items: ['修正：NOTAM 的 D) 項寫了實際管制的時段時（例如「D)1300-1518 ON 17, 0220-0438 ON 18」或每天同一段的「D)1000/1300」），時間不會再寫成 B)～C) 一整段，會照原文分段換算成臺灣時間，例如「12月17日2100時至2318時、12月18日1020時至1238時」或「12月26日至12月31日，每日1800時至2100時」。簡報文字、小視窗和共享清單都照這個寫。', '改進：共享地圖上分段管制的禁航區，只有在管制時段內才是紅色（進行中），兩段之間顯示紫色（等下一段）；時間標籤一段一行。之前上傳、還沒分段的 NOTAM 也會從原文自動重算。'] },
@@ -3109,7 +3111,13 @@
     function updateSiteNamesByZoom() {
         const box = document.getElementById('toggleSiteNames');
         const off = (box && !box.checked) || map.getZoom() < SITE_NAMES_MIN_ZOOM;
-        document.getElementById('map').classList.toggle('hide-site-names', off);
+        const mapEl = document.getElementById('map');
+        const wasOff = mapEl.classList.contains('hide-site-names');
+        mapEl.classList.toggle('hide-site-names', off);
+        // 名稱重新出現時，依目前縮放重新量一次、把標籤擺回圖示正上方
+        if (wasOff && !off) {
+            Object.values(siteLayerGroups).forEach(g => g.eachLayer(m => { const t = m.getTooltip && m.getTooltip(); if (t && t.isOpen()) t.update(); }));
+        }
     }
     map.on('zoomend', updateSiteNamesByZoom);
     updateSiteNamesByZoom();
