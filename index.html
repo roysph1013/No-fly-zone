@@ -480,7 +480,8 @@
         .meta-edit label { font-size: 11px; color: #4a5568; display: flex; flex-direction: column; gap: 2px; }
         .meta-edit input { min-width: 0; width: 100%; font-size: 12px; padding: 5px 6px; border: 1px solid #cbd5e0; border-radius: 4px; font-family: "Microsoft JhengHei", monospace; }
         .meta-edit input:focus { outline: none; border-color: #3182ce; box-shadow: 0 0 0 1px #3182ce; }
-        .zx-card-timewarn { margin-top: 8px; font-size: 12px; line-height: 1.6; color: #7b341e; background: #fffaf0; border: 1px solid #fbd38d; border-radius: 8px; padding: 8px 10px; }
+        .time-warn-list { margin: 0; padding-left: 18px; line-height: 1.7; }
+        .time-warn-list li { margin-bottom: 8px; }
 
         .formatted-text-single { background: #f7fafc; border: 1px solid #e2e8f0; padding: 8px; border-radius: 4px; white-space: pre-wrap; font-family: "Microsoft JhengHei", monospace; color: #1a202c; line-height: 1.5; font-size: 12px; max-height: 200px; overflow-y: auto; }
 
@@ -805,7 +806,6 @@
 
         html[data-ui^="zx"] .parse-status.ok { background: var(--zx-ok-bg); border-color: var(--zx-ok-line); color: var(--zx-ok-ink); }
         html[data-ui^="zx"] .parse-status.warn { background: var(--zx-warn-bg); border-color: var(--zx-warn-line); color: var(--zx-warn-ink); }
-        html[data-ui^="zx"] .zx-card-timewarn { background: var(--zx-warn-bg); border-color: var(--zx-warn-line); color: var(--zx-warn-ink); }
         html[data-ui^="zx"] .parse-status.fail { background: var(--zx-bad-bg); border-color: var(--zx-bad-line); color: var(--zx-bad-ink); }
         html[data-ui^="zx"] .parse-status .coord-preview { color: var(--zx-ink-2); }
         html[data-ui^="zx"] .report-note { color: var(--zx-ink-3); }
@@ -1669,7 +1669,7 @@
                     <li>顯示「XX」代表原文中找不到，貼到簡報後請自行補上。用途（例如實彈射擊）抓不到時，會改用原文最後「(初判：…)」裡寫的內容。</li>
                     <li>NOTAM 的 B)／C) 時間會自動換算成臺灣時間（+8 小時）。原文有 D) 項寫實際管制時段時，會照 D) 分段寫，例如「D)1300-1518 ON 17, 0220-0438 ON 18」寫成「12月17日2100時至2318時、12月18日1020時至1238時」，每天同一段（例如「D)1000/1300」「DAILY 0100-0300」）寫成「12月26日至12月31日，每日1800時至2100時」。D) 寫星期幾或日出日落這類看不懂的寫法時，照 B)～C) 整段寫，請自己對照原文。</li>
                     <li>中文航警寫了好幾天、日期不連續時（例如「12月22日和24日每天0800時至1700時」「12月22日、24日」），會一天一段寫成「12月22日0800時至1700時、12月24日0800時至1700時」；連續的幾天（例如「12月22日至24日每天…」）寫成「12月22日至12月24日，每日0800時至1700時」。</li>
-                    <li>⚠️ 時間可能沒讀完整：原文提到的日期如果沒有都讀進簡報文字的時間，卡片上「複製簡報文字」上方會提醒漏了哪一天，這筆先不分享到共享禁航區。請對照原文，把日期改成一天一段（例如「12月22日0800時至1700時、12月24日0800時至1700時」），再按「繪製禁航區」，提醒消失就會自動分享。</li>
+                    <li>⚠️ 時間可能沒讀完整：原文提到的日期如果沒有都讀進簡報文字的時間，按「繪製禁航區」後會跳出視窗，說是哪一張卡片、漏了哪一天，這筆先不分享到共享禁航區。請對照原文，把日期改成一天一段（例如「12月22日0800時至1700時、12月24日0800時至1700時」），再按一次「繪製禁航區」，不再跳出視窗就會自動分享。</li>
                 </ul>
             </details>
 
@@ -1849,6 +1849,20 @@
         <div class="modal-footer">
             <button class="modal-btn-secondary" onclick="closeModal('whatsNewModal'); openModal('guideModal')">查看使用說明</button>
             <button class="modal-btn-primary" onclick="closeModal('whatsNewModal')">知道了</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== 時間可能沒讀完整（原文提到的日期沒有都讀進時間） ===================== -->
+<div id="timeWarnModal" class="modal-overlay" hidden onclick="if (event.target === this) closeModal('timeWarnModal')">
+    <div class="modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="timeWarnTitle">
+        <div class="modal-header">
+            <h3 id="timeWarnTitle">⚠️ 時間可能沒讀完整</h3>
+            <button class="modal-close" onclick="closeModal('timeWarnModal')" aria-label="關閉">✕</button>
+        </div>
+        <div class="modal-body" id="timeWarnBody"></div>
+        <div class="modal-footer">
+            <button class="modal-btn-primary" onclick="closeModal('timeWarnModal')">知道了</button>
         </div>
     </div>
 </div>
@@ -2118,7 +2132,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v67', items: ['修正：中文航警寫了好幾天、日期不連續時（例如「12月22日和24日每天0800時至1700時」「12月22日、24日」「12月22、24日」），不會再只讀到第一天，會寫成「12月22日0800時至1700時、12月24日0800時至1700時」，每一天都畫進共享地圖。「12月22日至24日每天…」這種結束日沒寫月份的也會讀成每日管制。', '修正：NOTAM 的 D) 項寫成「0000-0900 ON 22 AND 24」（時段在前、後面接好幾天）時，不會再漏掉後面的日子。', '新增：防呆提醒。原文提到的日期如果沒有都讀進時間，卡片上會出現「⚠️ 時間可能沒讀完整」並說漏了哪一天，這筆先不分享到共享禁航區；照原文把日期改成一天一段，再按「繪製禁航區」，提醒消失就會自動分享。'] },
+        { version: 'v67', items: ['修正：中文航警寫了好幾天、日期不連續時（例如「12月22日和24日每天0800時至1700時」「12月22日、24日」「12月22、24日」），不會再只讀到第一天，會寫成「12月22日0800時至1700時、12月24日0800時至1700時」，每一天都畫進共享地圖。「12月22日至24日每天…」這種結束日沒寫月份的也會讀成每日管制。', '修正：NOTAM 的 D) 項寫成「0000-0900 ON 22 AND 24」（時段在前、後面接好幾天）時，不會再漏掉後面的日子。', '新增：防呆提醒。原文提到的日期如果沒有都讀進時間，按「繪製禁航區」後會跳出「⚠️ 時間可能沒讀完整」視窗，說是哪一張、漏了哪一天，這筆先不分享到共享禁航區；照原文把日期改成一天一段，再按一次「繪製禁航區」，不再跳出視窗就會自動分享。'] },
         { version: 'v66', items: ['修正：地圖拉遠時，黃色飛行路徑（實線和反方向虛線）不會再一格一格像鋸齒，任何縮放都是平順的弧線。線的位置和弧度跟之前完全一樣，穿過哪些禁航區也不變，只是畫得比較細緻。'] },
         { version: 'v65', items: ['修正：NOTAM 的 D) 項寫了實際管制的時段時（例如「D)1300-1518 ON 17, 0220-0438 ON 18」或每天同一段的「D)1000/1300」），時間不會再寫成 B)～C) 一整段，會照原文分段換算成臺灣時間，例如「12月17日2100時至2318時、12月18日1020時至1238時」或「12月26日至12月31日，每日1800時至2100時」。簡報文字、小視窗和共享清單都照這個寫。', '改進：共享地圖上分段管制的禁航區，只有在管制時段內才是紅色（進行中），兩段之間顯示紫色（等下一段）；時間標籤一段一行。之前上傳、還沒分段的 NOTAM 也會從原文自動重算。'] },
         { version: 'v64', items: ['改進：圖層選單把航天發射場、火箭軍發射陣地、靶標區三個開關，和「顯示名稱」一起放在「發射場與靶標」小標題下，一看就知道是哪些地點的名稱。', '改進：地圖拉很遠時，發射場、發射陣地、靶標區的名稱會自動收起只留圖示，放大就出現；點圖示一樣看得到名稱。', '改進：圖層選單裡底圖、地名標籤和下面的開關字一樣大。'] },
@@ -6068,6 +6082,18 @@
         renderAreaOutputs();
         document.getElementById('output-section').style.display = 'block';
         if (appMode === 'gars') garsRenderZoneList();
+        if (!isRestoringWorkspace) showTimeWarnModal();
+    }
+
+    // 原文提到的日期沒有都讀進時間（例如「22日和24日」只讀到 22 日）：按「繪製禁航區」後跳出視窗，說是哪一張、漏了哪天
+    function showTimeWarnModal() {
+        const list = allParsedAreas.filter(a => a.timeMissing && a.timeMissing.length);
+        if (!list.length) return;
+        const items = list.map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：原文還提到 ${a.timeMissing.map(escapeHtml).join('、')}，但時間只讀到「${escapeHtml(a.meta.timeRange)}」。</li>`).join('');
+        document.getElementById('timeWarnBody').innerHTML = `<ul class="time-warn-list">${items}</ul>
+            <p>${list.length > 1 ? '這幾筆' : '這筆'}先不分享到共享禁航區，複製簡報文字前也請對照原文。</p>
+            <p>要修正的話，把原文的日期改成一天一段，例如「12月22日0800時至1700時、12月24日0800時至1700時」，再按一次「繪製禁航區」。不再跳出這個視窗，就會自動分享。</p>`;
+        openModal('timeWarnModal');
     }
 
     function clearAllData() {
@@ -6124,14 +6150,11 @@
 
     // Beta：每張解析成功的卡片，在解析結果下方放一顆「複製簡報文字」（經典版用 CSS 隱藏）
     function renderCardCopyButtons() {
-        document.querySelectorAll('.zx-card-copy, .zx-card-timewarn').forEach(el => el.remove());
+        document.querySelectorAll('.zx-card-copy').forEach(el => el.remove());
         allParsedAreas.forEach(area => {
             const status = document.getElementById(`status-${area.cardId}`);
             if (!status) return;
             status.insertAdjacentHTML('afterend', `<button class="zx-card-copy" onclick="copyCardPptText('${area.cardId}')">📋 複製簡報文字</button>`);
-            // 原文提到的日期沒有都讀進時間：提醒漏了哪天、這筆先不分享
-            const miss = area.timeMissing || [];
-            if (miss.length) status.insertAdjacentHTML('afterend', `<div class="zx-card-timewarn" role="alert">⚠️ 時間可能沒讀完整：原文還提到 ${miss.map(escapeHtml).join('、')}，簡報文字的時間「${escapeHtml(area.meta.timeRange)}」沒有包含，這筆先不分享到共享禁航區。請對照原文，把日期改成一天一段（例如「12月22日0800時至1700時、12月24日0800時至1700時」），再按「繪製禁航區」。</div>`);
         });
     }
 
@@ -6994,7 +7017,7 @@ ${coords}
 
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
-            const topModal = ['guideModal', 'whatsNewModal', 'installModal', 'themeModal'].find(id => !document.getElementById(id).hidden);
+            const topModal = ['timeWarnModal', 'guideModal', 'whatsNewModal', 'installModal', 'themeModal'].find(id => !document.getElementById(id).hidden);
             if (topModal) closeModal(topModal);
             else if (!document.getElementById('welcomeModal').hidden) dismissWelcome();
             if (document.body.classList.contains('shot-mode')) exitScreenshotMode();
