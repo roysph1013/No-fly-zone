@@ -480,8 +480,7 @@
         .meta-edit label { font-size: 11px; color: #4a5568; display: flex; flex-direction: column; gap: 2px; }
         .meta-edit input { min-width: 0; width: 100%; font-size: 12px; padding: 5px 6px; border: 1px solid #cbd5e0; border-radius: 4px; font-family: "Microsoft JhengHei", monospace; }
         .meta-edit input:focus { outline: none; border-color: #3182ce; box-shadow: 0 0 0 1px #3182ce; }
-        .meta-edit .time-warn { font-size: 12px; line-height: 1.5; color: #7b341e; background: #fffaf0; border: 1px solid #fbd38d; border-radius: 4px; padding: 6px 8px; }
-        .meta-edit .time-warn[hidden] { display: none; }
+        .zx-card-timewarn { margin-top: 8px; font-size: 12px; line-height: 1.6; color: #7b341e; background: #fffaf0; border: 1px solid #fbd38d; border-radius: 8px; padding: 8px 10px; }
 
         .formatted-text-single { background: #f7fafc; border: 1px solid #e2e8f0; padding: 8px; border-radius: 4px; white-space: pre-wrap; font-family: "Microsoft JhengHei", monospace; color: #1a202c; line-height: 1.5; font-size: 12px; max-height: 200px; overflow-y: auto; }
 
@@ -1669,7 +1668,7 @@
                     <li>顯示「XX」代表原文中找不到，貼到簡報後請自行補上。用途（例如實彈射擊）抓不到時，會改用原文最後「(初判：…)」裡寫的內容。</li>
                     <li>NOTAM 的 B)／C) 時間會自動換算成臺灣時間（+8 小時）。原文有 D) 項寫實際管制時段時，會照 D) 分段寫，例如「D)1300-1518 ON 17, 0220-0438 ON 18」寫成「12月17日2100時至2318時、12月18日1020時至1238時」，每天同一段（例如「D)1000/1300」「DAILY 0100-0300」）寫成「12月26日至12月31日，每日1800時至2100時」。D) 寫星期幾或日出日落這類看不懂的寫法時，照 B)～C) 整段寫，請自己對照原文。</li>
                     <li>中文航警寫了好幾天、日期不連續時（例如「12月22日和24日每天0800時至1700時」「12月22日、24日」），會一天一段寫成「12月22日0800時至1700時、12月24日0800時至1700時」；連續的幾天（例如「12月22日至24日每天…」）寫成「12月22日至12月24日，每日0800時至1700時」。</li>
-                    <li>⚠️ 時間可能沒讀完整：原文提到的日期如果沒有都讀進「時間」欄，會在「時間」欄下面提醒漏了哪一天，這筆先不分享到共享禁航區。照原文把時間改好（不連續的日子用「、」接起每一段），離開輸入框後提醒消失，就會自動分享。</li>
+                    <li>⚠️ 時間可能沒讀完整：原文提到的日期如果沒有都讀進簡報文字的時間，卡片上「複製簡報文字」上方會提醒漏了哪一天，這筆先不分享到共享禁航區。請對照原文，把日期改成一天一段（例如「12月22日0800時至1700時、12月24日0800時至1700時」），再按「繪製禁航區」，提醒消失就會自動分享。</li>
                 </ul>
             </details>
 
@@ -1698,7 +1697,7 @@
                     <li><b>撤銷：</b>航警發布後又臨時取消時，按那筆右上角紅色的「撤銷」，會跳出視窗請你選原因：「官方已公佈撤銷禁航區」「此禁航區資訊有誤」或「其他」（選「其他」要自己寫原因），選好後按「撤銷」，它就不會再畫在所有使用者的共享地圖上；清單裡會留在最後面、變淡，標「已撤銷」並寫出撤銷原因。按錯了可以按提示列的「復原」，或之後按那筆的「恢復」。撤銷會影響所有人，請確認真的取消了再按。地圖上的小視窗也有「撤銷」。</li>
                     <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出跟你自己的禁航區一樣的小視窗：標題下面寫著管制時間，可以按「複製座標」再選格式（度-分、度分秒、十進位、NOTAM），下面一排可以按「隱藏」把它隱藏（跳出的提示可以按「取消隱藏」），或按「原文」「加到專案」「撤銷」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑；勾選「顯示時間」會在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」，分段管制的一段一行（例如「12/17 2100–2318」「12/18 1020–1238」，超過 3 段只列前 2 段和共幾段）。「顯示時間」預設打開、「顯示邊長／半徑」預設關閉，可以自己勾選，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
-                    <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆；端點一樣只是連線順序不同的，清單和地圖也只顯示一筆（留下線段沒有交叉的那筆）。偵測到「線段交叉」的禁航區不會分享，按「重新排列」或改好座標、不再交叉後才會上傳；出現「⚠️ 時間可能沒讀完整」的也先不分享，在「時間」欄改好後才會上傳。沒有網路時會先記著，連上網路再自動上傳。</li>
+                    <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆；端點一樣只是連線順序不同的，清單和地圖也只顯示一筆（留下線段沒有交叉的那筆）。偵測到「線段交叉」的禁航區不會分享，按「重新排列」或改好座標、不再交叉後才會上傳；出現「⚠️ 時間可能沒讀完整」的也先不分享，把原文的日期改好、重新繪製後才會上傳。沒有網路時會先記著，連上網路再自動上傳。</li>
                     <li><b>更新：</b>面板打開或共享的框顯示在地圖上時，每 5 分鐘自動更新一次，也可以按面板右上角的 ↻ 立刻更新。沒有網路時會顯示上次下載的資料。</li>
                 </ul>
             </details>
@@ -2118,7 +2117,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v67', items: ['修正：中文航警寫了好幾天、日期不連續時（例如「12月22日和24日每天0800時至1700時」「12月22日、24日」「12月22、24日」），不會再只讀到第一天，會寫成「12月22日0800時至1700時、12月24日0800時至1700時」，每一天都畫進共享地圖。「12月22日至24日每天…」這種結束日沒寫月份的也會讀成每日管制。', '修正：NOTAM 的 D) 項寫成「0000-0900 ON 22 AND 24」（時段在前、後面接好幾天）時，不會再漏掉後面的日子。', '新增：防呆提醒。原文提到的日期如果沒有都讀進時間，結果下方的「時間」欄會出現「⚠️ 時間可能沒讀完整」並說漏了哪一天，這筆先不分享到共享禁航區；在「時間」欄照原文改好，提醒消失後就會自動分享。'] },
+        { version: 'v67', items: ['修正：中文航警寫了好幾天、日期不連續時（例如「12月22日和24日每天0800時至1700時」「12月22日、24日」「12月22、24日」），不會再只讀到第一天，會寫成「12月22日0800時至1700時、12月24日0800時至1700時」，每一天都畫進共享地圖。「12月22日至24日每天…」這種結束日沒寫月份的也會讀成每日管制。', '修正：NOTAM 的 D) 項寫成「0000-0900 ON 22 AND 24」（時段在前、後面接好幾天）時，不會再漏掉後面的日子。', '新增：防呆提醒。原文提到的日期如果沒有都讀進時間，卡片上會出現「⚠️ 時間可能沒讀完整」並說漏了哪一天，這筆先不分享到共享禁航區；照原文把日期改成一天一段，再按「繪製禁航區」，提醒消失就會自動分享。'] },
         { version: 'v66', items: ['修正：地圖拉遠時，黃色飛行路徑（實線和反方向虛線）不會再一格一格像鋸齒，任何縮放都是平順的弧線。線的位置和弧度跟之前完全一樣，穿過哪些禁航區也不變，只是畫得比較細緻。'] },
         { version: 'v65', items: ['修正：NOTAM 的 D) 項寫了實際管制的時段時（例如「D)1300-1518 ON 17, 0220-0438 ON 18」或每天同一段的「D)1000/1300」），時間不會再寫成 B)～C) 一整段，會照原文分段換算成臺灣時間，例如「12月17日2100時至2318時、12月18日1020時至1238時」或「12月26日至12月31日，每日1800時至2100時」。簡報文字、小視窗和共享清單都照這個寫。', '改進：共享地圖上分段管制的禁航區，只有在管制時段內才是紅色（進行中），兩段之間顯示紫色（等下一段）；時間標籤一段一行。之前上傳、還沒分段的 NOTAM 也會從原文自動重算。'] },
         { version: 'v64', items: ['改進：圖層選單把航天發射場、火箭軍發射陣地、靶標區三個開關，和「顯示名稱」一起放在「發射場與靶標」小標題下，一看就知道是哪些地點的名稱。', '改進：地圖拉很遠時，發射場、發射陣地、靶標區的名稱會自動收起只留圖示，放大就出現；點圖示一樣看得到名稱。', '改進：圖層選單裡底圖、地名標籤和下面的開關字一樣大。'] },
@@ -5929,7 +5928,7 @@
             const meta = extractMetadata(text);
             let timeMissing = [];
             try { timeMissing = timeTextMissingDays(text, meta.timeRange); } catch (e) {}
-            const areaData = { cardId, num, text, type: result.type, points: result.points, center: result.center, radiusNM: result.radiusNM, meta, selfCross: result.type === 'polygon' && !!result.hasSelfIntersection, timeMissing, timeBlocked: timeMissing.length > 0 };
+            const areaData = { cardId, num, text, type: result.type, points: result.points, center: result.center, radiusNM: result.radiusNM, meta, selfCross: result.type === 'polygon' && !!result.hasSelfIntersection, timeMissing };
             allParsedAreas.push(areaData);
             try { sharedOnZoneDrawn(areaData); } catch (e) {}
 
@@ -6124,11 +6123,14 @@
 
     // Beta：每張解析成功的卡片，在解析結果下方放一顆「複製簡報文字」（經典版用 CSS 隱藏）
     function renderCardCopyButtons() {
-        document.querySelectorAll('.zx-card-copy').forEach(el => el.remove());
+        document.querySelectorAll('.zx-card-copy, .zx-card-timewarn').forEach(el => el.remove());
         allParsedAreas.forEach(area => {
             const status = document.getElementById(`status-${area.cardId}`);
             if (!status) return;
             status.insertAdjacentHTML('afterend', `<button class="zx-card-copy" onclick="copyCardPptText('${area.cardId}')">📋 複製簡報文字</button>`);
+            // 原文提到的日期沒有都讀進時間：提醒漏了哪天、這筆先不分享
+            const miss = area.timeMissing || [];
+            if (miss.length) status.insertAdjacentHTML('afterend', `<div class="zx-card-timewarn" role="alert">⚠️ 時間可能沒讀完整：原文還提到 ${miss.map(escapeHtml).join('、')}，簡報文字的時間「${escapeHtml(area.meta.timeRange)}」沒有包含，這筆先不分享到共享禁航區。請對照原文，把日期改成一天一段（例如「12月22日0800時至1700時、12月24日0800時至1700時」），再按「繪製禁航區」。</div>`);
         });
     }
 
@@ -6182,9 +6184,8 @@
                             <input type="text" data-field="location" value="${escapeAttr(area.meta.location)}" oninput="updateAreaMeta('${area.cardId}', this)">
                         </label>
                         <label style="grid-column: span 2;">時間
-                            <input type="text" data-field="timeRange" value="${escapeAttr(area.meta.timeRange)}" oninput="updateAreaMeta('${area.cardId}', this)" onchange="retryShareAfterTimeFix('${area.cardId}')">
+                            <input type="text" data-field="timeRange" value="${escapeAttr(area.meta.timeRange)}" oninput="updateAreaMeta('${area.cardId}', this)">
                         </label>
-                        <div class="time-warn" id="timewarn-${area.cardId}" style="grid-column: span 2;"${area.timeMissing && area.timeMissing.length ? '' : ' hidden'}>${timeWarnHtml(area)}</div>
                         <label style="grid-column: span 2;">性質
                             <input type="text" data-field="purpose" value="${escapeAttr(area.meta.purpose)}" oninput="updateAreaMeta('${area.cardId}', this)">
                         </label>
@@ -6215,37 +6216,11 @@
         return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    // 「時間」欄下面的提醒：原文提到的日期沒有都讀進時間
-    function timeWarnHtml(area) {
-        const miss = area.timeMissing || [];
-        if (!miss.length) return area.timeFormatBad ? '⚠️ 時間的寫法看不懂，改成像「12月22日0800時至1700時、12月24日0800時至1700時」這樣才能分享到共享禁航區。' : '';
-        return `⚠️ 時間可能沒讀完整：原文還提到 ${miss.map(escapeHtml).join('、')}，上面的時間沒有包含。請對照原文改好時間，不連續的日子用「、」接起每一段，例如「12月22日0800時至1700時、12月24日0800時至1700時」。改好以前不會分享到共享禁航區。`;
-    }
-    function refreshTimeWarn(area) {
-        const el = document.getElementById(`timewarn-${area.cardId}`);
-        if (!el) return;
-        el.innerHTML = timeWarnHtml(area);
-        el.hidden = !(area.timeMissing && area.timeMissing.length) && !area.timeFormatBad;
-    }
-    // 時間改好、提醒消失後（離開輸入框時）才把這個禁航區分享出去
-    function retryShareAfterTimeFix(cardId) {
-        const area = allParsedAreas.find(a => a.cardId === cardId);
-        if (!area || !area.timeBlocked || area.timeFormatBad || (area.timeMissing && area.timeMissing.length)) return;
-        area.timeBlocked = false;
-        try { sharedOnZoneDrawn(area); } catch (e) {}
-    }
-
     function updateAreaMeta(cardId, inputEl) {
         const area = allParsedAreas.find(a => a.cardId === cardId);
         if (!area) return;
         const field = inputEl.dataset.field;
         area.meta[field] = inputEl.value;
-        // 原本有「時間可能沒讀完整」的提醒：每改一次就重新檢查，改好提醒才消失
-        if (field === 'timeRange' && area.timeBlocked) {
-            try { area.timeMissing = timeTextMissingDays(area.text, area.meta.timeRange); } catch (e) { area.timeMissing = []; }
-            area.timeFormatBad = !sharedParseTimeRange(area.meta.timeRange);
-            refreshTimeWarn(area);
-        }
         const textEl = document.getElementById(`text-${cardId}`);
         if (textEl) textEl.innerText = buildFormattedText(area);
         scheduleWorkspaceSave();
@@ -7418,7 +7393,7 @@ ${coords}
         if (!SHARED_ZONES_URL) return;
         // 線段交叉的多邊形多半是點的順序錯了，先不分享；按「重新排列」或改好座標、不再交叉後才上傳
         if (area.selfCross) return;
-        // 原文提到的日期時間沒讀完整（例如「22日和24日」只讀到 22 日），先不分享；在「時間」欄改好後才上傳
+        // 原文提到的日期時間沒讀完整（例如「22日和24日」只讀到 22 日），先不分享；原文改寫好、重新繪製後才上傳
         if (area.timeMissing && area.timeMissing.length) return;
         const time = sharedParseTimeRange(area.meta && area.meta.timeRange);
         if (!time || time.end < Date.now() - SHARED_KEEP_DAYS * 864e5) return;
