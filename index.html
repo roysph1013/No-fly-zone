@@ -1611,7 +1611,7 @@
                     <li>十進位：<code>30.5, 125.0</code></li>
                     <li>全形數字也可以，例如日本航行警報的 <code>２６−４４．９９Ｎ　１２９−０９．１４Ｅ</code>。</li>
                     <li>座標前面有條列編號或點位標籤也沒關係，例如 <code>1. 25-30.00N 121-30.00E</code>、<code>2、…</code>、<code>(3) …</code>、<code>P1 …</code>、<code>點1 …</code>，編號會自動略過。</li>
-                    <li>只貼經緯度也可以：一行一個點，3 點以上會畫成多邊形、2 點畫成線。上面幾種寫法都行，也可以只用空白分隔，例如 <code>27 120.83</code>（十進位）、<code>27 00 00 120 50 00</code>（度 分 秒 度 分 秒）、<code>27 00 120 50</code>（度 分 度 分）。只有 1 個點無法畫成禁航區。</li>
+                    <li>只貼經緯度也可以：一行一個點，3 點以上會畫成多邊形、2 點畫成線。上面幾種寫法都行，也可以只用空白分隔，例如 <code>27 120.83</code>（十進位）、<code>27 00 00 120 50 00</code>（度 分 秒 度 分 秒）、<code>27 00 120 50</code>（度 分 度 分）。只用空白分隔時，前面一半當緯度、後面一半當經度；如果有一行前面的度數超過 90，就知道整份是經度寫在前面，會自動對調。度分秒、度分這兩種寫法連續 3 行以上時，前後夾著航警編號或時間也讀得到。只有 1 個點無法畫成禁航區。</li>
                     <li>形狀：多邊形（幾點連線）、圓形（以…為中心、半徑…海里或公里；寫成「海浬」「海裡」「海哩」也可以）、扇形、兩點連線的航段管制。</li>
                     <li>不支援：只有航路點代號（例如 PANDI、NOBEN）、沒有經緯度的原文，請改貼經緯度。</li>
                 </ul>
@@ -2129,10 +2129,11 @@
 <script>
     // 版本號：三段式 v主版本.次版本.修訂號（只修錯升第三碼、加功能升第二碼、大改版升第一碼），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v3.17.3';
+    const APP_VERSION = 'v3.17.4';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v3.17.4', items: ['修正：座標只用空格分隔度分秒、沒寫 N 和 E 時（例如「39 47 00 101 29 00」一行一點），前後就算夾著航警編號或時間（例如「ZLHW-A6576」「(12月22日0228至0250時）」），也讀得到了。經度寫在前面（例如「101 29 00 39 47 00」）也會自動判斷。', '修正：上一行是航警編號（例如「ZLHW-A6576」）時，下一行的第一個點不會再被讀壞而少一個點。'] },
         { version: 'v3.17.3', items: ['歷次更新重點裡不再標出舊的版本號，只顯示新的三段式版本號。'] },
         { version: 'v3.17.2', items: ['版本號改成三段式「主版本.次版本.修訂號」：只修錯升第三碼，加新功能升第二碼，大改版升第一碼。以前的版本號也一起換成新寫法。'] },
         { version: 'v3.17.1', legacy: 'v68', items: ['修正：地圖從很遠的地方放大時，發射場、發射陣地、靶標區的名稱不會再偏到圖示右邊或蓋住圖示，任何縮放都貼在自己的圖示正上方。關掉「顯示名稱」再打開也一樣。'] },
@@ -4068,6 +4069,35 @@
             .replace(/\u3000/g, ' ');
     }
 
+    // 一行一點、用空白隔開的純數字座標（沒有 N／E），例如「39 47 00 101 29 00」：
+    // 每行 6 個數字＝度 分 秒 度 分 秒、4 個＝度 分 度 分，前一半與後一半各是一個座標。
+    // 哪一半是緯度：緯度不會超過 90 度，所以只要有一行前一半超過 90 度、後一半不到 90 度，
+    // 就判斷整份是「經度在前」；否則照航警慣例當「緯度在前」。各行數字個數不同、
+    // 有的行看得出經度在前而有的行看得出緯度在前、分秒超過 60、度數超出範圍，都不讀（回傳 null），
+    // 寧可讀不到也不要畫錯位置。
+    function parsePlainNumericCoordBlock(lines) {
+        if (!lines.length) return null;
+        const rows = lines.map(l => l.trim().split(/\s+/));
+        const n = rows[0].length;
+        if (![4, 6].includes(n) || !rows.every(r => r.length === n && r.every(t => /^\d+(\.\d+)?$/.test(t)))) return null;
+        const half = n / 2;
+        const toDeg = parts => {
+            const [d, m, sec = 0] = parts.map(Number);
+            if (m >= 60 || sec >= 60) return NaN;
+            // 只有最後一個數字可以有小數（例如 39 47 00.5），度或分帶小數代表不是度分秒的寫法
+            if (parts.slice(0, -1).some(t => t.includes('.'))) return NaN;
+            return d + m / 60 + sec / 3600;
+        };
+        const pairs = rows.map(r => [toDeg(r.slice(0, half)), toDeg(r.slice(half))]);
+        if (pairs.some(([a, b]) => isNaN(a) || isNaN(b))) return null;
+        const lonFirst = pairs.some(([a, b]) => a > 90 && b <= 90);
+        const latFirst = pairs.some(([a, b]) => b > 90 && a <= 90);
+        if (lonFirst && latFirst) return null;
+        const points = pairs.map(([a, b]) => lonFirst ? { lat: b, lon: a } : { lat: a, lon: b });
+        if (points.some(q => q.lat > 90 || q.lon > 180)) return null;
+        return points;
+    }
+
     function parseCoordinates(text) {
         text = fixLetterOAsZero(normalizeWideChars(text));
         // 「海裡」「海哩」是「海里」的常見錯字／異體，統一成「海里」才抓得到半徑單位
@@ -4075,12 +4105,30 @@
         // 只貼了幾行純數字座標（一行一點，例如「27 120.83」「27 00 00 120 50 00」，沒有 N／E）：
         // 用點位的簡易輸入規則逐行解析，2 點畫線、3 點以上畫多邊形
         const plainLines = text.split(/\r?\n/).map(l => l.trim().replace(/^[（(]\d{1,2}[)）]\s*|^\d{1,2}、\s*|^\d{1,2}[.．)）]\s+/, '')).filter(Boolean);
-        if (plainLines.length >= 2 && plainLines.every(l => /^[-+\d.\s,，]+$/.test(l))) {
+        const plainResult = points => points.length === 2
+            ? { type: 'line', points, radiusNM: 0, invalidCount: 0, hasSelfIntersection: false }
+            : { type: 'polygon', points, radiusNM: 0, invalidCount: 0, hasSelfIntersection: checkSelfIntersection(points) };
+        const isPlainNumericLine = l => /^[-+\d.\s,，]+$/.test(l);
+        if (plainLines.length >= 2 && plainLines.every(isPlainNumericLine)) {
             const parsed = plainLines.map(l => parseLatLonInput(l));
-            if (parsed.every(Boolean)) {
-                const points = parsed.map(q => ({ lat: q.lat, lon: q.lon }));
-                if (points.length === 2) return { type: 'line', points, radiusNM: 0, invalidCount: 0, hasSelfIntersection: false };
-                return { type: 'polygon', points, radiusNM: 0, invalidCount: 0, hasSelfIntersection: checkSelfIntersection(points) };
+            if (parsed.every(Boolean)) return plainResult(parsed.map(q => ({ lat: q.lat, lon: q.lon })));
+            // 有的行經度寫在前面（例如 101 29 00 39 47 00），點位的簡易規則讀不到，改用整份一起判斷順序
+            const block = parsePlainNumericCoordBlock(plainLines);
+            if (block) return plainResult(block);
+        }
+        // 純數字座標前後還夾著航警編號、時間等文字（例如「ZLHW-A6576」一行、四行座標、「(12月22日0228至0250時）」一行）：
+        // 只在「連續 3 行以上都是 4 或 6 個數字」而且其他行完全讀不到座標時才這樣讀，
+        // 避免把日期、時間、編號誤當座標，也避免跟其他寫法的座標混在一起
+        if (plainLines.length > 3 && !plainLines.every(isPlainNumericLine)) {
+            const idx = plainLines.map((l, i) => isPlainNumericLine(l) && /^\d+(\.\d+)?(\s+\d+(\.\d+)?){3}(\s+\d+(\.\d+)?){0,2}$/.test(l) ? i : -1).filter(i => i >= 0);
+            const contiguous = idx.length >= 3 && idx[idx.length - 1] - idx[0] === idx.length - 1;
+            if (contiguous) {
+                const block = parsePlainNumericCoordBlock(idx.map(i => plainLines[i]));
+                const rest = plainLines.filter((_, i) => !idx.includes(i)).join('\n');
+                if (block && parsePointsFromText(normalizeChineseCoordText(stripCoordListNumbering(rest))).points.length === 0 &&
+                    !/\d\s*[NSEW](?![A-Za-z])/i.test(rest)) {
+                    return plainResult(block);
+                }
             }
         }
         // 先移除 ICAO NOTAM 的 Q) 行：這行內含壓縮座標格式（例如 3112N12342E011，省略秒、精度較低），
@@ -4346,14 +4394,16 @@
             }
 
             if (!foundFaa || rawCoords.length === 0) {
-                const suffixRegex1 = /(\d[\d°'\"\.\-\s]*[NSns])\s*[,;、\s]*\s*(\d[\d°'\"\.\-\s]*[EWew])/g;
+                // 緯度（第一段）不能跨行：避免把上一行航警編號的尾巴（ZLHW-A6576 的 6576）
+                // 接到下一行的緯度前面（變成 6576 39 47 00N），讓第一點變成無效座標被丟掉
+                const suffixRegex1 = /(\d[\d°'\"\.\-\t ]*[NSns])\s*[,;、\s]*\s*(\d[\d°'\"\.\-\s]*[EWew])/g;
                 let match;
                 while ((match = suffixRegex1.exec(cleanText)) !== null) {
                     pushIfValid(parseSingleCoordinate(match[1], false), parseSingleCoordinate(match[2], true));
                 }
 
                 if (rawCoords.length === 0) {
-                    const suffixRegex2 = /(\d[\d°'\"\.\-\s]*[EWew])\s*[,;、\s]*\s*(\d[\d°'\"\.\-\s]*[NSns])/g;
+                    const suffixRegex2 = /(\d[\d°'\"\.\-\t ]*[EWew])\s*[,;、\s]*\s*(\d[\d°'\"\.\-\s]*[NSns])/g;
                     while ((match = suffixRegex2.exec(cleanText)) !== null) {
                         pushIfValid(parseSingleCoordinate(match[2], false), parseSingleCoordinate(match[1], true));
                     }
