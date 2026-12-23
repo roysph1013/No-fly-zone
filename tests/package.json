@@ -2,6 +2,6 @@
   "name": "zone-x-tests",
   "private": true,
   "description": "Zone X 回歸測試（只在 GitHub Actions 或本機跑，不會部署到網站）",
-  "scripts": { "test": "node run-corpus.js" },
+  "scripts": { "test": "node run-corpus.js && node ui-checks.js" },
   "devDependencies": { "jsdom": "26.1.0" }
 }

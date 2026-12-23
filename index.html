@@ -482,9 +482,34 @@
         .meta-edit input { min-width: 0; width: 100%; font-size: 12px; padding: 5px 6px; border: 1px solid #cbd5e0; border-radius: 4px; font-family: "Microsoft JhengHei", monospace; }
         .meta-edit input:focus { outline: none; border-color: #3182ce; box-shadow: 0 0 0 1px #3182ce; }
         .time-warn-list { margin: 0; padding-left: 18px; line-height: 1.7; }
+        .preview-site-note { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; font-size: 13px; line-height: 1.5; }
+        .shared-foot.preview { color: #b45309; font-weight: 600; }
         .parse-status .coord-missing-warn { color: #7b341e; font-weight: bold; margin-bottom: 6px; padding: 6px 8px; background: #fffaf0; border: 1px solid #fbd38d; border-radius: 4px; word-break: break-all; }
         .parse-status .coord-missing-warn button { margin-top: 6px; }
         .parse-status .coord-missing-note { margin-top: 6px; word-break: break-all; }
+        .parse-status .manual-note { margin-top: 6px; }
+        #manualPtsModal .modal-panel { max-width: 460px; }
+        #manualPtsModal .manual-intro { margin: 0 0 8px; font-size: 13px; line-height: 1.6; }
+        #manualPtsModal .manual-hints { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+        #manualPtsModal .manual-hints[hidden] { display: none; }
+        #manualPtsModal .manual-hints .manual-hints-title { width: 100%; font-size: 12px; color: #718096; }
+        #manualPtsModal .manual-chip { min-height: 36px; padding: 4px 10px; border: 1px dashed #d69e2e; border-radius: 8px; background: #fffaf0; color: #7b341e; font-size: 13px; cursor: pointer; word-break: break-all; text-align: left; }
+        #manualPtsModal .manual-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+        #manualPtsModal .manual-row .manual-no { width: 22px; flex-shrink: 0; text-align: right; font-size: 13px; color: #718096; }
+        #manualPtsModal .manual-row .manual-field { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        #manualPtsModal .manual-row input { width: 100%; box-sizing: border-box; min-height: 44px; font-size: 16px; padding: 6px 8px; border: 1px solid #cbd5e0; border-radius: 6px; }
+        #manualPtsModal .manual-row input.bad { border-color: #e53e3e; }
+        #manualPtsModal .manual-row .manual-read { font-size: 12px; color: #718096; min-height: 16px; }
+        #manualPtsModal .manual-row .manual-read.bad { color: #c53030; }
+        #manualPtsModal .manual-row .manual-del { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid #cbd5e0; border-radius: 8px; background: transparent; font-size: 16px; cursor: pointer; }
+        #manualPtsModal .manual-add { width: 100%; min-height: 44px; margin: 2px 0 10px; }
+        #manualPtsModal .manual-shape { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+        #manualPtsModal .manual-shape label { display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+        #manualPtsModal .manual-shape input { width: 18px; height: 18px; }
+        #manualPtsModal .manual-err { margin-top: 6px; color: #c53030; font-size: 13px; }
+        #manualPtsModal .manual-err[hidden] { display: none; }
+        html[data-ui^="zx"] #manualPtsModal .manual-row input { background: var(--zx-bg-2, transparent); color: inherit; border-color: var(--zx-line-strong, #cbd5e0); }
+        html[data-ui^="zx"] #manualPtsModal .manual-row .manual-del { color: inherit; border-color: var(--zx-line-strong, #cbd5e0); }
         .time-warn-list li { margin-bottom: 8px; }
 
         .formatted-text-single { background: #f7fafc; border: 1px solid #e2e8f0; padding: 8px; border-radius: 4px; white-space: pre-wrap; font-family: "Microsoft JhengHei", monospace; color: #1a202c; line-height: 1.5; font-size: 12px; max-height: 200px; overflow-y: auto; }
@@ -1485,6 +1510,7 @@
         </label>
     </div>
 
+    <div id="previewSiteNote" class="preview-site-note" hidden>預覽版：不會分享到共享地圖，讀不到的原文也不會送出回報。</div>
     <div id="areaContainer"></div>
 
     <button class="btn-add" onclick="addAreaCard()">➕ 新增禁航區</button>
@@ -1629,7 +1655,9 @@
                     <li>🔍 和共享清單比對：如果共享清單裡同時段有一筆幾乎一樣、只差一兩點的禁航區，會先不畫，跳出比對面板。上面切換「你貼的」（紅）和「共享清單的」（青藍），地圖一次只顯示一個；按「對照原文」可以看兩段原文，不一樣的座標會標出來。看完直接按「用你貼的」或「用共享清單的」，選共享清單的就會把卡片換成那筆的原文再畫。</li>
                     <li>⚠️ 疑似多個禁航區：一段文字含多個區域時會先擋下不畫，避免畫錯（見下一節）。</li>
                     <li>⚠️ 座標可能沒讀完整：原文裡看起來像座標的，每一組都會核對有沒有讀進去。有沒讀到的（例如寫了 4 點、只讀到 3 點），卡片下方會標出是哪一段，按「繪製禁航區」也會跳出視窗提醒，這筆先不分享到共享禁航區。請對照原文檢查寫法；那幾段如果不是禁航區的點（例如參考位置），按卡片下方的「照常分享」。</li>
+                    <li>⚠️ 超出 Q) 範圍：NOTAM 的 Q) 欄最後一段是管制範圍的中心和半徑（例如 <code>3753N09422E032</code> 是半徑 32 浬）。讀到的點離中心比半徑遠很多時，多邊形會先不畫、在預覽上標出那一點；線和圓會在卡片下方提醒，先不分享，確定沒錯可以按「照常分享」。</li>
                     <li>⚠️ 解析失敗：座標不足或格式無法辨識，請檢查原文。原文裡有看起來像座標、卻讀不懂的片段時，會直接列出來。</li>
+                    <li>✏️ 手動補點：解析失敗時卡片下方會有「✏️ 手動補點」。一行填一個點（原文的寫法都可以，例如 <code>25-30N 121-30E</code>、<code>N3424E12152</code>、<code>25.5, 121.5</code>），照連線順序填，每一行下面會顯示讀成什麼；選多邊形或線，按「畫出來」。原文不會被改，原文裡讀不懂的片段會列在上面，點一下就加成一行。手填的點一樣會檢查有沒有哪一點特別遠，畫好後卡片會標「這些點是手動補的」，按「改手動補的點」可以再改；存專案時會一起記住（原文改了就失效）。</li>
                     <li>解析失敗的原文和原因會自動回報給開發者，用來改善工具；回報時結果下方會出現「📮 已自動回報」。請勿貼上不宜外傳的內容。</li>
                 </ul>
             </details>
@@ -1704,7 +1732,7 @@
                     <li><b>撤銷：</b>航警發布後又臨時取消時，按那筆右上角紅色的「撤銷」，會跳出視窗請你選原因：「官方已公佈撤銷禁航區」「此禁航區資訊有誤」或「其他」（選「其他」要自己寫原因），選好後按「撤銷」，它就不會再畫在所有使用者的共享地圖上；清單裡會留在最後面、變淡，標「已撤銷」並寫出撤銷原因。按錯了可以按提示列的「復原」，或之後按那筆的「恢復」。撤銷會影響所有人，請確認真的取消了再按。地圖上的小視窗也有「撤銷」。</li>
                     <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出跟你自己的禁航區一樣的小視窗：標題下面寫著管制時間，可以按「複製座標」再選格式（度-分、度分秒、十進位、NOTAM），下面一排可以按「隱藏」把它隱藏（跳出的提示可以按「取消隱藏」），或按「原文」「加到專案」「撤銷」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑；勾選「顯示時間」會在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」，分段管制的一段一行（例如「12/17 2100–2318」「12/18 1020–1238」，超過 3 段只列前 2 段和共幾段）。「顯示時間」預設打開、「顯示邊長／半徑」預設關閉，可以自己勾選，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
-                    <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆；端點一樣只是連線順序不同的，清單和地圖也只顯示一筆（留下線段沒有交叉的那筆）。偵測到「線段交叉」的禁航區不會分享，按「重新排列」或改好座標、不再交叉後才會上傳；出現「⚠️ 時間可能沒讀完整」的也先不分享，把原文的日期改好、重新繪製後才會上傳；出現「⚠️ 座標可能沒讀完整」的一樣先不分享，改好原文或按「照常分享」後才會上傳。沒有網路時會先記著，連上網路再自動上傳。</li>
+                    <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆；端點一樣只是連線順序不同的，清單和地圖也只顯示一筆（留下線段沒有交叉的那筆）。偵測到「線段交叉」的禁航區不會分享，按「重新排列」或改好座標、不再交叉後才會上傳；出現「⚠️ 時間可能沒讀完整」的也先不分享，把原文的日期改好、重新繪製後才會上傳；出現「⚠️ 座標可能沒讀完整」或「⚠️ 超出 NOTAM Q) 的範圍」的一樣先不分享，改好原文或按「照常分享」後才會上傳。沒有網路時會先記著，連上網路再自動上傳。只有正式網址會分享和送出錯誤回報；預覽版網址看得到大家分享的禁航區，但自己畫的不會分享，畫面上會標「預覽版：不會分享到共享地圖」。</li>
                     <li><b>更新：</b>面板打開或共享的框顯示在地圖上時，每 5 分鐘自動更新一次，也可以按面板右上角的 ↻ 立刻更新。沒有網路時會顯示上次下載的資料。</li>
                 </ul>
             </details>
@@ -1819,7 +1847,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v3.19.0；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v3.20.0；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -1860,6 +1888,31 @@
 </div>
 
 <!-- ===================== 時間可能沒讀完整（原文提到的日期沒有都讀進時間） ===================== -->
+<!-- ===================== 手動補點（解析失敗時，自己填經緯度照常畫） ===================== -->
+<div id="manualPtsModal" class="modal-overlay" hidden onclick="if (event.target === this) closeModal('manualPtsModal')">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="manualPtsTitle">
+        <div class="modal-header">
+            <h3 id="manualPtsTitle">✏️ 手動補點</h3>
+            <button class="modal-close" onclick="closeModal('manualPtsModal')" aria-label="關閉">✕</button>
+        </div>
+        <div class="modal-body" id="manualPtsBody">
+            <p class="manual-intro">一行填一個點，原文的寫法都可以（例如 <code>25-30N 121-30E</code>、<code>N3424E12152</code>、<code>25.5, 121.5</code>）。照連線的順序填，填好按「畫出來」。原文不會被改掉。</p>
+            <div class="manual-hints" id="manualPtsHints"></div>
+            <div class="manual-rows" id="manualPtsRows"></div>
+            <button type="button" class="modal-btn-secondary manual-add" onclick="manualAddRow('')">＋ 新增一點</button>
+            <div class="manual-shape" role="radiogroup" aria-label="形狀">
+                <label><input type="radio" name="manualShape" value="polygon" checked> 多邊形（3 點以上）</label>
+                <label><input type="radio" name="manualShape" value="line"> 線（2 點以上）</label>
+            </div>
+            <div class="manual-err" id="manualPtsErr" hidden></div>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn-secondary" onclick="closeModal('manualPtsModal')">取消</button>
+            <button class="modal-btn-primary" onclick="manualPtsApply()">畫出來</button>
+        </div>
+    </div>
+</div>
+
 <div id="timeWarnModal" class="modal-overlay" hidden onclick="if (event.target === this) closeModal('timeWarnModal')">
     <div class="modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="timeWarnTitle">
         <div class="modal-header">
@@ -2134,10 +2187,14 @@
 <script>
     // 版本號：三段式 v主版本.次版本.修訂號（只修錯升第三碼、加功能升第二碼、大改版升第一碼），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v3.19.0';
+    const APP_VERSION = 'v3.20.0';
+    // 只有正式網址會寫入「共享禁航區」和「錯誤回報」兩個試算表；預覽版（raw.githack 等）只讀共享地圖，不上傳、不回報、不撤銷。
+    const OFFICIAL_HOSTS = ['roysph1013.github.io', 'x-zone.roysph1013.workers.dev'];
+    const IS_PREVIEW_SITE = !OFFICIAL_HOSTS.includes(location.hostname);
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v3.20.0', items: ['預覽版不再寫入共享地圖：只有正式網址（roysph1013.github.io、x-zone.roysph1013.workers.dev）畫成功才會分享、讀不到才會送錯誤回報。預覽版仍看得到大家分享的禁航區，畫面上會標「預覽版：不會分享到共享地圖」。', '新增：手動補點。原文讀不到足夠的點時，卡片下方會出現「✏️ 手動補點」，一行填一個點（原文的寫法都可以，邊填邊顯示讀成什麼），按「畫出來」就照常畫圖和分享，原文不會被改掉。原文裡讀不懂的片段會列在上面，點一下就加成一行再改寫。手填的點一樣會檢查有沒有哪一點特別遠，存專案時也會一起記住。', '新增：用 NOTAM 的 Q) 範圍檢查座標。Q) 最後一段寫了整個管制範圍的中心和半徑（例如 3753N09422E032 是半徑 32 浬），讀到的點離中心比半徑遠很多時，會先擋下提醒是哪一點，多半是度數打錯或讀錯。'] },
         { version: 'v3.19.0', items: ['新增：座標對帳。原文裡看起來像座標的每一組，都會核對有沒有讀進去；有沒讀到的（例如一則航警寫了 4 點、只讀到 3 點），卡片下方會標出是哪一段，按「繪製禁航區」也會跳出視窗提醒，這筆先不分享到共享禁航區。那幾段如果本來就不是禁航區的點（例如參考位置），按卡片下方的「照常分享」。', '新增：解析失敗時，如果原文裡有看起來像座標、卻讀不懂的片段，會直接列出來，比較好找哪裡寫法不一樣。', '改進：只有寫成航路格式的代號（例如「W271: GOVSA - BOTKI」「VOR \'HTN\'」），或文字在講航路、對照表也查得到的代號，才會當成航路點。其他英文說明字（例如「ALL ACFT FLW LOCAL ATC INSTRUCTION」「GPS JAMMING TEST」）不會再被當成查不到的航路點，整筆擋下。', '新增：航路點對照表多了臺北飛航情報區 75 個、香港飛航情報區 69 個航路點（來源 OpenNav）。不同地區有同名的代號時（例如 BAKER），會照原文 A)／Q) 寫的飛航情報區，或同一段其他代號所在的地區來判斷；判斷不出來就列成「同名代號」，不會亂猜。'] },
         { version: 'v3.18.0', items: ['新增：只貼一組經緯度（例如「40°57′28″N 100°17′30″E」或「40 57 28 100 17 30」）時，會在地圖上畫一個圓點，不再顯示解析失敗。兩組畫成線、三組以上畫成面，跟以前一樣。單點不算飛行路徑，也不分享到共享禁航區。', '修正：同一個區域寫了好幾個時段（例如浙航警「12月23日1130時至1600時、12月25日1230時至1400時在…諸點連線」），不會再被當成多個禁航區擋下，會照常畫出來，時間寫成兩段。', '修正：一則航警裡真的有兩個區域、各有自己的時段時（例如 12月23日和25日一區、12月24日另一區），按「繪製禁航區」會問要不要拆成兩張卡片，兩張都會帶上「進行軍事活動，禁止駛入」。', '修正：NOTAM 的 Q) 和 E) 寫在同一行時（例如 A6669），不會再讀不到座標、誤報「查無航路點 LOCAL、ATC」。', '修正：NOTAM 的 D) 每段都寫完整日期時間時（例如澳洲的 D9067「2612211831 TO 2612211908」三段），時間會照 D) 分成三段，不會再寫成從第一天連續到最後一天。'] },
         { version: 'v3.17.4', items: ['修正：座標只用空格分隔度分秒、沒寫 N 和 E 時（例如「39 47 00 101 29 00」一行一點），前後就算夾著航警編號或時間（例如「ZLHW-A6576」「(12月22日0228至0250時）」），也讀得到了。經度寫在前面（例如「101 29 00 39 47 00」）也會自動判斷。', '修正：上一行是航警編號（例如「ZLHW-A6576」）時，下一行的第一個點不會再被讀壞而少一個點。'] },
@@ -2300,6 +2357,11 @@
     ];
     document.title = `禁航區繪製小工具 ${APP_VERSION}`;
     document.querySelectorAll('.app-version').forEach(el => { el.textContent = APP_VERSION; });
+    if (IS_PREVIEW_SITE) {
+        const note = document.getElementById('previewSiteNote');
+        if (note) note.hidden = false;
+        document.querySelectorAll('.shared-foot').forEach(el => { el.textContent = '預覽版：不會分享到共享地圖，只看得到大家分享的禁航區。'; el.classList.add('preview'); });
+    }
 
     // 初始化地圖
     const map = L.map('map', { zoomControl: false }).setView([23.5, 121.0], 7);
@@ -5503,13 +5565,34 @@
             return { kind: 'shared', lat: p.lat, lon: p.lon, suggest: q, title: best.z.title || '', zid: best.z.id };
         });
     }
-    // 算出兩種提醒：result.sharedMismatch（和共享清單比對）、result.coordWarnings（某一點特別遠）
+    // NOTAM 的 Q) 欄最後一段是整個管制範圍的中心和半徑（例如 3753N09422E032＝北緯37°53′、東經94°22′、半徑 32 浬）。
+    // 讀到的點離這個中心比半徑遠很多（超過 1.25 倍再加 3 浬），多半是度數讀錯或打錯。
+    // 回傳 { center, r, out: [{ lat, lon, dist }] }；沒有 Q) 或半徑是 000／999（沒寫）時回傳 null。
+    function qRangeCheck(text, result) {
+        if (!text || !result) return null;
+        const m = text.match(/Q\)[^\n]*?\/(\d{2})(\d{2})([NS])(\d{3})(\d{2})([EW])(\d{3})(?!\d)/);
+        if (!m) return null;
+        const r = +m[7];
+        if (!r || r >= 999 || +m[2] >= 60 || +m[5] >= 60) return null;
+        const center = { lat: (+m[1] + m[2] / 60) * (m[3] === 'S' ? -1 : 1), lon: (+m[4] + m[5] / 60) * (m[6] === 'W' ? -1 : 1) };
+        const limit = r * 1.25 + 3;
+        let pts = result.type === 'sector' ? (result.rawPoints || []).slice(0, 1) : (result.points || []);
+        const extra = (result.type === 'circle' || result.type === 'sector') ? (+result.radiusNM || 0) : 0;
+        const out = pts.map(p => ({ lat: p.lat, lon: p.lon, dist: parseFloat(calculateDistanceNM(center.lat, center.lon, p.lat, p.lon)) + extra }))
+            .filter(p => p.dist > limit);
+        return { center, r, out };
+    }
+    // 算出三種提醒：result.sharedMismatch（和共享清單比對）、result.coordWarnings（某一點特別遠、或超出 Q) 範圍）
     function coordWarningsFor(result, text) {
         result.sharedMismatch = null;
         if (!result || result.type !== 'polygon' || !result.points || result.points.length < 3) return [];
         const shared = findSharedMismatch(result.points, text);
         if (shared.length) result.sharedMismatch = { zid: shared[0].zid, title: shared[0].title, diffs: shared };
-        return findOutlierPoints(result.points).filter(w => !shared.some(s => s.lat === w.lat && s.lon === w.lon));
+        const far = findOutlierPoints(result.points).filter(w => !shared.some(s => s.lat === w.lat && s.lon === w.lon));
+        const q = qRangeCheck(text, result);
+        const qOut = q ? q.out.filter(o => !far.some(w => w.lat === o.lat && w.lon === o.lon) && !shared.some(s => s.lat === o.lat && s.lon === o.lon))
+            .map(o => ({ kind: 'qrange', lat: o.lat, lon: o.lon, dist: o.dist, r: q.r })) : [];
+        return far.concat(qOut);
     }
     function coordWarningLines(result) {
         const ws = ((result && result.sharedMismatch && !result.sharedDecided) ? result.sharedMismatch.diffs : []).concat((result && result.coordWarnings) || []);
@@ -5518,6 +5601,9 @@
         return ws.map(w => {
             const idx = pts.findIndex(p => p.lat === w.lat && p.lon === w.lon);
             const label = idx >= 0 ? `第 ${idx + 1} 點` : '有一點';
+            if (w.kind === 'qrange') {
+                return `${label} <b>${fmt(w)}</b> 離 NOTAM Q) 寫的管制範圍中心約 ${Math.round(w.dist)} 浬，但 Q) 的半徑只有 ${w.r} 浬，請確認有沒有打錯或讀錯。`;
+            }
             if (w.kind === 'shared') {
                 const t = w.title ? `「${escapeHtml(w.title)}」` : '禁航區';
                 return `你貼的${label}是 <b>${fmt(w)}</b>，共享清單裡同時段的${t}是 <b>${fmt(w.suggest)}</b>，請確認哪個才對。`;
@@ -5962,7 +6048,7 @@
 
     function reportParseFailure(rawText, ...reasons) {
         const reason = reasons.filter(Boolean).join('；');
-        if (!REPORT_ENDPOINT_URL || !reason || isRestoringWorkspace) return false;
+        if (!REPORT_ENDPOINT_URL || IS_PREVIEW_SITE || !reason || isRestoringWorkspace) return false;
         const key = reason + '\n' + rawText;
         if (sentReports.has(key)) return true;
         sentReports.add(key);
@@ -5983,6 +6069,18 @@
         renderParseStatusCore(cardId, result, rawText);
         const statusEl = document.getElementById(`status-${cardId}`);
         if (!statusEl || !rawText || detectMultipleAreasHint(rawText)) return;
+        // 讀不到足夠的點：給「手動補點」按鈕；已經手動補過的，標出來並可以再改
+        if (/\bfail\b/.test(statusEl.className) && !result.manualFilled) {
+            statusEl.insertAdjacentHTML('beforeend', `<div class="manual-note">讀不到的話，可以自己把點填進去照常畫：<div><button class="btn-resort" onclick="openManualPoints('${cardId}')">✏️ 手動補點</button></div></div>`);
+        } else if (result.manualFilled) {
+            statusEl.insertAdjacentHTML('beforeend', `<div class="manual-note">✏️ 這些點是手動補的，請再對照原文確認。<div><button class="btn-resort" onclick="openManualPoints('${cardId}')">改手動補的點</button></div></div>`);
+        }
+        const qOut = result.type !== 'polygon' && !result.coordMissingOk ? (result.qRangeOut || []) : [];
+        if (qOut.length && !/\bfail\b/.test(statusEl.className)) {
+            const lines = qOut.map(o => { const f = formatCoordString(o.lat, o.lon); return `<code>${escapeHtml(f.latStr + ' ' + f.lonStr)}</code>（離中心約 ${Math.round(o.dist)} 浬）`; }).join('、');
+            statusEl.className = 'parse-status warn';
+            statusEl.insertAdjacentHTML('afterbegin', `<div class="coord-missing-warn">⚠️ 超出 NOTAM Q) 的範圍：${lines}，但 Q) 寫的半徑只有 ${qOut[0].r} 浬，可能有座標打錯或讀錯。這筆先不分享到共享禁航區，請對照原文檢查；確定沒錯就按「照常分享」。<div><button class="btn-resort" onclick="dismissCoordMissing('${cardId}')">照常分享</button></div></div>`);
+        }
         const missing = result.coordMissing || [];
         if (!missing.length) return;
         const list = missing.map(f => `<code>${escapeHtml(f)}</code>`).join('、');
@@ -5996,6 +6094,109 @@
         if (reportParseFailure(rawText, `座標可能沒讀完整（還有 ${missing.length} 組沒讀到：${missing.join('、')}）`)) {
             statusEl.insertAdjacentHTML('beforeend', '<div class="report-note">📮 這段原文已自動回報給開發者，用來改善解析。</div>');
         }
+    }
+
+    // ============================================================
+    // 手動補點：原文讀不到足夠的點時，讓使用者一行填一個點（原文的寫法都行），照常畫圖、分享。
+    // 原文不會被改；手填的點存在這張卡片的解析結果（和專案）裡，原文一改就失效。
+    // 手填的點一樣要過「某一點特別遠」「超出 Q) 範圍」「座標對帳」這些檢查。
+    // ============================================================
+    let manualPtsCardId = null;
+    function manualParsePoint(str) {
+        const s = String(str || '').trim();
+        if (!s) return null;
+        try { const q = parseLatLonInput(s); if (q) return { lat: q.lat, lon: q.lon }; } catch (e) {}
+        try {
+            const r = parseCoordinates(s);
+            if (r && r.points && r.points.length === 1 && r.type !== 'circle' && r.type !== 'sector') return { lat: r.points[0].lat, lon: r.points[0].lon };
+        } catch (e) {}
+        return null;
+    }
+    function manualRowRead(row) {
+        const input = row.querySelector('input');
+        const out = row.querySelector('.manual-read');
+        const p = manualParsePoint(input.value);
+        const empty = !input.value.trim();
+        input.classList.toggle('bad', !empty && !p);
+        out.classList.toggle('bad', !empty && !p);
+        if (p) { const f = formatCoordString(p.lat, p.lon); out.textContent = `讀成 ${f.latStr} ${f.lonStr}`; }
+        else out.textContent = empty ? '' : '讀不懂這個寫法';
+        return p;
+    }
+    function manualRenumber() {
+        document.querySelectorAll('#manualPtsRows .manual-row').forEach((r, i) => { r.querySelector('.manual-no').textContent = i + 1; });
+    }
+    function manualAddRow(value) {
+        const rows = document.getElementById('manualPtsRows');
+        const row = document.createElement('div');
+        row.className = 'manual-row';
+        row.innerHTML = `<span class="manual-no"></span><div class="manual-field"><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="經緯度" placeholder="例如 25-30N 121-30E"><span class="manual-read" aria-live="polite"></span></div><button type="button" class="manual-del" aria-label="刪除這一點">✕</button>`;
+        const input = row.querySelector('input');
+        input.value = value || '';
+        input.addEventListener('input', () => manualRowRead(row));
+        row.querySelector('.manual-del').addEventListener('click', () => { row.remove(); manualRenumber(); });
+        rows.appendChild(row);
+        manualRenumber();
+        if (value) manualRowRead(row);
+        return row;
+    }
+    function openManualPoints(cardId) {
+        const card = document.getElementById(cardId);
+        const res = cardParsedResults[cardId];
+        if (!card || !res) return;
+        manualPtsCardId = cardId;
+        document.getElementById('manualPtsTitle').textContent = `✏️ 手動補點：禁航區 #${card.dataset.num}`;
+        const rows = document.getElementById('manualPtsRows');
+        rows.innerHTML = '';
+        const start = (res.manualFilled ? res.points : (res.type === 'sector' ? (res.rawPoints || []) : (res.points || []))) || [];
+        start.forEach(p => { const f = formatCoordString(p.lat, p.lon); manualAddRow(`${f.latStr} ${f.lonStr}`); });
+        // 原文裡看起來像座標、卻讀不懂的片段：點一下就加成新的一行，再自己改成看得懂的寫法
+        const hints = document.getElementById('manualPtsHints');
+        const frags = (res.coordMissing || []).filter(Boolean);
+        hints.hidden = !frags.length;
+        hints.innerHTML = frags.length ? `<div class="manual-hints-title">原文裡讀不懂的片段（點一下加成一行，再改寫）：</div>` + frags.map(f => `<button type="button" class="manual-chip">${escapeHtml(f)}</button>`).join('') : '';
+        hints.querySelectorAll('.manual-chip').forEach((b, i) => b.addEventListener('click', () => { const r = manualAddRow(frags[i]); r.querySelector('input').focus(); }));
+        while (rows.children.length < 3) manualAddRow('');
+        const shape = res.manualFilled ? res.type : (res.type === 'line' ? 'line' : 'polygon');
+        document.querySelectorAll('#manualPtsModal input[name="manualShape"]').forEach(r => { r.checked = r.value === shape; });
+        document.getElementById('manualPtsErr').hidden = true;
+        openModal('manualPtsModal');
+    }
+    // 把手填的點套進解析結果，讓後面的檢查和畫圖照常走
+    function applyManualPoints(res, type, points) {
+        res.type = type;
+        res.points = points.map(p => ({ lat: p.lat, lon: p.lon }));
+        res.radiusNM = 0;
+        res.invalidCount = 0;
+        res.fromWaypoints = false;
+        res.unresolvedIdents = [];
+        res.hasSelfIntersection = type === 'polygon' ? checkSelfIntersection(res.points) : false;
+        res.manualFilled = true;
+        res.crossDecided = false; res.sharedDecided = false; res.coordMissingOk = false;
+        res.coordWarnings = null; res.coordWarningsAt = null; res.coordMissingFor = null; res.qRangeFor = null;
+        return res;
+    }
+    function manualPtsApply() {
+        const res = cardParsedResults[manualPtsCardId];
+        const err = document.getElementById('manualPtsErr');
+        if (!res) { closeModal('manualPtsModal'); return; }
+        const rows = [...document.querySelectorAll('#manualPtsRows .manual-row')].filter(r => r.querySelector('input').value.trim());
+        const pts = rows.map(manualRowRead);
+        const shape = (document.querySelector('#manualPtsModal input[name="manualShape"]:checked') || {}).value || 'polygon';
+        const bad = pts.map((p, i) => p ? 0 : i + 1).filter(Boolean);
+        const need = shape === 'line' ? 2 : 3;
+        let msg = '';
+        if (bad.length) msg = `第 ${bad.join('、')} 點讀不懂，請改寫或刪掉。`;
+        else if (pts.length < need) msg = `${shape === 'line' ? '線' : '多邊形'}至少要 ${need} 個點，目前只有 ${pts.length} 個。`;
+        if (msg) { err.textContent = msg; err.hidden = false; return; }
+        const before = (res.points || []).length;
+        applyManualPoints(res, shape, pts);
+        closeModal('manualPtsModal');
+        // 回報給開發者：這種寫法讀不到，使用者手動補成幾點（用來改善解析）
+        const fmt = p => { const f = formatCoordString(p.lat, p.lon); return `${f.latStr} ${f.lonStr}`; };
+        reportParseFailure(res.rawText || '', `手動補點（原文讀到 ${before} 點，手動補成 ${pts.length} 點：${pts.map(fmt).join('、')}）`);
+        scheduleWorkspaceSave();
+        processAllData();
     }
 
     // 使用者確認沒讀到的那幾段不是禁航區的點：拿掉提醒、照常分享
@@ -6177,6 +6378,13 @@
                 result.coordWarningsAt = sharedFetchedAt;
             }
 
+            // Q) 範圍：線、圓、扇形、單點超出 NOTAM Q) 寫的範圍時提醒（多邊形併在 coordWarnings 裡，走預覽流程）
+            if (result.qRangeFor !== text) {
+                let q = null;
+                try { q = result.type !== 'polygon' ? qRangeCheck(text, result) : null; } catch (e) {}
+                result.qRangeOut = q && q.out.length ? q.out.map(o => ({ lat: o.lat, lon: o.lon, dist: o.dist, r: q.r })) : [];
+                result.qRangeFor = text;
+            }
             // 座標對帳：原文裡看起來像座標的，是不是都讀到了
             if (result.coordMissingFor !== text) {
                 try { result.coordMissing = findUnreadCoordFragments(text, result); } catch (e) { result.coordMissing = []; }
@@ -6208,7 +6416,8 @@
             let timeMissing = [];
             try { timeMissing = timeTextMissingDays(text, meta.timeRange); } catch (e) {}
             const coordMissing = result.coordMissingOk ? [] : (result.coordMissing || []).slice();
-            const areaData = { cardId, num, text, type: result.type, points: result.points, center: result.center, radiusNM: result.radiusNM, meta, selfCross: result.type === 'polygon' && !!result.hasSelfIntersection, timeMissing, coordMissing };
+            const qRangeOut = result.coordMissingOk ? [] : (result.qRangeOut || []).slice();
+            const areaData = { cardId, num, text, type: result.type, points: result.points, center: result.center, radiusNM: result.radiusNM, meta, selfCross: result.type === 'polygon' && !!result.hasSelfIntersection, timeMissing, coordMissing, qRangeOut };
             allParsedAreas.push(areaData);
             try { sharedOnZoneDrawn(areaData); } catch (e) {}
 
@@ -6366,17 +6575,18 @@
     // 原文裡有座標沒讀到時一併列出（例如少讀一點），標題改成「座標可能沒讀完整」或「可能沒讀完整」
     function showTimeWarnModal() {
         const timeList = allParsedAreas.filter(a => a.timeMissing && a.timeMissing.length);
-        const coordList = allParsedAreas.filter(a => a.coordMissing && a.coordMissing.length);
+        const coordList = allParsedAreas.filter(a => (a.coordMissing && a.coordMissing.length) || (a.qRangeOut && a.qRangeOut.length));
         if (!timeList.length && !coordList.length) return;
         const items = [
-            ...coordList.map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：原文還有 ${a.coordMissing.length} 組座標沒讀到：${a.coordMissing.map(f => `「${escapeHtml(f)}」`).join('、')}，地圖上畫的只有讀到的 ${a.points.length} 點。</li>`),
+            ...coordList.filter(a => a.coordMissing && a.coordMissing.length).map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：原文還有 ${a.coordMissing.length} 組座標沒讀到：${a.coordMissing.map(f => `「${escapeHtml(f)}」`).join('、')}，地圖上畫的只有讀到的 ${a.points.length} 點。</li>`),
+            ...coordList.filter(a => a.qRangeOut && a.qRangeOut.length).map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：有 ${a.qRangeOut.length} 個點離 NOTAM Q) 寫的範圍中心太遠（Q) 半徑 ${a.qRangeOut[0].r} 浬），可能打錯或讀錯。</li>`),
             ...timeList.map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：原文還提到 ${a.timeMissing.map(escapeHtml).join('、')}，但時間只讀到「${escapeHtml(a.meta.timeRange)}」。</li>`)
         ].join('');
         const n = new Set([...timeList, ...coordList]).size;
         document.getElementById('timeWarnTitle').textContent = timeList.length && coordList.length ? '⚠️ 可能沒讀完整' : coordList.length ? '⚠️ 座標可能沒讀完整' : '⚠️ 時間可能沒讀完整';
         document.getElementById('timeWarnBody').innerHTML = `<ul class="time-warn-list">${items}</ul>
             <p>${n > 1 ? '這幾筆' : '這筆'}先不分享到共享禁航區，複製簡報文字前也請對照原文。</p>
-            ${coordList.length ? '<p>座標沒讀到：請檢查那幾段的寫法，改成「使用說明」裡列的寫法再按一次「繪製禁航區」。如果那幾段不是禁航區的點（例如參考位置），在卡片下方按「照常分享」。</p>' : ''}
+            ${coordList.length ? '<p>座標沒讀到或超出範圍：請對照原文檢查，改好再按一次「繪製禁航區」。確定沒錯（例如那幾段只是參考位置），在卡片下方按「照常分享」。</p>' : ''}
             ${timeList.length ? '<p>時間沒讀完整：把原文的日期改成一天一段，例如「12月22日0800時至1700時、12月24日0800時至1700時」，再按一次「繪製禁航區」。</p>' : ''}
             <p>不再跳出這個視窗，就會自動分享。</p>`;
         openModal('timeWarnModal');
@@ -6959,7 +7169,8 @@ ${coords}
                 text: card.querySelector('.area-input').value,
                 color: colorInput ? colorInput.value : '#ff0000',
                 labelFontSize: getLabelFontSize(card.id),
-                meta: area ? { ...area.meta } : null
+                meta: area ? { ...area.meta } : null,
+                ...((() => { const r = cardParsedResults[card.id]; return r && r.manualFilled && r.rawText === card.querySelector('.area-input').value.trim() ? { manual: { type: r.type, points: r.points.map(p => [p.lat, p.lon]) } } : {}; })())
             };
         });
         return {
@@ -7046,6 +7257,16 @@ ${coords}
                 const colorInput = card.querySelector('.area-color-picker');
                 if (colorInput && c.color) { colorInput.value = c.color; syncColorButtons(); }
                 if (c.labelFontSize) setLabelFontSize(card.id, c.labelFontSize);
+                // 手動補過的點：原文沒變才套回去
+                if (c.manual && Array.isArray(c.manual.points) && (c.manual.type === 'polygon' || c.manual.type === 'line')) {
+                    const text = (c.text || '').trim();
+                    const pts = c.manual.points.filter(p => Array.isArray(p) && isFinite(p[0]) && isFinite(p[1]) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180).map(([lat, lon]) => ({ lat, lon }));
+                    if (text && pts.length >= (c.manual.type === 'line' ? 2 : 3)) {
+                        const res = parseCoordinates(text);
+                        res.rawText = text;
+                        cardParsedResults[card.id] = applyManualPoints(res, c.manual.type, pts);
+                    }
+                }
             });
 
             const f = (ws && ws.features) || {};
@@ -7318,7 +7539,7 @@ ${coords}
 
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
-            const topModal = ['timeWarnModal', 'guideModal', 'whatsNewModal', 'installModal', 'themeModal'].find(id => !document.getElementById(id).hidden);
+            const topModal = ['manualPtsModal', 'timeWarnModal', 'guideModal', 'whatsNewModal', 'installModal', 'themeModal'].find(id => !document.getElementById(id).hidden);
             if (topModal) closeModal(topModal);
             else if (!document.getElementById('welcomeModal').hidden) dismissWelcome();
             if (document.body.classList.contains('shot-mode')) exitScreenshotMode();
@@ -7715,7 +7936,7 @@ ${coords}
 
     // processAllData 每畫出一個禁航區就呼叫一次
     function sharedOnZoneDrawn(area) {
-        if (!SHARED_ZONES_URL) return;
+        if (!SHARED_ZONES_URL || IS_PREVIEW_SITE) return;
         // 單點不是禁航區，不分享
         if (area.type === 'point') return;
         // 線段交叉的多邊形多半是點的順序錯了，先不分享；按「重新排列」或改好座標、不再交叉後才上傳
@@ -7724,6 +7945,8 @@ ${coords}
         if (area.timeMissing && area.timeMissing.length) return;
         // 原文裡有座標沒讀到（例如少讀一點），先不分享；改好原文或按「不是禁航區的點」後才上傳
         if (area.coordMissing && area.coordMissing.length) return;
+        // 線、圓超出 NOTAM Q) 的範圍，先不分享
+        if (area.qRangeOut && area.qRangeOut.length) return;
         const time = sharedParseTimeRange(area.meta && area.meta.timeRange);
         if (!time || time.end < Date.now() - SHARED_KEEP_DAYS * 864e5) return;
         const geom = sharedGeom(area);
@@ -7745,7 +7968,7 @@ ${coords}
     let sharedFlushTimer = null;
     let sharedFlushing = false;
     async function sharedFlushQueue() {
-        if (!SHARED_ZONES_URL || sharedFlushing || !navigator.onLine) return;
+        if (!SHARED_ZONES_URL || IS_PREVIEW_SITE || sharedFlushing || !navigator.onLine) return;
         sharedFlushing = true;
         let uploaded = 0;
         try {
@@ -7905,7 +8128,7 @@ ${coords}
 
     (function () {
         const c = sharedLoad(SHARED_CACHE_KEY, null);
-        if (c && Array.isArray(c.zones)) { sharedZones = c.zones; sharedFetchedAt = c.at || 0; sharedCanRevoke = !!c.canRevoke; }
+        if (c && Array.isArray(c.zones)) { sharedZones = c.zones; sharedFetchedAt = c.at || 0; sharedCanRevoke = !!c.canRevoke && !IS_PREVIEW_SITE; }
     })();
 
     function sharedTodayStr(nowMs) {
@@ -7987,7 +8210,7 @@ ${coords}
             if (!data || !Array.isArray(data.zones)) throw new Error('bad data');
             sharedZones = data.zones.filter(z => z && isFinite(z.start) && isFinite(z.end) && z.geom && (z.geom.c || (z.geom.p && z.geom.p.length >= 2)));
             sharedFetchedAt = Date.now();
-            sharedCanRevoke = Array.isArray(data.features) && data.features.includes('revoke');
+            sharedCanRevoke = !IS_PREVIEW_SITE && Array.isArray(data.features) && data.features.includes('revoke');
             sharedError = '';
             const ids = new Set(sharedZones.map(z => z.id));
             [...sharedHidden].forEach(id => { if (!ids.has(id)) sharedHidden.delete(id); });
@@ -8124,7 +8347,7 @@ ${coords}
     // 伺服器只在那一列記下撤銷時間，不會刪資料，所以可以恢復。
     async function sharedRevoke(id, undo, reason) {
         const z = sharedZones.find(x => x.id === id);
-        if (!z || !SHARED_ZONES_URL || !sharedCanRevoke || sharedRevoking.has(id)) return;
+        if (!z || !SHARED_ZONES_URL || IS_PREVIEW_SITE || !sharedCanRevoke || sharedRevoking.has(id)) return;
         const name = z.title || '禁航區';
         if (!undo && reason === undefined) { openRevokeDialog(z, r => sharedRevoke(id, false, r)); return; }   // 先選原因
         if (!navigator.onLine) { showToast('目前沒有網路，連上網路後再試一次'); return; }

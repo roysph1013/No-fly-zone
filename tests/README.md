@@ -12,6 +12,7 @@
 cd tests
 npm ci
 node run-corpus.js
+node ui-checks.js   # 介面流程：預覽版不分享、正式版照常分享、手動補點
 ```
 
 ## 新增一筆

@@ -20,3 +20,6 @@ jobs:
       - name: 跑語料庫
         working-directory: tests
         run: node run-corpus.js
+      - name: 跑介面流程檢查
+        working-directory: tests
+        run: node ui-checks.js

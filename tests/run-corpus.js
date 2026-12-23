@@ -24,7 +24,7 @@ function diff(got, want) {
     else g.points.forEach((p, j) => { if (!near(p[0], w.points[j][0]) || !near(p[1], w.points[j][1])) out.push(`${tag}第 ${j + 1} 點是 ${p.join(',')}，應該是 ${w.points[j].join(',')}`); });
     if ((w.radiusNM || 0) !== (g.radiusNM || 0) && Math.abs((w.radiusNM || 0) - (g.radiusNM || 0)) > 0.02) out.push(`${tag}半徑 ${g.radiusNM}，應該是 ${w.radiusNM}`);
     if ((g.time || '') !== (w.time || '')) out.push(`${tag}時間是「${g.time}」，應該是「${w.time}」`);
-    for (const k of ['timeMissing', 'coordMissing']) if (JSON.stringify(g[k] || []) !== JSON.stringify(w[k] || [])) out.push(`${tag}${k === 'timeMissing' ? '時間沒讀完整提醒' : '座標沒讀完整提醒'}是 ${JSON.stringify(g[k] || [])}，應該是 ${JSON.stringify(w[k] || [])}`);
+    for (const k of ['timeMissing', 'coordMissing', 'qRangeOut']) if (JSON.stringify(g[k] || []) !== JSON.stringify(w[k] || [])) out.push(`${tag}${({ timeMissing: '時間沒讀完整提醒', coordMissing: '座標沒讀完整提醒', qRangeOut: '超出 Q) 範圍提醒' })[k]}是 ${JSON.stringify(g[k] || [])}，應該是 ${JSON.stringify(w[k] || [])}`);
   });
   const gp = JSON.stringify(got.pending || []), wp = JSON.stringify(want.pending || []);
   if (gp !== wp) out.push(`沒畫出來等確認的卡片是 ${gp}，應該是 ${wp}`);

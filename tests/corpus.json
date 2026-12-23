@@ -4753,5 +4753,116 @@
     }
    ]
   }
+ },
+ {
+  "id": "q-A6504-圓心打錯一度",
+  "source": "人造寫法（Q) 範圍檢查 v3.20.0）",
+  "note": "圓心經度打錯一度（12146 應為 12046），離 Q) 中心約 49 浬、Q) 半徑只有 11 浬：先不分享、卡片提醒",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "A6504/26 NOTAMN\nQ)ZSHA/QRDCA/IV/BO/W/000/999/3509N12046E011\nA)ZSHA B)2612160311 C)2612160426 \nE) A TEMPORARY DANGER AREA ESTABLISHED,THE AREA WITHIN A CIRCLE \nCENTERED AT N3509E12146 WITH RADIUS OF 20KM.VERTICAL \nLIMITS:SFC-UNL.\nF)SFC G)UNL",
+  "expect": {
+   "areas": [
+    {
+     "type": "circle",
+     "points": [
+      [
+       35.15,
+       121.76667
+      ]
+     ],
+     "radiusNM": 10.8,
+     "time": "12月16日1111時至12月16日1226時",
+     "qRangeOut": [
+      [
+       35.15,
+       121.76667
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "q-A6576-緯度全部平移",
+  "source": "人造寫法（Q) 範圍檢查 v3.20.0）",
+  "note": "四點的緯度都差了將近一度，彼此距離正常、離群點檢查抓不到，靠 Q) 範圍擋下",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "A6576/26 NOTAMN\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3943N10146E014\nA)ZLHW B)2612211828 C)2612211850 \nE) BOUNDED BY:N384700E1012900-N385700E1014500-N384000E1020400-N382900E1014800,\n BACK TO START.F)SFC G)UNL",
+  "expect": {
+   "areas": [],
+   "pending": [
+    {
+     "type": "polygon",
+     "points": 4,
+     "status": "warn",
+     "outlier": false,
+     "qrange": 4
+    }
+   ]
+  }
+ },
+ {
+  "id": "q-航段超出範圍",
+  "source": "人造寫法（Q) 範圍檢查 v3.20.0）",
+  "note": "線的一點離 Q) 中心太遠：先不分享、卡片提醒",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "Q)ZLHW/QRDCA/IV/BO/W/000/999/3943N10146E014 A)ZLHW E) N394700E1012900-N405700E1014500 SEGMENT CLSD",
+  "expect": {
+   "areas": [
+    {
+     "type": "line",
+     "points": [
+      [
+       39.78333,
+       101.48333
+      ],
+      [
+       40.95,
+       101.75
+      ]
+     ],
+     "time": "X月X日XXXX時至X月X日XXXX時",
+     "qRangeOut": [
+      [
+       40.95,
+       101.75
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "q-正常範圍不提醒",
+  "source": "人造寫法（Q) 範圍檢查 v3.20.0）",
+  "note": "點都在 Q) 半徑內，照常畫、照常分享",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "A6576/26 NOTAMN\nQ)ZLHW/QRDCA/IV/BO/W/000/999/3943N10146E014\nA)ZLHW B)2612211828 C)2612211850 \nE) BOUNDED BY:N394700E1012900-N395700E1014500-N394000E1020400-N392900E1014800,\n BACK TO START.F)SFC G)UNL",
+  "expect": {
+   "areas": [
+    {
+     "type": "polygon",
+     "points": [
+      [
+       39.78333,
+       101.48333
+      ],
+      [
+       39.95,
+       101.75
+      ],
+      [
+       39.66667,
+       102.06667
+      ],
+      [
+       39.48333,
+       101.8
+      ]
+     ],
+     "time": "12月22日0228時至12月22日0250時"
+    }
+   ]
+  }
  }
 ]
