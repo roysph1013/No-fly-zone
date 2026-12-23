@@ -194,6 +194,11 @@
         #flightModal .flight-input.bad { border-color: #e53e3e; }
         #flightModal .flight-hint { font-size: 12px; line-height: 1.5; color: #718096; }
         #flightModal .flight-hint[hidden] { display: none; }
+        #flightModal .flight-mode.disabled .flight-mode-opt { cursor: default; color: #a0aec0; }
+        #flightModal .flight-mark-empty { padding: 0 12px 10px 40px; }
+        #flightModal .flight-hide-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; cursor: pointer; font-size: 14px; }
+        #flightModal .flight-hide-opt input { width: 18px; height: 18px; margin: 0; flex-shrink: 0; accent-color: #d69e2e; }
+        #flightModal .flight-hide-hint { padding-left: 28px; }
         #flightModal .flight-err { margin-top: 6px; font-size: 13px; color: #c53030; }
         #flightModal .flight-err[hidden] { display: none; }
         .flight-arrow { background: none; border: none; }
@@ -206,6 +211,8 @@
         html[data-ui^="zx"] #flightModal .flight-select, html[data-ui^="zx"] #flightModal .flight-input { background: var(--zx-input); color: var(--zx-ink); border-color: var(--zx-line-strong); }
         html[data-ui^="zx"] #flightModal .flight-input.bad { border-color: var(--zx-danger); }
         html[data-ui^="zx"] #flightModal .flight-hint { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] #flightModal .flight-mode.disabled .flight-mode-opt { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] #flightModal .flight-hide-opt input { accent-color: var(--zx-accent); }
         html[data-ui^="zx"] #flightModal .flight-err { color: var(--zx-bad-ink); }
         html[data-ui^="zx"] #revokeModal .revoke-opt, html[data-ui^="zx"] #revokeModal .revoke-other { border-color: var(--zx-line-strong); }
         html[data-ui^="zx"] #revokeModal .revoke-other { background: var(--zx-input, var(--zx-panel)); color: var(--zx-ink); }
@@ -1873,16 +1880,17 @@
             <details class="guide-section">
                 <summary>🚀 飛行路徑</summary>
                 <ul>
-                    <li>按面板底部的「🚀 飛行路徑」，會先跳出「選擇首區（發射點）」視窗，三選一：</li>
+                    <li>按面板底部的「🚀 飛行路徑」，會先跳出「選擇首區（發射點）」視窗，選一種當首區：</li>
                     <li>發射場或發射陣地：從下拉選單選地圖上標的航天發射場或火箭軍發射陣地，從它的位置出發。</li>
                     <li>地圖上的禁航區：選一個禁航區當首區，從它的中心出發。沒選過時會預選自動判斷的首區（相距最遠的兩端中，離已知發射場較近的那一端），選單上標「推測」。</li>
+                    <li>我標記的點位：用地圖右上角「測量與繪圖工具」標的點位，或只貼一組經緯度畫出的單點，都可以選來當首區。還沒標點位時這個選項不能選。</li>
                     <li>自訂經緯度：自己輸入一組經緯度當首區，十進位、度分秒都可以（例如 40.96 100.29 或 40°57′28″N, 100°17′30″E），格式不對視窗裡會提示。</li>
                     <li>按「畫出路徑」後，路徑從首區出發，沿地球弧度（大圓，地球表面上的最短路線）朝禁航區的方向畫出去，取最貼近禁航區的方向，是一整條不轉折的弧線。地圖是平面的，所以長路徑看起來會微微彎曲。</li>
                     <li>黃色圓點是發射點，實線是飛行方向，末端的箭頭指向火箭飛去的方向；虛線是從發射點往反方向延伸 2,500 公里，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。</li>
                     <li>路徑（實線）經過臺灣防空識別區（ADIZ）時，會跳出告警，寫大約在發射後幾公里進入、在 ADIZ 內約幾公里；ADIZ 圖層沒開的話，可以按「在地圖上顯示 ADIZ」打開。點路徑的小視窗也會標出來。ADIZ 範圍跟圖層畫的藍線相同。</li>
                     <li>畫好後下方會告訴你路徑穿過哪些禁航區。點一下路徑可以看每個禁航區有沒有穿過、沒穿過的最近相距幾公里。想換首區，按提示列或小視窗的「換首區」，視窗會記得上次選的。</li>
                     <li>只用地圖上顯示中的禁航區計算，按「🙈 隱藏」的不算。只有一個禁航區時，選發射場或自訂經緯度，會從那裡往這個禁航區畫；選它自己當首區，則沿它的長邊方向往兩邊畫（單一圓形看不出方向，不能這樣選）。</li>
-                    <li>首區選了發射場或發射陣地時，地圖上只留那一個，其他航天發射場、火箭軍發射陣地和靶標區會先自動隱藏。刪除路徑、按「清空」，或按「換首區」改選別的，隱藏的就會自動出現。</li>
+                    <li>視窗下方的「只留首區，隱藏其他發射場、發射陣地和靶標區」預設勾選：首區是發射場或發射陣地時地圖上只留那一個，首區是別的就全部先隱藏。不想隱藏就取消勾選再畫。刪除路徑或按「清空」，隱藏的就會自動出現。</li>
                     <li>飛行路徑和選的首區會跟著專案一起儲存，重新打開專案時會自動畫回來。</li>
                 </ul>
             </details>
@@ -2188,6 +2196,14 @@
                         <div class="flight-hint" id="flightZoneHint"></div>
                     </div>
                 </div>
+                <div class="flight-mode" data-mode="mark">
+                    <label class="flight-mode-opt"><input type="radio" name="flightMode" value="mark" onchange="flightModeSync(true)"> 我標記的點位</label>
+                    <div class="flight-mode-body" hidden>
+                        <select id="flightMarkSelect" class="flight-select" aria-label="當首區的點位" onchange="flightModeSync()"></select>
+                        <div class="flight-hint">用地圖右上角「測量與繪圖工具」標的點位，或只貼一組經緯度畫出來的單點。</div>
+                    </div>
+                    <div class="flight-hint flight-mark-empty" id="flightMarkEmpty" hidden>還沒有標記點位。用地圖右上角的「測量與繪圖工具」標一個點，就能選它當首區。</div>
+                </div>
                 <div class="flight-mode" data-mode="custom">
                     <label class="flight-mode-opt"><input type="radio" name="flightMode" value="custom" onchange="flightModeSync(true)"> 自訂經緯度</label>
                     <div class="flight-mode-body" hidden>
@@ -2196,6 +2212,8 @@
                     </div>
                 </div>
             </div>
+            <label class="flight-hide-opt"><input type="checkbox" id="flightHideSites"> 只留首區，隱藏其他發射場、發射陣地和靶標區</label>
+            <div class="flight-hint flight-hide-hint">刪除路徑、清空或取消勾選再畫一次，就會全部顯示回來。</div>
             <div class="flight-err" id="flightErr" role="alert" hidden></div>
         </div>
         <div class="modal-footer">
@@ -2333,7 +2351,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v3.23.0', items: ['新增：飛行路徑的首區選了發射場或發射陣地時，地圖上只留那一個，其他航天發射場、火箭軍發射陣地和靶標區先自動隱藏，畫面比較乾淨。刪除路徑、清空，或換成別的首區，隱藏的就會自動出現。']},
+        { version: 'v3.23.0', items: ['新增：選首區的視窗多了「只留首區，隱藏其他發射場、發射陣地和靶標區」，預設勾選：首區是發射場或發射陣地時地圖上只留那一個，畫面比較乾淨；不想隱藏就取消勾選。刪除路徑或清空，隱藏的就會自動出現。', '新增：自己標記的點位（測量與繪圖工具標的點，或只貼一組經緯度畫出的單點）也可以選來當首區。']},
         { version: 'v3.22.2', items: ['禁航區卡片右上角的按鈕統一成同一種樣式：外面只留「顯示」「刪除」和「⋯ 更多」，三個一樣高、一樣的框線和線條圖示，手機上更好按。', '調整邊長標籤字級（A− A+）和選禁航區顏色，改到「⋯」打開的小選單裡（「標籤字級」「顏色」）；點選單外面或按 Esc 會關起來。'] },
         { version: 'v3.22.1', items: ['修正：Cloudflare 的正式網址 zone-x.roysph1013.workers.dev 被誤當成預覽版，上方出現「預覽版：不會分享到共享地圖」的黃字，畫好的禁航區也不會分享、讀不到的原文不會回報。現在這個網址跟 roysph1013.github.io 一樣是正式版。'] },
         { version: 'v3.22.0', items: ['新增：按「飛行路徑」會先跳出視窗，讓你選首區（發射點）在哪裡：可以從下拉選單選地圖上的航天發射場或火箭軍發射陣地、選一個禁航區，或自己輸入一組經緯度（十進位、度分秒都可以）。', '新增：飛行路徑經過臺灣防空識別區（ADIZ）時會跳出告警，寫大約在發射後幾公里進入、在 ADIZ 內約幾公里，可以一鍵打開 ADIZ 圖層；點路徑的小視窗也會標出來。', '改進：選發射場或自訂經緯度當首區時，地圖上全部的禁航區都會檢查有沒有被路徑穿過；只有一個禁航區時，也能看從發射場打過來會不會穿過它。', '改進：小視窗和提示列的「換發射區」改名為「換首區」，再打開視窗會記得上次選的首區。', '修正：防空識別區（ADIZ）東南角改為北緯 23 度、東經 123 度（依國防安全研究院公開報告），原本是北緯 22 度 30 分。ADIZ 圖層和飛行路徑告警都用這個範圍。']},
@@ -3315,15 +3333,16 @@
     });
     Object.values(siteLayerGroups).forEach(g => g.addTo(map)); // 預設顯示
 
-    // 飛行路徑的首區選了某個發射場或發射陣地時，地圖上只留它，其他發射場、發射陣地和靶標區先隱藏。
-    // name 為 null 時全部放回來。圖層選單的三個開關照常管整類開關。
+    // 畫飛行路徑時（選首區視窗勾了「只留首區」），其他發射場、發射陣地和靶標區先隱藏；
+    // 首區是發射場或發射陣地就只留它，首區是別的就全部隱藏。
+    // keepName：null 表示全部放回來；字串表示只留這個名字（空字串＝一個都不留）。圖層選單的三個開關照常管整類開關。
     let flightFocusSiteName = null;
-    function setFlightSiteFocus(name) {
-        flightFocusSiteName = name || null;
+    function setFlightSiteFocus(keepName) {
+        flightFocusSiteName = keepName == null ? null : String(keepName);
         launchSites.forEach(site => {
             const g = siteLayerGroups[site.kind];
             if (!g) return;
-            const keep = !flightFocusSiteName || site.name === flightFocusSiteName;
+            const keep = flightFocusSiteName === null || site.name === flightFocusSiteName;
             if (keep && !g.hasLayer(site.marker)) g.addLayer(site.marker);
             else if (!keep && g.hasLayer(site.marker)) g.removeLayer(site.marker);
         });
@@ -5277,7 +5296,8 @@
     // ============================================================
     let flightPathLayer = null;
     let flightLaunchNum = null;          // 首區是「禁航區 #幾」，跟著專案一起儲存
-    let flightLaunchPoint = null;        // 首區不是禁航區時：{ kind: 'site'（發射場／發射陣地）或 'custom'（自訂經緯度）, name, lat, lon, input }，也跟著專案儲存
+    let flightHideSites = true;          // 畫路徑時只留首區、隱藏其他發射場／陣地／靶標區（選首區視窗裡的勾選框，跟著專案儲存）
+    let flightLaunchPoint = null;        // 首區不是禁航區時：{ kind: 'site'（發射場／發射陣地）、'mark'（我標記的點位）或 'custom'（自訂經緯度）, name, lat, lon, input }，也跟著專案儲存
     let flightPickerCandidates = [];     // 選首區視窗裡列出的禁航區
     const EARTH_RADIUS_KM = 6371.0088;
     const FLIGHT_PATH_MIN_KM = 2500;     // 路徑至少畫這麼長
@@ -5589,6 +5609,13 @@
         return launchSites.filter(s => FLIGHT_SITE_KINDS.includes(s.kind));
     }
 
+    // 視窗裡「我標記的點位」：測量與繪圖工具標的點位，加上卡片只貼一組經緯度畫出的單點
+    function flightMarkChoices() {
+        const marks = drawnFeatures.points.map(f => ({ name: `點位「${f.name || '未命名點位'}」`, lat: f.lat, lon: f.lon }));
+        allParsedAreas.filter(a => a.type === 'point').forEach(a => marks.push({ name: `單點 ${flightZoneLabel(a)}`, lat: a.points[0].lat, lon: a.points[0].lon }));
+        return marks;
+    }
+
     // 點路徑小視窗或提示列的「換首區」
     function changeFlightLaunch() {
         map.closePopup();
@@ -5626,13 +5653,30 @@
             sites.map((s, i) => s.kind !== kind ? '' : `<option value="${i}"${i === pre ? ' selected' : ''}>${escapeHtml(s.name)}</option>`).join('') +
             '</optgroup>').join('');
 
+        // 我標記的點位：預選上次選的（名字和位置都一樣），沒有就選第一個；一個都沒有就不能選
+        const marks = flightMarkChoices();
+        const lp = flightLaunchPoint;
+        let preMark = lp && lp.kind === 'mark' ? marks.findIndex(m => m.name === lp.name && Math.abs(m.lat - lp.lat) < 1e-6 && Math.abs(m.lon - lp.lon) < 1e-6) : -1;
+        if (preMark < 0) preMark = 0;
+        document.getElementById('flightMarkSelect').innerHTML = marks.map((m, i) =>
+            `<option value="${i}"${i === preMark ? ' selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
+        const markBox = document.querySelector('#flightModal .flight-mode[data-mode="mark"]');
+        markBox.classList.toggle('disabled', !marks.length);
+        markBox.querySelector('input[name="flightMode"]').disabled = !marks.length;
+        document.getElementById('flightMarkEmpty').hidden = !!marks.length;
+
+        // 只留首區的勾選框：照上次的選擇
+        flightHideAtOpen = flightHideSites;
+        document.getElementById('flightHideSites').checked = flightHideSites;
+
         // 自訂經緯度：上次自訂的照原樣放回去
         const input = document.getElementById('flightCustomInput');
         input.value = flightLaunchPoint && flightLaunchPoint.kind === 'custom'
             ? (flightLaunchPoint.input || `${flightLaunchPoint.lat} ${flightLaunchPoint.lon}`) : '';
 
         // 預設選哪一種：上次選的；沒選過時，兩個以上禁航區用推測的首區，只有一個禁航區時用最近的發射場
-        const mode = flightLaunchPoint ? flightLaunchPoint.kind : (savedZone || multi ? 'zone' : 'site');
+        let mode = flightLaunchPoint ? flightLaunchPoint.kind : (savedZone || multi ? 'zone' : 'site');
+        if (mode === 'mark' && !marks.length) mode = multi ? 'zone' : 'site';
         document.querySelectorAll('#flightModal input[name="flightMode"]').forEach(r => { r.checked = r.value === mode; });
         flightModeSync();
         document.getElementById('flightModal').hidden = false;
@@ -5657,7 +5701,10 @@
         err.textContent = '';
     }
 
+    // 畫不出來、留在視窗裡時，「只留首區」照打開視窗時的設定（還沒畫就不改）
+    let flightHideAtOpen = true;
     function flightPickerError(msg, badInput) {
+        flightHideSites = flightHideAtOpen;
         const err = document.getElementById('flightErr');
         err.textContent = msg;
         err.hidden = false;
@@ -5670,8 +5717,13 @@
         if (!ok) { modal.hidden = true; return; }
         const checked = document.querySelector('#flightModal input[name="flightMode"]:checked');
         const mode = checked ? checked.value : '';
+        flightHideSites = document.getElementById('flightHideSites').checked;
         let error = '';
-        if (mode === 'site') {
+        if (mode === 'mark') {
+            const m = flightMarkChoices()[Number(document.getElementById('flightMarkSelect').value)];
+            if (!m) { flightPickerError('請選一個點位。'); return; }
+            error = drawFlightPathFrom({ isPoint: true, kind: 'mark', name: m.name, lat: m.lat, lon: m.lon }, false);
+        } else if (mode === 'site') {
             const site = flightSiteChoices()[Number(document.getElementById('flightSiteSelect').value)];
             if (!site) { flightPickerError('請選一個發射場或發射陣地。'); return; }
             error = drawFlightPathFrom({ isPoint: true, kind: 'site', name: site.name, lat: site.lat, lon: site.lon }, false);
@@ -5783,7 +5835,7 @@
         return `<div class="flight-pop"><b>🚀 從 ${escapeHtml(flightLaunchLabel(launch))} 發射</b>` +
                `<div class="fp-sub">實線：沿地球弧度（大圓）往飛行方向畫 ${Math.round(res.totalKm).toLocaleString()} 公里，箭頭是飛行方向。` +
                `虛線：從發射點往反方向延伸 ${Math.round(res.backKm).toLocaleString()} 公里，可以看是不是從陸上的發射場發射。` +
-               (launch.isPoint && launch.kind === 'site' ? '其他發射場、發射陣地和靶標區先隱藏，刪除路徑或換首區就會再出現。' : '') + `</div>` +
+               (flightHideSites ? (launch.isPoint && launch.kind === 'site' ? '其他發射場、發射陣地和靶標區先隱藏，' : '發射場、發射陣地和靶標區先隱藏，') + '刪除路徑就會再出現。' : '') + `</div>` +
                (res.adiz ? `<div class="fp-adiz">${alertIco}<span>經過臺灣 ADIZ：${res.adiz.entryKm === 0 ? '首區就在 ADIZ 內' : `發射後約 ${Math.round(res.adiz.entryKm).toLocaleString()} 公里進入`}，在 ADIZ 內約 ${Math.round(res.adiz.insideKm).toLocaleString()} 公里</span></div>` : '') +
                `<ul>${rows}</ul>` +
                `<div class="zp-row"><button class="zp-btn zp-sub" onclick="changeFlightLaunch()">換首區</button>` +
@@ -5847,8 +5899,8 @@
         }
         flightPathLayer = L.featureGroup(layers).addTo(map);
         flightPathLayer.bindPopup(flightPopupHtml(launch, res), { closeButton: false, maxWidth: 320 });
-        // 首區是發射場或發射陣地：地圖上只留它，其他先隱藏
-        setFlightSiteFocus(launch && launch.isPoint && launch.kind === 'site' ? launch.name : null);
+        // 勾了「只留首區」：首區是發射場或發射陣地就只留它，其他發射場、陣地和靶標區先隱藏
+        setFlightSiteFocus(!flightHideSites ? null : (launch && launch.isPoint && launch.kind === 'site' ? launch.name : ''));
     }
 
     // 拿掉路徑時（刪除、清空、換首區重畫前、畫不出來），隱藏的發射場、發射陣地和靶標區都放回來
@@ -7647,6 +7699,7 @@ ${coords}
             flightPath: !!(flightPathLayer && map.hasLayer(flightPathLayer)),
             flightLaunch: flightLaunchNum,
             flightLaunchPoint: flightLaunchPoint,
+            flightHideSites: flightHideSites,
             features: {
                 lines: drawnFeatures.lines.map(f => f.latlngs),
                 circles: drawnFeatures.circles.map(f => ({ center: f.center, radiusNm: f.radiusNm })),
@@ -7708,6 +7761,7 @@ ${coords}
         deleteFlightPath();
         flightLaunchNum = null;
         flightLaunchPoint = null;
+        flightHideSites = true;
         removeAllDrawnFeatures();
         document.getElementById('areaContainer').innerHTML = '';
         cardCount = 0;
@@ -7758,9 +7812,10 @@ ${coords}
                 });
                 if (metaRestored) renderAreaOutputs();
                 flightLaunchNum = ws.flightLaunch || null;
+                flightHideSites = ws.flightHideSites !== false;
                 const lp = ws.flightLaunchPoint;
                 flightLaunchPoint = lp && isFinite(lp.lat) && isFinite(lp.lon) && Math.abs(lp.lat) <= 90 && Math.abs(lp.lon) <= 180
-                    ? { kind: lp.kind === 'site' ? 'site' : 'custom', name: String(lp.name || `自訂首區 ${flightFormatLatLon(lp.lat, lp.lon)}`), lat: Number(lp.lat), lon: Number(lp.lon), ...(lp.input ? { input: String(lp.input) } : {}) }
+                    ? { kind: ['site', 'mark'].includes(lp.kind) ? lp.kind : 'custom', name: String(lp.name || `自訂首區 ${flightFormatLatLon(lp.lat, lp.lon)}`), lat: Number(lp.lat), lon: Number(lp.lon), ...(lp.input ? { input: String(lp.input) } : {}) }
                     : null;
                 if (ws.flightPath && allParsedAreas.length) generateFlightPath(true);
             }

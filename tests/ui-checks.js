@@ -222,7 +222,7 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     d.getElementById('flightCustomInput').value = '22 30 00 118 00 00';
     P.run('closeFlightLaunchPicker(true)');
     const lp = P.run('JSON.stringify(flightLaunchPoint)');
-    check('換成自訂經緯度後發射場全部回來', shownSites().split(',').length === 14, shownSites());
+    check('首區是自訂經緯度、勾著只留首區時，發射場全部隱藏', shownSites() === '', shownSites());
     check('自訂經緯度（度分秒）畫出路徑', modal().hidden && drawn() && /"kind":"custom"/.test(lp) && /"lat":22\.5,/.test(lp) && /自訂首區 22\.5000°N 118\.0000°E 發射/.test(popup()), lp);
     P.run('closeAdizWarn(false)');
     const ws = P.run('JSON.stringify(collectWorkspace())');
@@ -271,6 +271,27 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     check('存專案再打開，路徑畫回來也只留選的發射陣地', drawn() && shownSites() === '陝西神木發射陣地', shownSites());
     P.run('deleteFlightPath()');
     check('刪除路徑後發射場全部回來', !drawn() && shownSites().split(',').length === 14, shownSites());
+    // 只留首區的勾選框：取消勾選就全部顯示
+    P.run('changeFlightLaunch()');
+    check('只留首區預設勾選', d.getElementById('flightHideSites').checked === true);
+    d.getElementById('flightHideSites').checked = false;
+    P.run('closeFlightLaunchPicker(true)'); P.run('closeAdizWarn(false)');
+    check('取消勾選只留首區，發射場全部顯示', drawn() && shownSites().split(',').length === 14 && !/先隱藏/.test(popup()), shownSites());
+    { const ws3 = P.run('JSON.stringify(collectWorkspace())'); P.run(`loadWorkspace(${ws3})`); }
+    check('存專案再打開，取消勾選的設定還在', P.run('flightHideSites') === false && shownSites().split(',').length === 14);
+    // 我標記的點位當首區
+    P.run('changeFlightLaunch()');
+    check('沒有標記點位時不能選我標記的點位', d.querySelector('#flightModal input[value="mark"]').disabled && !d.getElementById('flightMarkEmpty').hidden);
+    P.run('closeFlightLaunchPicker(false)');
+    P.run(`promptAndRegisterPoint(L.latLng(30.5, 104.0), '成都測試點')`);
+    P.run('changeFlightLaunch()');
+    check('有標記點位就能選、列出名字', !d.querySelector('#flightModal input[value="mark"]').disabled && /成都測試點/.test(d.getElementById('flightMarkSelect').textContent), d.getElementById('flightMarkSelect').textContent);
+    pick('mark'); d.getElementById('flightHideSites').checked = true;
+    P.run('closeFlightLaunchPicker(true)'); P.run('closeAdizWarn(false)');
+    check('選標記的點位當首區畫出路徑、發射場全部先隱藏', drawn() && /點位「成都測試點」 發射/.test(popup()) && P.run('flightLaunchPoint.kind') === 'mark' && shownSites() === '', popup().slice(0, 160));
+    P.run('changeFlightLaunch()');
+    check('再打開會記得選的點位', mode() === 'mark' && /成都測試點/.test(d.getElementById('flightMarkSelect').selectedOptions[0].textContent));
+    P.run('closeFlightLaunchPicker(false)');
     check('沒有程式錯誤（飛行路徑）', P.state.errors.length === 0 && P.state.alerts.length === 0, [P.state.errors, P.state.alerts]);
   }
   // 禁航區卡片標題列：外面只有顯示、刪除、更多；字級和顏色在更多選單
