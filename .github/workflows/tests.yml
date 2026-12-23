@@ -1,0 +1,22 @@
+# 每次推上 GitHub（任何分支）或開 PR，自動跑回歸測試：
+# 把 tests/corpus.json 的每段原文貼進網頁畫一次，結果要跟語料庫一樣。
+# 結果在 GitHub 的 Actions 分頁；失敗時 commit 旁邊會出現紅色叉叉。
+name: 回歸測試
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 安裝測試工具
+        working-directory: tests
+        run: npm ci --no-audit --no-fund
+      - name: 跑語料庫
+        working-directory: tests
+        run: node run-corpus.js
