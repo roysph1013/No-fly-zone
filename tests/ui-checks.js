@@ -53,7 +53,7 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     P.run('manualPtsApply()');
     const areas = P.run('allParsedAreas').map(a => [a.type, a.points.length]);
     check('按畫出來就畫成多邊形 3 點', JSON.stringify(areas) === '[["polygon",3]]', areas);
-    check('卡片標示這些點是手動補的', /手動補的/.test(d.getElementById('status-' + id).textContent));
+    check('卡片標示這些點有手動修改', /手動修改/.test(d.getElementById('status-' + id).textContent));
     P.run(`openManualPoints('${id}')`); P.run(`manualAddRow('亂打')`); P.run('manualPtsApply()');
     check('讀不懂的行會擋下並說是第幾點', !d.getElementById('manualPtsModal').hidden && /第 4 點/.test(d.getElementById('manualPtsErr').textContent));
     P.run(`closeModal('manualPtsModal')`);
@@ -68,6 +68,106 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     P.run('manualPtsApply()');
     check('手填打錯一點會被離群點檢查擋下', P.run('allParsedAreas').length === 0);
     check('沒有程式錯誤', P.state.errors.length === 0, P.state.errors);
+  }
+  // 4. 座標沒讀完整時也能手動補點：讀不懂的那段照原文順序放進列表
+  {
+    const P = loadPage(HTML);
+    await wait(400);
+    const d = P.w.document;
+    const rows = () => [...d.querySelectorAll('#manualPtsRows .manual-row')];
+    const vals = () => rows().map(r => r.querySelector('input').value);
+    const LAST = `測試航警5/26，12月24日0800時至1700時在下列各點連線範圍內：\n25-30N 121-30E\n25-00N 122-00E\n24-30N 121-45E\n24-15N 121-00`;
+    P.draw([LAST], { now: Date.UTC(2026, 11, 23, 4) });
+    let id = d.querySelector('.area-card').id;
+    const st = () => d.getElementById('status-' + id).textContent;
+    check('座標沒讀完整的提醒有手動補點按鈕', /座標可能沒讀完整/.test(st()) && /手動補點/.test(st()));
+    P.run(`openManualPoints('${id}')`);
+    check('讀到的 3 點加讀不懂的那段照順序放好', JSON.stringify(vals()) === JSON.stringify(['25-30.00N 121-30.00E', '25-00.00N 122-00.00E', '24-30.00N 121-45.00E', '24-15N 121-00']), vals());
+    check('讀不懂的那行標黃、顯示讀不懂', rows()[3].classList.contains('manual-row-frag') && /讀不懂/.test(rows()[3].textContent));
+    const inp = rows()[3].querySelector('input'); inp.value = '24-15N 121-00E'; inp.dispatchEvent(new P.w.Event('input'));
+    P.run('manualPtsApply()');
+    let areas = P.run('allParsedAreas').map(a => [a.type, a.points.length, (a.coordMissing || []).length]);
+    check('補好後畫成 4 點、不再提醒沒讀完整', JSON.stringify(areas) === '[["polygon",4,0]]' && !/座標可能沒讀完整/.test(st()), [areas, st().slice(0, 120)]);
+    const MID = `測試航警6/26，12月24日0800時至1700時在下列各點連線範圍內：\n25-30N 121-30E\n25-00N 122-00\n24-30N 121-00E\n24-15N 121-45E`;
+    P.draw([MID]);
+    id = d.querySelector('.area-card').id;
+    P.run(`openManualPoints('${id}')`);
+    check('讀不懂的在中間也放回原本的位置', vals()[1] === '25-00N 122-00' && rows()[1].classList.contains('manual-row-frag') && vals().length === 4, vals());
+    const inp2 = rows()[1].querySelector('input'); inp2.value = '25-00N 132-00E';
+    P.run('manualPtsApply()');
+    check('補成打錯的座標會被離群點檢查擋下', P.run('allParsedAreas').length === 0 && /特別遠/.test(st()), st().slice(0, 160));
+    const LINE = `Q)ZLHW/QRDCA/IV/BO/W/000/999/3943N10146E014 A)ZLHW E) N394700E1012900-N405700E1014500 SEGMENT CLSD`;
+    P.draw([LINE]);
+    id = d.querySelector('.area-card').id;
+    check('超出 Q) 範圍的提醒也有手動補點按鈕', /超出 NOTAM Q\) 的範圍/.test(st()) && /手動補點/.test(st()));
+    check('沒有程式錯誤（座標補點）', P.state.errors.length === 0, P.state.errors);
+  }
+  // 5. 讀成功的卡片也能改點（以防讀錯、讀漏）；正式版已分享過的會提醒原本那筆要撤銷
+  {
+    const P = loadPage(HTML, { url: 'https://roysph1013.github.io/No-fly-zone/' });
+    await wait(400);
+    const d = P.w.document;
+    const rows = () => [...d.querySelectorAll('#manualPtsRows .manual-row')];
+    P.draw([ZONE], { now: Date.UTC(2026, 11, 20) });
+    let id = d.querySelector('.area-card').id;
+    const st = () => d.getElementById('status-' + id).textContent;
+    check('讀成功的卡片有改點按鈕', /✅/.test(st()) && /改點/.test(st()));
+    await wait(1800);
+    P.run(`openManualPoints('${id}')`);
+    check('改點視窗帶入讀到的 3 點、標題是改點', rows().length === 3 && /改點/.test(d.getElementById('manualPtsTitle').textContent), rows().length);
+    check('已分享過的會提醒改點後原本那筆要撤銷', !d.getElementById('manualPtsShared').hidden && /撤銷/.test(d.getElementById('manualPtsShared').textContent));
+    P.run(`manualAddRow('25-00N 121-00E')`);
+    P.run('manualPtsApply()');
+    let areas = P.run('allParsedAreas').map(a => [a.type, a.points.length]);
+    check('加一點後畫成 4 點、標示有手動修改', JSON.stringify(areas) === '[["polygon",4]]' && /手動修改/.test(st()), areas);
+    // 圓：改半徑、改圓心
+    P.draw([`測試航警10/26，12月24日0800時至1700時，以25-30.00N 121-30.00E為中心，半徑10海里圓形區域內，禁止駛入。`]);
+    id = d.querySelector('.area-card').id;
+    areas = P.run('allParsedAreas').map(a => [a.type, a.radiusNM]);
+    P.run(`openManualPoints('${id}')`);
+    check('圓的改點帶入圓心和半徑', areas[0] && areas[0][0] === 'circle' && rows().length === 1 && d.getElementById('manualRadius').value === String(areas[0][1]) && !d.getElementById('manualRadiusRow').hidden, [areas, rows().length, d.getElementById('manualRadius').value]);
+    d.getElementById('manualRadius').value = '20'; d.getElementById('manualRadiusUnit').value = 'km';
+    P.run('manualPtsApply()');
+    areas = P.run('allParsedAreas').map(a => [a.type, a.radiusNM]);
+    check('圓半徑改成 20 公里（約 10.8 浬）', JSON.stringify(areas) === '[["circle",10.8]]', areas);
+    P.run(`openManualPoints('${id}')`); d.getElementById('manualRadius').value = '';
+    P.run('manualPtsApply()');
+    check('圓沒填半徑會擋下', !d.getElementById('manualPtsModal').hidden && /半徑/.test(d.getElementById('manualPtsErr').textContent));
+    P.run(`closeModal('manualPtsModal')`);
+    // 單點
+    P.draw([`40 57 28 100 17 30`]);
+    id = d.querySelector('.area-card').id;
+    P.run(`openManualPoints('${id}')`);
+    rows()[0].querySelector('input').value = '40-57N 100-18E';
+    P.run('manualPtsApply()');
+    areas = P.run('allParsedAreas').map(a => [a.type, a.points.length]);
+    check('單點也能改', JSON.stringify(areas) === '[["point",1]]' && /手動修改/.test(st()), areas);
+    check('沒有程式錯誤（改點）', P.state.errors.length === 0, P.state.errors);
+  }
+  // 6. 禁航區小視窗：一打開就列座標（預設度分秒），選格式只換預覽，按「複製」才複製
+  {
+    const P = loadPage(HTML);
+    await wait(400);
+    const d = P.w.document;
+    P.run(`copyTextToClipboard = function (t) { window.__copied = t; }`);
+    P.draw([ZONE], { now: Date.UTC(2026, 11, 20) });
+    const id = d.querySelector('.area-card').id;
+    P.run(`openZoneActionPopup('${id}', L.latLng(25, 121.5))`);
+    const box = () => d.querySelector('.leaflet-popup .zone-pop');
+    const list = () => [...box().querySelectorAll('.zp-list li')].map(li => li.textContent);
+    check('小視窗一打開就列出 3 組座標', !!box() && list().length === 3, box() && box().textContent.slice(0, 200));
+    check('預設是度分秒', /度分秒/.test(box().querySelector('.zp-coords-head').textContent) && /^25°30'00"N/.test(list()[0] || ''), list());
+    P.run(`toggleZoneCopyPick(document.querySelector('.leaflet-popup .zp-copy'))`);
+    P.run(`zonePickFmt(document.querySelector('.leaflet-popup .zp-fmt[data-fmt="dec"]'), 'dec')`);
+    check('選十進位只換預覽、還沒複製', list()[0] === '25.5000, 121.5000' && P.run('window.__copied') === undefined, list());
+    P.run(`closeZoneCopyPick(document.querySelector('.leaflet-popup .zp-pick-cancel'), true)`);
+    check('按取消改回原本的格式', /^25°30'00"N/.test(list()[0] || ''), list());
+    P.run(`toggleZoneCopyPick(document.querySelector('.leaflet-popup .zp-copy'))`);
+    P.run(`zonePickFmt(document.querySelector('.leaflet-popup .zp-fmt[data-fmt="notam"]'), 'notam')`);
+    const notamFirst = list()[0];
+    P.run(`document.querySelector('.leaflet-popup .zp-pick-copy').click()`);
+    check('按複製就複製預覽的格式', P.run('window.__copied') === list().join('\n') && list()[0] === notamFirst && P.run('zoneCoordFmt') === 'notam', [P.run('window.__copied'), list()]);
+    check('沒有程式錯誤（座標預覽）', P.state.errors.length === 0, P.state.errors);
   }
   let bad = 0;
   for (const r of results) { console.log((r.ok ? '✓ ' : '✗ ') + r.name); if (!r.ok) { bad++; if (r.detail !== undefined) console.log('   ', JSON.stringify(r.detail).slice(0, 400)); } }
