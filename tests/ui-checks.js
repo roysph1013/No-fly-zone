@@ -36,6 +36,15 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     P.draw([FAIL]);
     check('正式版讀不到會送錯誤回報', posts(P, REPORT) >= 1, P.state.fetches);
   }
+  // 2b. Cloudflare 的正式網址（Worker 叫 zone-x）也是正式版
+  {
+    const P = loadPage(HTML, { url: 'https://zone-x.roysph1013.workers.dev/', realReport: true });
+    await wait(400);
+    check('zone-x.roysph1013.workers.dev 是正式版、沒有預覽版標示', P.run('IS_PREVIEW_SITE') === false && P.w.document.getElementById('previewSiteNote').hidden);
+    P.draw([ZONE], { now: Date.UTC(2026, 11, 20) });
+    await wait(1800);
+    check('zone-x 網址畫成功會上傳共享地圖', posts(P, SHARED) >= 1, P.state.fetches);
+  }
   // 3. 手動補點
   {
     const P = loadPage(HTML);
