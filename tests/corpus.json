@@ -4521,5 +4521,119 @@
     }
    ]
   }
+ },
+ {
+  "id": "wp-W112-HTN-ADMUX",
+  "source": "人造寫法（航路點白名單 v3.19.0）",
+  "note": "引號內的助航設施代號接連字號，查表畫線",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "E) SEGMENT OF ATS RTE CLSD: W112 : HOTAN VOR 'HTN'-ADMUX. F)FL000 G)FL500",
+  "expect": {
+   "areas": [
+    {
+     "type": "line",
+     "points": [
+      [
+       37.03852,
+       79.86493
+      ],
+      [
+       38.87833,
+       90.95833
+      ]
+     ],
+     "time": "X月X日XXXX時至X月X日XXXX時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wp-Y1-SADAN-MAGOD",
+  "source": "人造寫法（航路點白名單 v3.19.0）",
+  "note": "航路代號後接冒號、兩代號連字號，查表畫線",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "E) SEGMENT OF ATS RTE CLSD: Y1 :SADAN-MAGOD",
+  "expect": {
+   "areas": [
+    {
+     "type": "line",
+     "points": [
+      [
+       40.07667,
+       86
+      ],
+      [
+       38.68333,
+       90.70167
+      ]
+     ],
+     "time": "X月X日XXXX時至X月X日XXXX時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wp-沒有連字號-SADAN-MAGOD",
+  "source": "人造寫法（航路點白名單 v3.19.0）",
+  "note": "沒有連字號，但文字在講航路、對照表查得到，照樣畫線",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "E) ATS RTE SEGMENT CLSD SADAN MAGOD",
+  "expect": {
+   "areas": [
+    {
+     "type": "line",
+     "points": [
+      [
+       40.07667,
+       86
+      ],
+      [
+       38.68333,
+       90.70167
+      ]
+     ],
+     "time": "X月X日XXXX時至X月X日XXXX時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wp-W271-查無",
+  "source": "人造寫法（航路點白名單 v3.19.0）",
+  "note": "航路格式但對照表查不到：解析失敗並列出查無的代號（不能多列 QZLHW、AZLHW 這類雜訊）",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "QZLHW/QARLC/IV/NBO/E/000/999/ AZLHW B)2610210755 C)2610210845 E) FL SEGMENT OF ATS RTE CLSD:1. W271: GOVSA - BOTKI.\n2. W270:LIKMI - BUVEM.",
+  "expect": {
+   "areas": [],
+   "pending": [
+    {
+     "type": "polygon",
+     "points": 0,
+     "status": "fail",
+     "outlier": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "wp-白名單-英文說明句不算航路點",
+  "source": "人造寫法（航路點白名單 v3.19.0）",
+  "note": "「GPS JAMMING TEST」不是航路點；只有一組座標時畫成單點",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "GPS JAMMING TEST 25-30N 121-30E",
+  "expect": {
+   "areas": [
+    {
+     "type": "point",
+     "points": [
+      [
+       25.5,
+       121.5
+      ]
+     ],
+     "time": "X月X日XXXX時至X月X日XXXX時"
+    }
+   ]
+  }
  }
 ]

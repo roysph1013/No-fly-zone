@@ -1616,7 +1616,7 @@
                     <li>座標前面有條列編號或點位標籤也沒關係，例如 <code>1. 25-30.00N 121-30.00E</code>、<code>2、…</code>、<code>(3) …</code>、<code>P1 …</code>、<code>點1 …</code>，編號會自動略過。</li>
                     <li>只貼經緯度也可以：一行一個點，3 點以上會畫成多邊形、2 點畫成線、只有 1 個點就在地圖上畫一個圓點（例如 <code>40°57′28″N 100°17′30″E</code> 或 <code>40 57 28 100 17 30</code>）。上面幾種寫法都行，也可以只用空白分隔，例如 <code>27 120.83</code>（十進位）、<code>27 00 00 120 50 00</code>（度 分 秒 度 分 秒）、<code>27 00 120 50</code>（度 分 度 分）。只用空白分隔時，前面一半當緯度、後面一半當經度；如果有一行前面的度數超過 90，就知道整份是經度寫在前面，會自動對調。度分秒、度分這兩種寫法連續 3 行以上時，前後夾著航警編號或時間也讀得到。單點不會算飛行路徑，也不會分享到共享禁航區；原文寫了「諸點連線」「範圍」等區域描述卻只讀到 1 個點時，代表其他點沒讀到，會顯示解析失敗，不會畫成點。</li>
                     <li>形狀：多邊形（幾點連線）、圓形（以…為中心、半徑…海里或公里；寫成「海浬」「海裡」「海哩」也可以）、扇形、兩點連線的航段管制。</li>
-                    <li>不支援：只有航路點代號（例如 PANDI、NOBEN）、沒有經緯度的原文，請改貼經緯度。</li>
+                    <li>航路點代號：航段管制寫成航路格式時（例如 <code>Y1: SADAN - MAGOD</code>、<code>VOR 'HTN'-ADMUX</code>），會用內建的航路點對照表換算成座標畫線（非官方資料，僅供參考）。對照表查不到的代號會列出來，請改貼經緯度。其他英文說明字（例如 LOCAL ATC）不會被當成航路點。</li>
                 </ul>
             </details>
 
@@ -2138,7 +2138,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v3.19.0', items: ['新增：座標對帳。原文裡看起來像座標的每一組，都會核對有沒有讀進去；有沒讀到的（例如一則航警寫了 4 點、只讀到 3 點），卡片下方會標出是哪一段，按「繪製禁航區」也會跳出視窗提醒，這筆先不分享到共享禁航區。那幾段如果本來就不是禁航區的點（例如參考位置），按卡片下方的「照常分享」。', '新增：解析失敗時，如果原文裡有看起來像座標、卻讀不懂的片段，會直接列出來，比較好找哪裡寫法不一樣。'] },
+        { version: 'v3.19.0', items: ['新增：座標對帳。原文裡看起來像座標的每一組，都會核對有沒有讀進去；有沒讀到的（例如一則航警寫了 4 點、只讀到 3 點），卡片下方會標出是哪一段，按「繪製禁航區」也會跳出視窗提醒，這筆先不分享到共享禁航區。那幾段如果本來就不是禁航區的點（例如參考位置），按卡片下方的「照常分享」。', '新增：解析失敗時，如果原文裡有看起來像座標、卻讀不懂的片段，會直接列出來，比較好找哪裡寫法不一樣。', '改進：只有寫成航路格式的代號（例如「W271: GOVSA - BOTKI」「VOR \'HTN\'」），或文字在講航路、對照表也查得到的代號，才會當成航路點。其他英文說明字（例如「ALL ACFT FLW LOCAL ATC INSTRUCTION」「GPS JAMMING TEST」）不會再被當成查不到的航路點，整筆擋下。'] },
         { version: 'v3.18.0', items: ['新增：只貼一組經緯度（例如「40°57′28″N 100°17′30″E」或「40 57 28 100 17 30」）時，會在地圖上畫一個圓點，不再顯示解析失敗。兩組畫成線、三組以上畫成面，跟以前一樣。單點不算飛行路徑，也不分享到共享禁航區。', '修正：同一個區域寫了好幾個時段（例如浙航警「12月23日1130時至1600時、12月25日1230時至1400時在…諸點連線」），不會再被當成多個禁航區擋下，會照常畫出來，時間寫成兩段。', '修正：一則航警裡真的有兩個區域、各有自己的時段時（例如 12月23日和25日一區、12月24日另一區），按「繪製禁航區」會問要不要拆成兩張卡片，兩張都會帶上「進行軍事活動，禁止駛入」。', '修正：NOTAM 的 Q) 和 E) 寫在同一行時（例如 A6669），不會再讀不到座標、誤報「查無航路點 LOCAL、ATC」。', '修正：NOTAM 的 D) 每段都寫完整日期時間時（例如澳洲的 D9067「2612211831 TO 2612211908」三段），時間會照 D) 分成三段，不會再寫成從第一天連續到最後一天。'] },
         { version: 'v3.17.4', items: ['修正：座標只用空格分隔度分秒、沒寫 N 和 E 時（例如「39 47 00 101 29 00」一行一點），前後就算夾著航警編號或時間（例如「ZLHW-A6576」「(12月22日0228至0250時）」），也讀得到了。經度寫在前面（例如「101 29 00 39 47 00」）也會自動判斷。', '修正：上一行是航警編號（例如「ZLHW-A6576」）時，下一行的第一個點不會再被讀壞而少一個點。'] },
         { version: 'v3.17.3', items: ['歷次更新重點裡不再標出舊的版本號，只顯示新的三段式版本號。'] },
@@ -4358,8 +4358,21 @@
             'HOTAN','DUNHUANG','URUMQI','KASHGAR','LANZHOU','BEIJING','SHANGHAI','GUANGZHOU',
             // NOTAM 欄位／FIR／Q 碼等雜訊
             'ZWUQ','ZLHW','ZSHA','ZGZU','ZUGU','ZBAA','ZPPP','ZYSH','ZJSY','RPHI','QARLT',
-            'QARLC','QRDCA','QRTCA','QWMLW','NOTAMR','NOTAMC','ZLDH','ZWTN'
+            'QARLC','QRDCA','QRTCA','QWMLW','NOTAMR','NOTAMC','ZLDH','ZWTN',
+            // 時間、高度寫法（MON-FRI、SFC-AMSL 這種連字號寫法不是航路點）
+            'MON','TUE','WED','THU','FRI','SAT','SUN','JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC',
+            'DAILY','EXC','AMSL','AGL','MSL','STD','HJ','HN','SR','SS'
         ]);
+
+        // 白名單：只有「寫成航路點的樣子」的代號才算航路點，其他英文字一律忽略，不必再一個字一個字加進上面的排除清單。
+        // 算航路點的寫法：引號內（VOR 'HTN'）、航路代號後面接冒號（W271: GOVSA、Y1 :SADAN）、
+        // 兩個代號用連字號連起來（GOVSA - BOTKI）、BTN／BETWEEN X AND Y。
+        // 文字裡有航路關鍵字（SEGMENT、RTE、AWY、航路…）時，對照表查得到的代號也算（例如只寫「SADAN MAGOD」）。
+        const structural = new Set(quotedIdents);
+        for (const m of text.matchAll(/\b[A-Z]{1,2}\d{1,4}\s*:\s*([A-Z]{3,5})\b/g)) structural.add(m[1]);
+        for (const m of text.matchAll(/(?<![A-Za-z0-9])([A-Z]{3,5})\s*[-–—]\s*(?=([A-Z]{3,5})(?![A-Za-z0-9]))/g)) { structural.add(m[1]); structural.add(m[2]); }
+        for (const m of text.matchAll(/\b(?:BTN|BETWEEN)\s+([A-Z]{3,5})\s+(?:AND|&)\s+([A-Z]{3,5})\b/g)) { structural.add(m[1]); structural.add(m[2]); }
+        const routeContext = /SEGMENT|\bATS\b|\b(?:RTE|ROUTE|AWY|AIRWAY)\b|航路|航线|航線/i.test(text);
 
         const candidates = [
             ...quotedIdents,
@@ -4370,12 +4383,13 @@
             if (seen.has(ident)) return;
             if (stopWords.has(ident)) return;
             if (routeCodePattern.test(ident)) return;
-            seen.add(ident);
-
-            const hit = lookupWaypoint(ident);
+            const isStructural = structural.has(ident);
+            const hit = (isStructural || routeContext) ? lookupWaypoint(ident) : null;
             if (hit) {
+                seen.add(ident);
                 resolved.push(hit);
-            } else {
+            } else if (isStructural) {
+                seen.add(ident);
                 unresolved.push(ident);
             }
         });
