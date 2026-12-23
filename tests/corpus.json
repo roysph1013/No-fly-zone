@@ -4635,5 +4635,123 @@
     }
    ]
   }
+ },
+ {
+  "id": "wp-臺北FIR-TONGA-KADLO",
+  "source": "人造寫法（航路點臺灣香港 v3.19.0）",
+  "note": "臺北飛航情報區的航路點（12/23 從 OpenNav 加入）",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "A1234/26 NOTAMN\nQ)RCAA/QARLC/IV/NBO/E/000/999/\nA)RCAA B)2612240000 C)2612241200\nE)SEGMENT OF ATS RTE CLSD: M750: TONGA - KADLO.",
+  "expect": {
+   "areas": [
+    {
+     "type": "line",
+     "points": [
+      [
+       23.1774,
+       119.5911
+      ],
+      [
+       22.95506,
+       118.54172
+      ]
+     ],
+     "time": "12月24日0800時至12月24日2000時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wp-香港FIR-SIKOU-ELATO",
+  "source": "人造寫法（航路點臺灣香港 v3.19.0）",
+  "note": "香港飛航情報區的航路點（12/23 從 OpenNav 加入）",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "Q)VHHK/QARLC/IV/NBO/E/000/999/ A)VHHK E) ATS RTE A461 SEGMENT CLSD: A461: SIKOU - ELATO",
+  "expect": {
+   "areas": [
+    {
+     "type": "line",
+     "points": [
+      [
+       20.84333,
+       111.5
+      ],
+      [
+       22.33333,
+       117.5
+      ]
+     ],
+     "time": "X月X日XXXX時至X月X日XXXX時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wp-同名BAKER-看A欄是香港",
+  "source": "人造寫法（航路點臺灣香港 v3.19.0）",
+  "note": "BAKER 臺灣、香港各有一個，A) 寫 VHHK 就用香港的",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "Q)VHHK/QARLC A)VHHK E) SEGMENT OF ATS RTE CLSD: A1: BAKER - MANGO",
+  "expect": {
+   "areas": [
+    {
+     "type": "line",
+     "points": [
+      [
+       21.21722,
+       114.65194
+      ],
+      [
+       21.61361,
+       114.51472
+      ]
+     ],
+     "time": "X月X日XXXX時至X月X日XXXX時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wp-同名BAKER-看同段COPRA是臺灣",
+  "source": "人造寫法（航路點臺灣香港 v3.19.0）",
+  "note": "沒寫飛航情報區，COPRA 只在臺灣，所以 BAKER 用臺灣的",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "E) SEGMENT OF ATS RTE CLSD: BAKER - COPRA",
+  "expect": {
+   "areas": [
+    {
+     "type": "line",
+     "points": [
+      [
+       25.64329,
+       121.87991
+      ],
+      [
+       25.72557,
+       121.87991
+      ]
+     ],
+     "time": "X月X日XXXX時至X月X日XXXX時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "wp-同名BAKER-ROBIN-看不出",
+  "source": "人造寫法（航路點臺灣香港 v3.19.0）",
+  "note": "BAKER、ROBIN 臺灣香港都有、又沒寫飛航情報區：不猜，列成同名代號查不到",
+  "now": "2026-12-20T08:00+08:00",
+  "text": "E) SEGMENT OF ATS RTE CLSD: BAKER - ROBIN",
+  "expect": {
+   "areas": [],
+   "pending": [
+    {
+     "type": "polygon",
+     "points": 0,
+     "status": "fail",
+     "outlier": false
+    }
+   ]
+  }
  }
 ]
