@@ -261,6 +261,43 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     P.run('closeAdizWarn(false)');
     check('沒有程式錯誤（飛行路徑）', P.state.errors.length === 0 && P.state.alerts.length === 0, [P.state.errors, P.state.alerts]);
   }
+  // 禁航區卡片標題列：外面只有顯示、刪除、更多；字級和顏色在更多選單
+  {
+    const P = loadPage(HTML);
+    await wait(400);
+    const d = P.w.document;
+    P.draw([ZONE], { now: Date.UTC(2026, 11, 20) });
+    const card = d.querySelector('.area-card'), id = card.id;
+    const outside = [...card.querySelectorAll('.header-actions > button')].map(b => b.className);
+    check('卡片標題列外面只有顯示、刪除、更多', JSON.stringify(outside) === JSON.stringify(['btn-vis card-btn', 'btn-del card-btn', 'card-btn card-more-btn']), outside);
+    const menu = d.getElementById('menu-' + id), more = d.getElementById('more-' + id);
+    check('字級和顏色在更多選單裡', menu.hidden && menu.contains(d.getElementById('label-size-' + id)) && menu.contains(d.getElementById('colorbtn-' + id)) && menu.contains(d.getElementById('color-' + id)));
+    const EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+    check('卡片標題列用線條圖示、沒有 emoji', !EMO.test(card.querySelector('.area-header').innerHTML) && /#zxi-eye"/.test(card.innerHTML) && /#zxi-trash"/.test(card.innerHTML) && /#zxi-more"/.test(card.innerHTML) && d.getElementById('zxi-palette'));
+    more.click();
+    check('按更多打開選單', !menu.hidden && more.getAttribute('aria-expanded') === 'true');
+    menu.querySelectorAll('.lbl-size-btn')[1].click();
+    check('選單裡按 A+ 會放大標籤字級、選單不關', +d.getElementById('label-size-' + id).textContent > 12 && !menu.hidden, d.getElementById('label-size-' + id).textContent);
+    d.getElementById('colorbtn-' + id).click();
+    check('選單裡按色塊打開顏色面板', !d.getElementById('colorPopover').hidden && !menu.hidden);
+    P.run(`pickAreaColor('#2962ff')`);
+    check('選了顏色會套用、選單還開著', d.getElementById('color-' + id).value === '#2962ff' && /#2962ff/.test(d.getElementById('colorbtn-' + id).style.cssText) && !menu.hidden);
+    d.body.click();
+    check('點選單外面會關起來', menu.hidden && more.getAttribute('aria-expanded') === 'false');
+    more.click();
+    d.dispatchEvent(new P.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    check('按 Esc 關選單', menu.hidden);
+    const vis = d.getElementById('btn-vis-' + id);
+    vis.click();
+    check('按顯示會變成隱藏（虛線框、劃掉的眼睛）', /隱藏/.test(vis.textContent) && vis.classList.contains('hidden-state') && /#zxi-eye-off"/.test(vis.innerHTML));
+    vis.click();
+    check('再按一次顯示回來', /顯示/.test(vis.textContent) && !vis.classList.contains('hidden-state') && /#zxi-eye"/.test(vis.innerHTML));
+    P.run('addAreaCard()');
+    const ids = [...d.querySelectorAll('.area-card')].map(c => c.id);
+    d.getElementById('more-' + ids[0]).click(); d.getElementById('more-' + ids[1]).click();
+    check('一次只開一張卡片的選單', d.getElementById('menu-' + ids[0]).hidden && !d.getElementById('menu-' + ids[1]).hidden);
+    check('沒有程式錯誤（卡片標題列）', P.state.errors.length === 0 && P.state.alerts.length === 0, [P.state.errors, P.state.alerts]);
+  }
   let bad = 0;
   for (const r of results) { console.log((r.ok ? '✓ ' : '✗ ') + r.name); if (!r.ok) { bad++; if (r.detail !== undefined) console.log('   ', JSON.stringify(r.detail).slice(0, 400)); } }
   console.log(bad ? `\n${bad} 項不對` : `\n介面流程 ${results.length} 項都對 ✓`);

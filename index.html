@@ -1490,6 +1490,45 @@
         html[data-ui^="zx"] :is(input[type="checkbox"], input[type="radio"]):focus-visible { outline: 2px solid var(--zx-accent); outline-offset: 2px; }
         html[data-ui^="zx"] :is(input[type="text"], input[type="date"], input:not([type]), select):focus-visible { outline: none; border-color: var(--zx-accent); box-shadow: var(--zx-focus-ring); }
 
+        /* ===================== 禁航區卡片標題列（v3.22.2 起）：外面只留「顯示」「刪除」「更多」，字級和顏色收進「更多」選單 =====================
+           三個按鈕同一種外形：同高度、8px 圓角、框線、線條圖示；刪除是紅字淡紅框。手機上都是 44px 高。 */
+        .card-menu[hidden] { display: none; }
+        html[data-ui^="zx"] .area-header { gap: 8px; }
+        html[data-ui^="zx"] .area-header .area-title { min-width: 0; }
+        html[data-ui^="zx"] .header-actions { position: relative; gap: 6px; flex-wrap: nowrap; }
+        html[data-ui^="zx"] .card-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; min-width: 32px; padding: 0 10px; font-size: 13px; font-weight: 600; line-height: 1; border-radius: 8px; box-shadow: none; white-space: nowrap; cursor: pointer; }
+        html[data-ui^="zx"] .card-btn > .zx-ico, html[data-ui^="zx"] .card-btn > .zx-ico:not(:last-child) { margin: 0; }
+        html[data-ui^="zx"] .card-more-btn { width: 32px; padding: 0; background: transparent; color: var(--zx-ink); border: 1px solid var(--zx-line-strong); }
+        html[data-ui^="zx"] .card-more-btn > .zx-ico { width: 20px; height: 20px; }
+        html[data-ui^="zx"] .card-more-btn:hover, html[data-ui^="zx"] .card-more-btn[aria-expanded="true"] { background: var(--zx-sunken); }
+        html[data-ui^="zx"] .card-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: 260px; background: var(--zx-panel); color: var(--zx-ink); border: 1px solid var(--zx-line-strong); border-radius: 12px; box-shadow: var(--sh-3); padding: 4px; }
+        html[data-ui^="zx"] .card-menu-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 4px 4px 10px; }
+        html[data-ui^="zx"] .card-menu-row + .card-menu-row { border-top: 1px solid var(--zx-line); }
+        html[data-ui^="zx"] .card-menu-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--zx-ink-2); white-space: nowrap; }
+        html[data-ui^="zx"] .card-menu-label > .zx-ico { margin: 0; }
+        html[data-ui^="zx"] .card-menu .label-size-ctrl { height: 36px; flex: none; }
+        html[data-ui^="zx"] .card-menu .label-size-ctrl .lbl-size-btn { min-width: 36px; height: 100%; padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--zx-ink); }
+        html[data-ui^="zx"] .card-menu .label-size-ctrl .lbl-size-btn:disabled { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] .card-menu .lbl-size-value { min-width: 30px; font-size: 13px; font-weight: 600; align-self: stretch; display: grid; place-items: center; border-left: 1px solid var(--zx-line); border-right: 1px solid var(--zx-line); }
+        html[data-ui^="zx"] .card-menu .zx-color-btn { width: 36px; height: 36px; border-radius: 8px; flex: none; }
+        @media (max-width: 768px) {
+            html[data-ui^="zx"] .card-btn { height: 44px; min-width: 44px; padding: 0 12px; }
+            html[data-ui^="zx"] .card-more-btn { width: 44px; padding: 0; }
+            html[data-ui^="zx"] .card-menu { width: 280px; }
+            html[data-ui^="zx"] .card-menu-row { min-height: 52px; }
+            html[data-ui^="zx"] .card-menu-label { font-size: 15px; }
+            html[data-ui^="zx"] .card-menu .label-size-ctrl { height: 44px; }
+            html[data-ui^="zx"] .card-menu .label-size-ctrl .lbl-size-btn { min-width: 44px; font-size: 15px; }
+            html[data-ui^="zx"] .card-menu .lbl-size-value { min-width: 32px; font-size: 15px; }
+            html[data-ui^="zx"] .card-menu .zx-color-btn { width: 44px; height: 44px; }
+            html[data-ui^="zx"] .card-menu .zx-color-btn::before { width: 18px; height: 18px; }
+        }
+        /* 很窄的手機（禁航區編號變長時也一樣）：顯示、刪除只留圖示 */
+        @media (max-width: 360px) {
+            html[data-ui^="zx"] .card-btn .card-btn-text { display: none; }
+            html[data-ui^="zx"] .card-btn { width: 44px; padding: 0; }
+            html[data-ui^="zx"] .card-menu { width: min(280px, calc(100vw - 48px)); }
+        }
     </style>
 </head>
 <body>
@@ -1719,9 +1758,11 @@
                 <summary>🗂️ 禁航區卡片</summary>
                 <ul>
                     <li>➕ 新增禁航區：多一張卡片，一張卡片放一個區域。每張卡片都有「刪除」按鈕；只剩一張時，按「刪除」會清空它的內容。刪除後提示列上可以按「復原」。</li>
-                    <li>A− 12 A+：調整這個禁航區邊長標籤（幾浬）的字體大小，地圖會立即更新。</li>
-                    <li>顏色小圓點：點一下打開顏色面板，選常用顏色；按「自訂顏色…」可以在色盤上拖曳挑色、拉滑桿選色相，或輸入色碼（例如 #FF6600），再按「套用」。</li>
-                    <li>👁 顯示／🙈 隱藏：暫時在地圖上隱藏這個禁航區。</li>
+                    <li>卡片右上角有三個按鈕：「顯示」「刪除」和「⋯ 更多」。很窄的手機上「顯示」「刪除」只顯示圖示。</li>
+                    <li>⋯ 更多：打開這張卡片的小選單，裡面有「標籤字級」和「顏色」。點選單外面或按 Esc 會關起來。</li>
+                    <li>標籤字級：在「⋯」選單裡按 A− 或 A+，調整這個禁航區邊長標籤（幾浬）的字體大小，地圖會立即更新。</li>
+                    <li>顏色：在「⋯」選單裡點色塊打開顏色面板，選常用顏色；按「自訂顏色…」可以在色盤上拖曳挑色、拉滑桿選色相，或輸入色碼（例如 #FF6600），再按「套用」。</li>
+                    <li>👁 顯示／🙈 隱藏：暫時在地圖上隱藏這個禁航區；隱藏時按鈕會變成「隱藏」、框線變虛線，再按一次就顯示回來。</li>
                     <li>📋 複製簡報文字：繪製成功後出現在解析結果下方，按一下就複製好這個禁航區的簡報文字。</li>
                     <li>原文框右下角可以拖曳調整高度。</li>
                 </ul>
@@ -1894,7 +1935,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v3.22.1；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v3.22.2；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -2058,6 +2099,7 @@
         <symbol id="zxi-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
         <symbol id="zxi-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></symbol>
         <symbol id="zxi-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+        <symbol id="zxi-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8.2-9-8.2z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10" cy="7.5" r="1.2"/><circle cx="14.5" cy="7.5" r="1.2"/></symbol>
         <symbol id="zxi-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
     </defs>
 </svg>
@@ -2282,7 +2324,7 @@
 <script>
     // 版本號：三段式 v主版本.次版本.修訂號（只修錯升第三碼、加功能升第二碼、大改版升第一碼），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v3.22.1';
+    const APP_VERSION = 'v3.22.2';
     // 只有正式網址會寫入「共享禁航區」和「錯誤回報」兩個試算表；預覽版（raw.githack 等）只讀共享地圖，不上傳、不回報、不撤銷。
     // Cloudflare 上的 Worker 叫 zone-x，網址是 zone-x.roysph1013.workers.dev（v3.20.0 誤寫成 x-zone，那個網址並不存在）
     const OFFICIAL_HOSTS = ['roysph1013.github.io', 'zone-x.roysph1013.workers.dev'];
@@ -2290,6 +2332,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v3.22.2', items: ['禁航區卡片右上角的按鈕統一成同一種樣式：外面只留「顯示」「刪除」和「⋯ 更多」，三個一樣高、一樣的框線和線條圖示，手機上更好按。', '調整邊長標籤字級（A− A+）和選禁航區顏色，改到「⋯」打開的小選單裡（「標籤字級」「顏色」）；點選單外面或按 Esc 會關起來。'] },
         { version: 'v3.22.1', items: ['修正：Cloudflare 的正式網址 zone-x.roysph1013.workers.dev 被誤當成預覽版，上方出現「預覽版：不會分享到共享地圖」的黃字，畫好的禁航區也不會分享、讀不到的原文不會回報。現在這個網址跟 roysph1013.github.io 一樣是正式版。'] },
         { version: 'v3.22.0', items: ['新增：按「飛行路徑」會先跳出視窗，讓你選首區（發射點）在哪裡：可以從下拉選單選地圖上的航天發射場或火箭軍發射陣地、選一個禁航區，或自己輸入一組經緯度（十進位、度分秒都可以）。', '新增：飛行路徑經過臺灣防空識別區（ADIZ）時會跳出告警，寫大約在發射後幾公里進入、在 ADIZ 內約幾公里，可以一鍵打開 ADIZ 圖層；點路徑的小視窗也會標出來。', '改進：選發射場或自訂經緯度當首區時，地圖上全部的禁航區都會檢查有沒有被路徑穿過；只有一個禁航區時，也能看從發射場打過來會不會穿過它。', '改進：小視窗和提示列的「換發射區」改名為「換首區」，再打開視窗會記得上次選的首區。', '修正：防空識別區（ADIZ）東南角改為北緯 23 度、東經 123 度（依國防安全研究院公開報告），原本是北緯 22 度 30 分。ADIZ 圖層和飛行路徑告警都用這個範圍。']},
         { version: 'v3.21.0', items: ['新增：每張卡片都能更改點位。讀成功的卡片下方有「更改點位」，以防讀錯或漏點；帶入讀到的點，可以改、刪、加，多邊形、線、圓（圓心和半徑，浬或公里）、單點都可以。改過的點一樣檢查有沒有哪一點特別遠、有沒有超出 Q) 的範圍，卡片會標「這些點有手動修改」。原本已經分享的，更改點位後會再分享改好的一筆，視窗裡會提醒原本那筆可以撤銷。', '新增：「座標可能沒讀完整」和「超出 NOTAM Q) 的範圍」的提醒也有「手動補點」。打開後讀到的點都帶好，原文裡讀不懂的那段會照原文順序放在原本的位置（黃底），改成正確的寫法（例如補上漏掉的 E）就能畫。', '改善：這幾版新加的提醒、按鈕和視窗都改用網站統一的線條圖示和配色，深色外觀也跟著變深。', '改善：點地圖上的禁航區，小視窗一打開就列出座標（預設度分秒）。按「複製座標」選格式時，上面的座標會換成那種寫法，看過再按「複製」；按「取消」就改回原本的格式。'] },
@@ -3553,6 +3596,49 @@
         }
     });
 
+    // 卡片上「顯示／隱藏」按鈕的內容（線條圖示＋文字；很窄的手機只顯示圖示）
+    const VIS_SHOWN_HTML = '<svg class="zx-ico" aria-hidden="true"><use href="#zxi-eye"/></svg><span class="card-btn-text">顯示</span>';
+    const VIS_HIDDEN_HTML = '<svg class="zx-ico" aria-hidden="true"><use href="#zxi-eye-off"/></svg><span class="card-btn-text">隱藏</span>';
+    function setVisButton(btn, visible) {
+        if (!btn) return;
+        btn.innerHTML = visible ? VIS_SHOWN_HTML : VIS_HIDDEN_HTML;
+        btn.classList.toggle('hidden-state', !visible);
+        btn.setAttribute('aria-label', visible ? '顯示中，按一下隱藏' : '已隱藏，按一下顯示');
+    }
+
+    // 卡片的「更多」選單：放邊長標籤字級和禁航區顏色
+    function closeCardMenus(exceptId) {
+        document.querySelectorAll('.card-menu').forEach(m => {
+            if (m.id === `menu-${exceptId}` || m.hidden) return;
+            m.hidden = true;
+            const b = document.getElementById(m.id.replace('menu-', 'more-'));
+            if (b) b.setAttribute('aria-expanded', 'false');
+        });
+    }
+    function toggleCardMenu(cardId) {
+        const menu = document.getElementById(`menu-${cardId}`);
+        const btn = document.getElementById(`more-${cardId}`);
+        if (!menu) return;
+        closeCardMenus(cardId);
+        menu.hidden = !menu.hidden;
+        if (btn) btn.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true');
+        if (menu.hidden && typeof closeColorPopover === 'function' && colorPopoverCardId === cardId) closeColorPopover();
+    }
+    document.addEventListener('click', e => {
+        if (e.target.closest('.card-menu, .card-more-btn, #colorPopover')) return;
+        closeCardMenus(null);
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        const open = document.querySelector('.card-menu:not([hidden])');
+        if (!open) return;
+        const pop = document.getElementById('colorPopover');
+        if (pop && !pop.hidden) return;   // 先關顏色面板，下一次 Esc 才關選單
+        closeCardMenus(null);
+        const b = document.getElementById(open.id.replace('menu-', 'more-'));
+        if (b) b.focus();
+    });
+
     function addAreaCard() {
         cardCount++;
         const cardId = `area-card-${cardCount}`;
@@ -3563,15 +3649,24 @@
                 <div class="area-header">
                     <span class="area-title">禁航區 #${cardCount}</span>
                     <div class="header-actions">
-                        <div class="label-size-ctrl" title="調整這個禁航區邊長標籤（幾浬）的字體大小">
-                            <button class="lbl-size-btn" onclick="changeLabelFontSize('${cardId}', -1)" aria-label="標籤字體縮小">A−</button>
-                            <span class="lbl-size-value" id="label-size-${cardId}">${DEFAULT_LABEL_FONT_SIZE}</span>
-                            <button class="lbl-size-btn" onclick="changeLabelFontSize('${cardId}', 1)" aria-label="標籤字體放大">A+</button>
+                        <button class="btn-vis card-btn" id="btn-vis-${cardId}" onclick="toggleAreaVisibility('${cardId}')" title="在地圖上顯示或隱藏這個禁航區">${VIS_SHOWN_HTML}</button>
+                        <button class="btn-del card-btn" onclick="removeAreaCard('${cardId}')" title="刪除這個禁航區" aria-label="刪除"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-trash"/></svg><span class="card-btn-text">刪除</span></button>
+                        <button class="card-btn card-more-btn" id="more-${cardId}" onclick="toggleCardMenu('${cardId}')" title="更多：標籤字級、顏色" aria-label="更多：標籤字級、顏色" aria-haspopup="true" aria-expanded="false"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-more"/></svg></button>
+                        <div class="card-menu" id="menu-${cardId}" hidden>
+                            <div class="card-menu-row">
+                                <span class="card-menu-label"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-ruler"/></svg>標籤字級</span>
+                                <div class="label-size-ctrl" title="調整這個禁航區邊長標籤（幾浬）的字體大小">
+                                    <button class="lbl-size-btn" onclick="changeLabelFontSize('${cardId}', -1)" aria-label="標籤字體縮小">A−</button>
+                                    <span class="lbl-size-value" id="label-size-${cardId}">${DEFAULT_LABEL_FONT_SIZE}</span>
+                                    <button class="lbl-size-btn" onclick="changeLabelFontSize('${cardId}', 1)" aria-label="標籤字體放大">A+</button>
+                                </div>
+                            </div>
+                            <div class="card-menu-row">
+                                <span class="card-menu-label"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-palette"/></svg>顏色</span>
+                                <input type="color" class="area-color-picker" id="color-${cardId}" value="#ff0000" title="選擇這個禁航區的顏色" onchange="processAllData()" oninput="syncColorButtons()">
+                                <button class="zx-color-btn" id="colorbtn-${cardId}" onclick="openColorPopover('${cardId}', this)" title="選擇這個禁航區的顏色" aria-label="選擇禁航區顏色" style="--swatch:#ff0000"></button>
+                            </div>
                         </div>
-                        <input type="color" class="area-color-picker" id="color-${cardId}" value="#ff0000" title="選擇這個禁航區的顏色" onchange="processAllData()" oninput="syncColorButtons()">
-                        <button class="zx-color-btn" id="colorbtn-${cardId}" onclick="openColorPopover('${cardId}', this)" title="選擇這個禁航區的顏色" aria-label="選擇禁航區顏色" style="--swatch:#ff0000"></button>
-                        <button class="btn-vis" id="btn-vis-${cardId}" onclick="toggleAreaVisibility('${cardId}')">👁 顯示</button>
-                        <button class="btn-del" onclick="removeAreaCard('${cardId}')">刪除</button>
                     </div>
                 </div>
                 <textarea class="area-input" placeholder="請貼入航警或 FAA / ICAO NOTAM 原始文字..."></textarea>
@@ -3977,13 +4072,11 @@
             if (showLabels && !hiddenLabelCards.has(cardId)) {
                 obj.labels.forEach(m => { if (!map.hasLayer(m)) map.addLayer(m); });
             }
-            btn.innerText = '👁 顯示';
-            btn.classList.remove('hidden-state');
+            setVisButton(btn, true);
         } else {
             if (obj.shape && map.hasLayer(obj.shape)) map.removeLayer(obj.shape);
             obj.labels.forEach(m => { if (map.hasLayer(m)) map.removeLayer(m); });
-            btn.innerText = '🙈 隱藏';
-            btn.classList.add('hidden-state');
+            setVisButton(btn, false);
         }
     }
 
@@ -6902,10 +6995,7 @@
             areaMapObjects[cardId] = { shape: shapeLayer, labels: currentLabels, visible: true };
 
             const visBtn = document.getElementById(`btn-vis-${cardId}`);
-            if (visBtn) {
-                visBtn.innerText = '👁 顯示';
-                visBtn.classList.remove('hidden-state');
-            }
+            setVisButton(visBtn, true);
         });
 
         if (crossPending.length) { const c = crossPending[0]; if (c.shared) askSharedCompare(c); else askCrossResort(c); }
