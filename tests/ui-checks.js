@@ -203,6 +203,8 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     sel.value = [...sel.options].find(o => o.textContent === '海南文昌航天發射場').value;
     P.run('closeFlightLaunchPicker(true)');
     check('選發射場畫出路徑、視窗關掉', modal().hidden && drawn() && P.run('flightLaunchPoint && flightLaunchPoint.kind') === 'site' && /海南文昌航天發射場 發射/.test(popup()), popup().slice(0, 200));
+    const shownSites = () => P.run(`launchSites.filter(s => siteLayerGroups[s.kind].hasLayer(s.marker)).map(s => s.name).join(',')`);
+    check('首區選發射場時其他發射場、發射陣地和靶標區都先隱藏', shownSites() === '海南文昌航天發射場' && /其他發射場、發射陣地和靶標區先隱藏/.test(popup()), shownSites());
     check('選發射場時兩個禁航區都會檢查', (popup().match(/穿過/g) || []).length >= 2, popup().slice(0, 400));
     const adizModal = () => d.getElementById('adizWarnModal');
     check('路徑經過臺灣 ADIZ 會跳出告警', !adizModal().hidden && /海南文昌航天發射場 發射的路徑，約在發射後 [\d,]+ 公里進入臺灣防空識別區/.test(d.getElementById('adizWarnMsg').textContent), d.getElementById('adizWarnMsg').textContent);
@@ -220,6 +222,7 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     d.getElementById('flightCustomInput').value = '22 30 00 118 00 00';
     P.run('closeFlightLaunchPicker(true)');
     const lp = P.run('JSON.stringify(flightLaunchPoint)');
+    check('換成自訂經緯度後發射場全部回來', shownSites().split(',').length === 14, shownSites());
     check('自訂經緯度（度分秒）畫出路徑', modal().hidden && drawn() && /"kind":"custom"/.test(lp) && /"lat":22\.5,/.test(lp) && /自訂首區 22\.5000°N 118\.0000°E 發射/.test(popup()), lp);
     P.run('closeAdizWarn(false)');
     const ws = P.run('JSON.stringify(collectWorkspace())');
@@ -259,6 +262,15 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     P.run('closeFlightLaunchPicker(true)');
     check('首區就在 ADIZ 內也會告警', !adizModal().hidden && /首區就在臺灣防空識別區（ADIZ）內/.test(d.getElementById('adizWarnMsg').textContent), d.getElementById('adizWarnMsg').textContent);
     P.run('closeAdizWarn(false)');
+    // 刪除路徑、存專案再打開時的發射場顯示
+    P.run('changeFlightLaunch()'); pick('site');
+    { const ss = d.getElementById('flightSiteSelect'); ss.value = [...ss.options].find(o => o.textContent === '陝西神木發射陣地').value; }
+    P.run('closeFlightLaunchPicker(true)'); P.run('closeAdizWarn(false)');
+    check('選發射陣地也只留它', shownSites() === '陝西神木發射陣地', shownSites());
+    { const ws2 = P.run('JSON.stringify(collectWorkspace())'); P.run(`loadWorkspace(${ws2})`); }
+    check('存專案再打開，路徑畫回來也只留選的發射陣地', drawn() && shownSites() === '陝西神木發射陣地', shownSites());
+    P.run('deleteFlightPath()');
+    check('刪除路徑後發射場全部回來', !drawn() && shownSites().split(',').length === 14, shownSites());
     check('沒有程式錯誤（飛行路徑）', P.state.errors.length === 0 && P.state.alerts.length === 0, [P.state.errors, P.state.alerts]);
   }
   // 禁航區卡片標題列：外面只有顯示、刪除、更多；字級和顏色在更多選單
