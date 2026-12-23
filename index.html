@@ -517,7 +517,16 @@
         #manualPtsModal .manual-shape input { width: 18px; height: 18px; }
         #manualPtsModal .manual-err { margin-top: 6px; color: #c53030; font-size: 13px; }
         #manualPtsModal .manual-err[hidden] { display: none; }
-        html[data-ui^="zx"] #manualPtsModal .manual-row input { background: var(--zx-bg-2, transparent); color: inherit; border-color: var(--zx-line-strong, #cbd5e0); }
+        html[data-ui^="zx"] #manualPtsModal .manual-row input, html[data-ui^="zx"] #manualPtsModal .manual-radius input, html[data-ui^="zx"] #manualPtsModal .manual-radius select { background: var(--zx-input); color: var(--zx-ink); border: 1px solid var(--zx-line-strong); border-radius: 8px; }
+        html[data-ui^="zx"] #manualPtsModal .manual-row-frag input { background: var(--zx-warn-bg); border-color: var(--zx-warn-line); color: var(--zx-warn-ink); }
+        html[data-ui^="zx"] #manualPtsModal .manual-row .manual-no, html[data-ui^="zx"] #manualPtsModal .manual-row .manual-read, html[data-ui^="zx"] #manualPtsModal .manual-hints .manual-hints-title { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] #manualPtsModal .manual-row .manual-read.bad, html[data-ui^="zx"] #manualPtsModal .manual-err { color: var(--zx-bad-ink); }
+        html[data-ui^="zx"] #manualPtsModal .manual-chip { background: var(--zx-warn-bg); border-color: var(--zx-warn-line); color: var(--zx-warn-ink); }
+        html[data-ui^="zx"] #manualPtsModal .manual-shared-note { background: var(--zx-sunken); border: 1px solid var(--zx-line); color: var(--zx-ink-2); }
+        html[data-ui^="zx"] .parse-status .coord-missing-warn, html[data-ui^="zx"] .parse-status .coord-missing-note, html[data-ui^="zx"] .preview-site-note { background: var(--zx-warn-bg); border: 1px solid var(--zx-warn-line); color: var(--zx-warn-ink); border-radius: 8px; }
+        html[data-ui^="zx"] .shared-foot.preview { color: var(--zx-warn-ink); }
+        html[data-ui^="zx"] .parse-status .manual-edit { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] .zone-pop .zp-coords-head { color: var(--zx-ink-2); opacity: 1; }
         html[data-ui^="zx"] #manualPtsModal .manual-row .manual-del { color: inherit; border-color: var(--zx-line-strong, #cbd5e0); }
         .time-warn-list li { margin-bottom: 8px; }
 
@@ -1402,9 +1411,9 @@
         html[data-ui^="zx"] #revokeModal .revoke-opt:has(input:checked) { border-color: var(--zx-danger); background: var(--zx-bad-bg); }
 
         /* 按鈕：主要（橘底） */
-        html[data-ui^="zx"] .zp-copy, html[data-ui^="zx"] .gars-popup-btn, html[data-ui^="zx"] .gars-copy-all, html[data-ui^="zx"] #installModal .install-now-btn {
+        html[data-ui^="zx"] .zp-copy, html[data-ui^="zx"] .zp-pick-copy, html[data-ui^="zx"] .gars-popup-btn, html[data-ui^="zx"] .gars-copy-all, html[data-ui^="zx"] #installModal .install-now-btn {
             background: var(--zx-accent); color: var(--zx-accent-ink); border: none; box-shadow: none; filter: none; }
-        html[data-ui^="zx"] .zp-copy:hover, html[data-ui^="zx"] .gars-popup-btn:hover, html[data-ui^="zx"] .gars-copy-all:hover, html[data-ui^="zx"] #installModal .install-now-btn:hover { background: var(--zx-accent-hover); filter: none; }
+        html[data-ui^="zx"] .zp-copy:hover, html[data-ui^="zx"] .zp-pick-copy:hover, html[data-ui^="zx"] .gars-popup-btn:hover, html[data-ui^="zx"] .gars-copy-all:hover, html[data-ui^="zx"] #installModal .install-now-btn:hover { background: var(--zx-accent-hover); filter: none; }
         html[data-ui^="zx"] .zx-btn-primary, html[data-ui^="zx"] .btn-parse { box-shadow: var(--sh-1); }
         html[data-ui^="zx"] .zx-btn-primary:hover, html[data-ui^="zx"] .btn-parse:hover { box-shadow: var(--sh-2); }
         /* 按鈕：次要（框線） */
@@ -1670,7 +1679,7 @@
                     <li>⚠️ 座標可能沒讀完整：原文裡看起來像座標的，每一組都會核對有沒有讀進去。有沒讀到的（例如寫了 4 點、只讀到 3 點），卡片下方會標出是哪一段，按「繪製禁航區」也會跳出視窗提醒，這筆先不分享到共享禁航區。請對照原文檢查寫法；那幾段如果不是禁航區的點（例如參考位置），按卡片下方的「照常分享」。</li>
                     <li>⚠️ 超出 Q) 範圍：NOTAM 的 Q) 欄最後一段是管制範圍的中心和半徑（例如 <code>3753N09422E032</code> 是半徑 32 浬）。讀到的點離中心比半徑遠很多時，多邊形會先不畫、在預覽上標出那一點；線和圓會在卡片下方提醒，先不分享，確定沒錯可以按「照常分享」。</li>
                     <li>⚠️ 解析失敗：座標不足或格式無法辨識，請檢查原文。原文裡有看起來像座標、卻讀不懂的片段時，會直接列出來。</li>
-                    <li>✏️ 手動補點、改點：每張卡片都能自己補點或改點。解析失敗時按「✏️ 手動補點」；出現「座標可能沒讀完整」或「超出 NOTAM Q) 的範圍」時，提醒裡也有「✏️ 手動補點」；讀成功的卡片下方有「✏️ 改點」，以防讀錯或漏點。一行填一個點（原文的寫法都可以，例如 <code>25-30N 121-30E</code>、<code>N3424E12152</code>、<code>25.5, 121.5</code>），照連線順序填，讀到的點會先帶好，可以改、刪、加，每一行下面會顯示讀成什麼；選多邊形、線、圓（圓心一點加半徑，浬或公里）或單點，按「畫出來」。原文不會被改；原文裡讀不懂的那段會照原文順序放在列表裡原本的位置（黃底），改成正確的寫法就好（例如 <code>24-15N 121-45</code> 補成 <code>24-15N 121-45E</code>）。改過的點一樣會檢查有沒有哪一點特別遠、有沒有超出 Q) 的範圍，畫好後卡片會標「這些點有手動修改」，按「再改點」可以再改；存專案時會一起記住（原文改了就失效）。已經分享的禁航區改點後會再分享改好的一筆，原本那筆是錯的話，請到「共享禁航區」撤銷。</li>
+                    <li>手動補點、改點：每張卡片都能自己補點或改點。解析失敗時按「手動補點」；出現「座標可能沒讀完整」或「超出 NOTAM Q) 的範圍」時，提醒裡也有「手動補點」；讀成功的卡片下方有「改點」，以防讀錯或漏點。一行填一個點（原文的寫法都可以，例如 <code>25-30N 121-30E</code>、<code>N3424E12152</code>、<code>25.5, 121.5</code>），照連線順序填，讀到的點會先帶好，可以改、刪、加，每一行下面會顯示讀成什麼；選多邊形、線、圓（圓心一點加半徑，浬或公里）或單點，按「畫出來」。原文不會被改；原文裡讀不懂的那段會照原文順序放在列表裡原本的位置（黃底），改成正確的寫法就好（例如 <code>24-15N 121-45</code> 補成 <code>24-15N 121-45E</code>）。改過的點一樣會檢查有沒有哪一點特別遠、有沒有超出 Q) 的範圍，畫好後卡片會標「這些點有手動修改」，按「再改點」可以再改；存專案時會一起記住（原文改了就失效）。已經分享的禁航區改點後會再分享改好的一筆，原本那筆是錯的話，請到「共享禁航區」撤銷。</li>
                     <li>解析失敗的原文和原因會自動回報給開發者，用來改善工具；回報時結果下方會出現「📮 已自動回報」。請勿貼上不宜外傳的內容。</li>
                 </ul>
             </details>
@@ -1905,7 +1914,7 @@
 <div id="manualPtsModal" class="modal-overlay" hidden onclick="if (event.target === this) closeModal('manualPtsModal')">
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="manualPtsTitle">
         <div class="modal-header">
-            <h3 id="manualPtsTitle">✏️ 手動補點</h3>
+            <h3 id="manualPtsTitle">手動補點</h3>
             <button class="modal-close" onclick="closeModal('manualPtsModal')" aria-label="關閉">✕</button>
         </div>
         <div class="modal-body" id="manualPtsBody">
@@ -2215,8 +2224,8 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v3.21.0', items: ['新增：每張卡片都能改點。讀成功的卡片下方有「✏️ 改點」，以防讀錯或漏點；帶入讀到的點，可以改、刪、加，多邊形、線、圓（圓心和半徑，浬或公里）、單點都可以。改過的點一樣檢查有沒有哪一點特別遠、有沒有超出 Q) 的範圍，卡片會標「這些點有手動修改」。原本已經分享的，改點後會再分享改好的一筆，視窗裡會提醒原本那筆可以撤銷。', '新增：「座標可能沒讀完整」和「超出 NOTAM Q) 的範圍」的提醒也有「✏️ 手動補點」。打開後讀到的點都帶好，原文裡讀不懂的那段會照原文順序放在原本的位置（黃底），改成正確的寫法（例如補上漏掉的 E）就能畫。', '改善：點地圖上的禁航區，小視窗一打開就列出座標（預設度分秒）。按「複製座標」選格式時，上面的座標會換成那種寫法，看過再按「複製」；按「取消」就改回原本的格式。'] },
-        { version: 'v3.20.0', items: ['預覽版不再寫入共享地圖：只有正式網址（roysph1013.github.io、x-zone.roysph1013.workers.dev）畫成功才會分享、讀不到才會送錯誤回報。預覽版仍看得到大家分享的禁航區，畫面上會標「預覽版：不會分享到共享地圖」。', '新增：手動補點。原文讀不到足夠的點時，卡片下方會出現「✏️ 手動補點」，一行填一個點（原文的寫法都可以，邊填邊顯示讀成什麼），按「畫出來」就照常畫圖和分享，原文不會被改掉。原文裡讀不懂的片段會列在上面，點一下就加成一行再改寫。手填的點一樣會檢查有沒有哪一點特別遠，存專案時也會一起記住。', '新增：用 NOTAM 的 Q) 範圍檢查座標。Q) 最後一段寫了整個管制範圍的中心和半徑（例如 3753N09422E032 是半徑 32 浬），讀到的點離中心比半徑遠很多時，會先擋下提醒是哪一點，多半是度數打錯或讀錯。'] },
+        { version: 'v3.21.0', items: ['新增：每張卡片都能改點。讀成功的卡片下方有「改點」，以防讀錯或漏點；帶入讀到的點，可以改、刪、加，多邊形、線、圓（圓心和半徑，浬或公里）、單點都可以。改過的點一樣檢查有沒有哪一點特別遠、有沒有超出 Q) 的範圍，卡片會標「這些點有手動修改」。原本已經分享的，改點後會再分享改好的一筆，視窗裡會提醒原本那筆可以撤銷。', '新增：「座標可能沒讀完整」和「超出 NOTAM Q) 的範圍」的提醒也有「手動補點」。打開後讀到的點都帶好，原文裡讀不懂的那段會照原文順序放在原本的位置（黃底），改成正確的寫法（例如補上漏掉的 E）就能畫。', '改善：這幾版新加的提醒、按鈕和視窗都改用網站統一的線條圖示和配色，深色外觀也跟著變深。', '改善：點地圖上的禁航區，小視窗一打開就列出座標（預設度分秒）。按「複製座標」選格式時，上面的座標會換成那種寫法，看過再按「複製」；按「取消」就改回原本的格式。'] },
+        { version: 'v3.20.0', items: ['預覽版不再寫入共享地圖：只有正式網址（roysph1013.github.io、x-zone.roysph1013.workers.dev）畫成功才會分享、讀不到才會送錯誤回報。預覽版仍看得到大家分享的禁航區，畫面上會標「預覽版：不會分享到共享地圖」。', '新增：手動補點。原文讀不到足夠的點時，卡片下方會出現「手動補點」，一行填一個點（原文的寫法都可以，邊填邊顯示讀成什麼），按「畫出來」就照常畫圖和分享，原文不會被改掉。原文裡讀不懂的片段會列在上面，點一下就加成一行再改寫。手填的點一樣會檢查有沒有哪一點特別遠，存專案時也會一起記住。', '新增：用 NOTAM 的 Q) 範圍檢查座標。Q) 最後一段寫了整個管制範圍的中心和半徑（例如 3753N09422E032 是半徑 32 浬），讀到的點離中心比半徑遠很多時，會先擋下提醒是哪一點，多半是度數打錯或讀錯。'] },
         { version: 'v3.19.0', items: ['新增：座標對帳。原文裡看起來像座標的每一組，都會核對有沒有讀進去；有沒讀到的（例如一則航警寫了 4 點、只讀到 3 點），卡片下方會標出是哪一段，按「繪製禁航區」也會跳出視窗提醒，這筆先不分享到共享禁航區。那幾段如果本來就不是禁航區的點（例如參考位置），按卡片下方的「照常分享」。', '新增：解析失敗時，如果原文裡有看起來像座標、卻讀不懂的片段，會直接列出來，比較好找哪裡寫法不一樣。', '改進：只有寫成航路格式的代號（例如「W271: GOVSA - BOTKI」「VOR \'HTN\'」），或文字在講航路、對照表也查得到的代號，才會當成航路點。其他英文說明字（例如「ALL ACFT FLW LOCAL ATC INSTRUCTION」「GPS JAMMING TEST」）不會再被當成查不到的航路點，整筆擋下。', '新增：航路點對照表多了臺北飛航情報區 75 個、香港飛航情報區 69 個航路點（來源 OpenNav）。不同地區有同名的代號時（例如 BAKER），會照原文 A)／Q) 寫的飛航情報區，或同一段其他代號所在的地區來判斷；判斷不出來就列成「同名代號」，不會亂猜。'] },
         { version: 'v3.18.0', items: ['新增：只貼一組經緯度（例如「40°57′28″N 100°17′30″E」或「40 57 28 100 17 30」）時，會在地圖上畫一個圓點，不再顯示解析失敗。兩組畫成線、三組以上畫成面，跟以前一樣。單點不算飛行路徑，也不分享到共享禁航區。', '修正：同一個區域寫了好幾個時段（例如浙航警「12月23日1130時至1600時、12月25日1230時至1400時在…諸點連線」），不會再被當成多個禁航區擋下，會照常畫出來，時間寫成兩段。', '修正：一則航警裡真的有兩個區域、各有自己的時段時（例如 12月23日和25日一區、12月24日另一區），按「繪製禁航區」會問要不要拆成兩張卡片，兩張都會帶上「進行軍事活動，禁止駛入」。', '修正：NOTAM 的 Q) 和 E) 寫在同一行時（例如 A6669），不會再讀不到座標、誤報「查無航路點 LOCAL、ATC」。', '修正：NOTAM 的 D) 每段都寫完整日期時間時（例如澳洲的 D9067「2612211831 TO 2612211908」三段），時間會照 D) 分成三段，不會再寫成從第一天連續到最後一天。'] },
         { version: 'v3.17.4', items: ['修正：座標只用空格分隔度分秒、沒寫 N 和 E 時（例如「39 47 00 101 29 00」一行一點），前後就算夾著航警編號或時間（例如「ZLHW-A6576」「(12月22日0228至0250時）」），也讀得到了。經度寫在前面（例如「101 29 00 39 47 00」）也會自動判斷。', '修正：上一行是航警編號（例如「ZLHW-A6576」）時，下一行的第一個點不會再被讀壞而少一個點。'] },
@@ -6140,18 +6149,18 @@
         if (!statusEl || !rawText || detectMultipleAreasHint(rawText)) return;
         // 讀不到足夠的點：給「手動補點」按鈕；已經手動補過的，標出來並可以再改
         if (/\bfail\b/.test(statusEl.className) && !result.manualFilled) {
-            statusEl.insertAdjacentHTML('beforeend', `<div class="manual-note">讀不到的話，可以自己把點填進去照常畫：<div><button class="btn-resort" onclick="openManualPoints('${cardId}')">✏️ 手動補點</button></div></div>`);
+            statusEl.insertAdjacentHTML('beforeend', `<div class="manual-note">讀不到的話，可以自己把點填進去照常畫：<div><button class="btn-resort" onclick="openManualPoints('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-edit"/></svg>手動補點</button></div></div>`);
         } else if (result.manualFilled) {
-            statusEl.insertAdjacentHTML('beforeend', `<div class="manual-note">✏️ 這些點有手動修改，請再對照原文確認。<div><button class="btn-resort" onclick="openManualPoints('${cardId}')">再改點</button></div></div>`);
+            statusEl.insertAdjacentHTML('beforeend', `<div class="manual-note"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-edit"/></svg>這些點有手動修改，請再對照原文確認。<div><button class="btn-resort" onclick="openManualPoints('${cardId}')">再改點</button></div></div>`);
         } else if (result.type !== 'sector') {
             // 讀成功的也可以自己改點、補漏掉的點，以防讀錯或讀漏
-            statusEl.insertAdjacentHTML('beforeend', `<div class="manual-note manual-edit"><button class="btn-resort" onclick="openManualPoints('${cardId}')">✏️ 改點</button><span>讀錯或漏了點，可以自己改</span></div>`);
+            statusEl.insertAdjacentHTML('beforeend', `<div class="manual-note manual-edit"><button class="btn-resort" onclick="openManualPoints('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-edit"/></svg>改點</button><span>讀錯或漏了點，可以自己改</span></div>`);
         }
         const qOut = result.type !== 'polygon' && !result.coordMissingOk ? (result.qRangeOut || []) : [];
         if (qOut.length && !/\bfail\b/.test(statusEl.className)) {
             const lines = qOut.map(o => { const f = formatCoordString(o.lat, o.lon); return `<code>${escapeHtml(f.latStr + ' ' + f.lonStr)}</code>（離中心約 ${Math.round(o.dist)} 浬）`; }).join('、');
             statusEl.className = 'parse-status warn';
-            statusEl.insertAdjacentHTML('afterbegin', `<div class="coord-missing-warn">⚠️ 超出 NOTAM Q) 的範圍：${lines}，但 Q) 寫的半徑只有 ${qOut[0].r} 浬，可能有座標打錯或讀錯。這筆先不分享到共享禁航區，請對照原文檢查；打錯的點可以按「✏️ 手動補點」改正，確定沒錯就按「照常分享」。<div class="coord-missing-btns"><button class="btn-resort" onclick="openManualPoints('${cardId}')">✏️ 手動補點</button><button class="btn-resort" onclick="dismissCoordMissing('${cardId}')">照常分享</button></div></div>`);
+            statusEl.insertAdjacentHTML('afterbegin', `<div class="coord-missing-warn"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-alert"/></svg>超出 NOTAM Q) 的範圍：${lines}，但 Q) 寫的半徑只有 ${qOut[0].r} 浬，可能有座標打錯或讀錯。這筆先不分享到共享禁航區，請對照原文檢查；打錯的點可以按「手動補點」改正，確定沒錯就按「照常分享」。<div class="coord-missing-btns"><button class="btn-resort" onclick="openManualPoints('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-edit"/></svg>手動補點</button><button class="btn-resort" onclick="dismissCoordMissing('${cardId}')">照常分享</button></div></div>`);
         }
         const missing = result.coordMissing || [];
         if (!missing.length) return;
@@ -6162,7 +6171,7 @@
         }
         if (result.coordMissingOk) return;
         statusEl.className = 'parse-status warn';
-        statusEl.insertAdjacentHTML('afterbegin', `<div class="coord-missing-warn">⚠️ 座標可能沒讀完整：原文裡還有 ${missing.length} 組座標沒讀到：${list}。這筆先不分享到共享禁航區，請對照原文檢查。那幾段是禁航區的點，就按「✏️ 手動補點」把它改成正確的寫法；不是禁航區的點（例如參考位置），按「照常分享」。<div class="coord-missing-btns"><button class="btn-resort" onclick="openManualPoints('${cardId}')">✏️ 手動補點</button><button class="btn-resort" onclick="dismissCoordMissing('${cardId}')">照常分享</button></div></div>`);
+        statusEl.insertAdjacentHTML('afterbegin', `<div class="coord-missing-warn"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-alert"/></svg>座標可能沒讀完整：原文裡還有 ${missing.length} 組座標沒讀到：${list}。這筆先不分享到共享禁航區，請對照原文檢查。那幾段是禁航區的點，就按「手動補點」把它改成正確的寫法；不是禁航區的點（例如參考位置），按「照常分享」。<div class="coord-missing-btns"><button class="btn-resort" onclick="openManualPoints('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-edit"/></svg>手動補點</button><button class="btn-resort" onclick="dismissCoordMissing('${cardId}')">照常分享</button></div></div>`);
         if (reportParseFailure(rawText, `座標可能沒讀完整（還有 ${missing.length} 組沒讀到：${missing.join('、')}）`)) {
             statusEl.insertAdjacentHTML('beforeend', '<div class="report-note">📮 這段原文已自動回報給開發者，用來改善解析。</div>');
         }
@@ -6202,7 +6211,7 @@
         const rows = document.getElementById('manualPtsRows');
         const row = document.createElement('div');
         row.className = 'manual-row';
-        row.innerHTML = `<span class="manual-no"></span><div class="manual-field"><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="經緯度" placeholder="例如 25-30N 121-30E"><span class="manual-read" aria-live="polite"></span></div><button type="button" class="manual-del" aria-label="刪除這一點">✕</button>`;
+        row.innerHTML = `<span class="manual-no"></span><div class="manual-field"><input type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="經緯度" placeholder="例如 25-30N 121-30E"><span class="manual-read" aria-live="polite"></span></div><button type="button" class="manual-del" aria-label="刪除這一點"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-close"/></svg></button>`;
         const input = row.querySelector('input');
         input.value = value || '';
         input.addEventListener('input', () => manualRowRead(row));
@@ -6217,7 +6226,7 @@
         const res = cardParsedResults[cardId];
         if (!card || !res) return;
         manualPtsCardId = cardId;
-        document.getElementById('manualPtsTitle').textContent = `✏️ ${/\bfail\b/.test((document.getElementById('status-' + cardId) || {}).className || '') && !res.manualFilled ? '手動補點' : '改點'}：禁航區 #${card.dataset.num}`;
+        document.getElementById('manualPtsTitle').innerHTML = `<svg class="zx-ico" aria-hidden="true"><use href="#zxi-edit"/></svg>${/\bfail\b/.test((document.getElementById('status-' + cardId) || {}).className || '') && !res.manualFilled ? '手動補點' : '改點'}：禁航區 #${card.dataset.num}`;
         const rows = document.getElementById('manualPtsRows');
         rows.innerHTML = '';
         const start = (res.manualFilled ? res.points : (res.type === 'sector' ? (res.rawPoints || []) : (res.points || []))) || [];
@@ -6238,7 +6247,7 @@
                 if (!firstFrag) firstFrag = r;
             });
             hints.hidden = false;
-            hints.innerHTML = `<div class="manual-hints-title">原文裡讀不懂的 ${order.filter(o => o.frag).length} 組座標已經照原文順序放進下面（黃底那一行），請改成正確的寫法，例如補上漏掉的 E；不是禁航區的點就按 ✕ 刪掉。</div>`;
+            hints.innerHTML = `<div class="manual-hints-title">原文裡讀不懂的 ${order.filter(o => o.frag).length} 組座標已經照原文順序放進下面（黃底那一行），請改成正確的寫法，例如補上漏掉的 E；不是禁航區的點就按右邊的叉叉刪掉。</div>`;
         } else {
             start.forEach(ptRow);
             // 原文裡看起來像座標、卻讀不懂的片段：點一下就加成新的一行，再自己改成看得懂的寫法
@@ -6707,7 +6716,7 @@
             ...timeList.map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：原文還提到 ${a.timeMissing.map(escapeHtml).join('、')}，但時間只讀到「${escapeHtml(a.meta.timeRange)}」。</li>`)
         ].join('');
         const n = new Set([...timeList, ...coordList]).size;
-        document.getElementById('timeWarnTitle').textContent = timeList.length && coordList.length ? '⚠️ 可能沒讀完整' : coordList.length ? '⚠️ 座標可能沒讀完整' : '⚠️ 時間可能沒讀完整';
+        document.getElementById('timeWarnTitle').innerHTML = '<svg class="zx-ico" aria-hidden="true"><use href="#zxi-alert"/></svg>' + (timeList.length && coordList.length ? '可能沒讀完整' : coordList.length ? '座標可能沒讀完整' : '時間可能沒讀完整');
         document.getElementById('timeWarnBody').innerHTML = `<ul class="time-warn-list">${items}</ul>
             <p>${n > 1 ? '這幾筆' : '這筆'}先不分享到共享禁航區，複製簡報文字前也請對照原文。</p>
             ${coordList.length ? '<p>座標沒讀到或超出範圍：請對照原文檢查，改好再按一次「繪製禁航區」。確定沒錯（例如那幾段只是參考位置），在卡片下方按「照常分享」。</p>' : ''}
@@ -7724,7 +7733,7 @@ ${coords}
         '📥': 'download', '📍': 'pin', '🗑': 'trash', '📐': 'measure', '📏': 'ruler', '⭕': 'circle', '♦': 'rect',
         '⛶': 'fullscreen', '✅': 'check-circle', '⚠': 'alert', '🔄': 'refresh', '🔀': 'split', '📮': 'send',
         '📖': 'book', '🎉': 'sparkle', '📲': 'phone', '🔎': 'search', '↩': 'undo', '➕': 'plus', '✔': 'check',
-        '📝': 'edit', '🗂': 'cards', '🗺': 'map', 'ℹ': 'info',
+        '📝': 'edit', '✏': 'edit', '🗂': 'cards', '🗺': 'map', 'ℹ': 'info',
         // 介面上當圖示用的文字符號也一起換成線條圖示，整站同一套
         '🌐': 'globe', '✕': 'close', '❌': 'x-circle', '◀': 'chevron-left', '▶': 'chevron-right', '▾': 'chevron-down',
         '⋯': 'more', '↻': 'refresh', '←': 'arrow-left'

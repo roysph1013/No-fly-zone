@@ -82,6 +82,8 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     const st = () => d.getElementById('status-' + id).textContent;
     check('座標沒讀完整的提醒有手動補點按鈕', /座標可能沒讀完整/.test(st()) && /手動補點/.test(st()));
     P.run(`openManualPoints('${id}')`);
+    const EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+    check('新加的提醒和視窗用線條圖示、沒有 emoji', [...d.querySelectorAll('#status-' + id + ' .coord-missing-warn, #status-' + id + ' .manual-note, #manualPtsBody')].every(el => !EMO.test(el.innerHTML)) && /#zxi-alert/.test(d.getElementById('status-' + id).innerHTML) && /#zxi-edit/.test(d.getElementById('manualPtsTitle').innerHTML), d.getElementById('status-' + id).innerHTML.slice(0, 200));
     check('讀到的 3 點加讀不懂的那段照順序放好', JSON.stringify(vals()) === JSON.stringify(['25-30.00N 121-30.00E', '25-00.00N 122-00.00E', '24-30.00N 121-45.00E', '24-15N 121-00']), vals());
     check('讀不懂的那行標黃、顯示讀不懂', rows()[3].classList.contains('manual-row-frag') && /讀不懂/.test(rows()[3].textContent));
     const inp = rows()[3].querySelector('input'); inp.value = '24-15N 121-00E'; inp.dispatchEvent(new P.w.Event('input'));
