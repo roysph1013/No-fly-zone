@@ -1607,11 +1607,11 @@
                     <li>度-分：<code>35-23.50N 119-35.92E</code></li>
                     <li>度分秒：<code>35°58′00″N 121°34′00″E</code>（全形、半形符號都可以）</li>
                     <li>中文：<code>北緯35度58分00秒、東經121度34分00秒</code></li>
-                    <li>FAA／ICAO：<code>390000N1200000E</code>、<code>N390000.50E1200000.25</code>、<code>N3424E12152</code>（只寫到分也可以）</li>
+                    <li>FAA／ICAO：<code>390000N1200000E</code>、<code>N390000.50E1200000.25</code>、<code>N3424E12152</code>（只寫到分也可以）。Q) 和 E) 寫在同一行也讀得到。</li>
                     <li>十進位：<code>30.5, 125.0</code></li>
                     <li>全形數字也可以，例如日本航行警報的 <code>２６−４４．９９Ｎ　１２９−０９．１４Ｅ</code>。</li>
                     <li>座標前面有條列編號或點位標籤也沒關係，例如 <code>1. 25-30.00N 121-30.00E</code>、<code>2、…</code>、<code>(3) …</code>、<code>P1 …</code>、<code>點1 …</code>，編號會自動略過。</li>
-                    <li>只貼經緯度也可以：一行一個點，3 點以上會畫成多邊形、2 點畫成線。上面幾種寫法都行，也可以只用空白分隔，例如 <code>27 120.83</code>（十進位）、<code>27 00 00 120 50 00</code>（度 分 秒 度 分 秒）、<code>27 00 120 50</code>（度 分 度 分）。只用空白分隔時，前面一半當緯度、後面一半當經度；如果有一行前面的度數超過 90，就知道整份是經度寫在前面，會自動對調。度分秒、度分這兩種寫法連續 3 行以上時，前後夾著航警編號或時間也讀得到。只有 1 個點無法畫成禁航區。</li>
+                    <li>只貼經緯度也可以：一行一個點，3 點以上會畫成多邊形、2 點畫成線、只有 1 個點就在地圖上畫一個圓點（例如 <code>40°57′28″N 100°17′30″E</code> 或 <code>40 57 28 100 17 30</code>）。上面幾種寫法都行，也可以只用空白分隔，例如 <code>27 120.83</code>（十進位）、<code>27 00 00 120 50 00</code>（度 分 秒 度 分 秒）、<code>27 00 120 50</code>（度 分 度 分）。只用空白分隔時，前面一半當緯度、後面一半當經度；如果有一行前面的度數超過 90，就知道整份是經度寫在前面，會自動對調。度分秒、度分這兩種寫法連續 3 行以上時，前後夾著航警編號或時間也讀得到。單點不會算飛行路徑，也不會分享到共享禁航區；原文寫了「諸點連線」「範圍」等區域描述卻只讀到 1 個點時，代表其他點沒讀到，會顯示解析失敗，不會畫成點。</li>
                     <li>形狀：多邊形（幾點連線）、圓形（以…為中心、半徑…海里或公里；寫成「海浬」「海裡」「海哩」也可以）、扇形、兩點連線的航段管制。</li>
                     <li>不支援：只有航路點代號（例如 PANDI、NOBEN）、沒有經緯度的原文，請改貼經緯度。</li>
                 </ul>
@@ -1633,6 +1633,7 @@
             <details class="guide-section">
                 <summary>🔀 一段文字含多個禁航區</summary>
                 <ul>
+                    <li>同一個區域有好幾個時段（例如「12月23日1130時至1600時、12月25日1230時至1400時在…諸點連線」）不算多個禁航區，會照常畫出來，時間寫成兩段。</li>
                     <li>按「繪製禁航區」時，如果偵測到多個時間段或多個區域（包括「1.…四點連線；2.…四點連線」這種條列式，以及英文、日本航警用「AREA1:」「AREA2:」或「（１）」「（２）」分開列出的多區），會詢問是否自動拆成多張卡片，並列出每張的時間和形狀；每張卡片都會帶上開頭的航警編號、時間和禁止事項。</li>
                     <li>按「確定」就自動拆開並繪製，請逐張確認結果；按「取消」則不拆，之後可按警告裡的「🔀 自動拆分」。</li>
                     <li>無法自動拆的，請按「➕ 新增禁航區」，把每個區域分別貼到不同卡片。</li>
@@ -1668,7 +1669,7 @@
                     <li>每個禁航區會自動產生一段簡報用文字，按卡片上的「📋 複製簡報文字」即可複製，直接貼到簡報。</li>
                     <li>如果貼進來的是別人已經整理好的簡報內容（不是航警原文，例如「0800時截獲語資，…(初判：…)」），一樣可以畫出禁航區，「複製簡報文字」會直接沿用你貼的原文，不重新套格式。</li>
                     <li>顯示「XX」代表原文中找不到，貼到簡報後請自行補上。用途（例如實彈射擊）抓不到時，會改用原文最後「(初判：…)」裡寫的內容。</li>
-                    <li>NOTAM 的 B)／C) 時間會自動換算成臺灣時間（+8 小時）。原文有 D) 項寫實際管制時段時，會照 D) 分段寫，例如「D)1300-1518 ON 17, 0220-0438 ON 18」寫成「12月17日2100時至2318時、12月18日1020時至1238時」，每天同一段（例如「D)1000/1300」「DAILY 0100-0300」）寫成「12月26日至12月31日，每日1800時至2100時」。D) 寫星期幾或日出日落這類看不懂的寫法時，照 B)～C) 整段寫，請自己對照原文。</li>
+                    <li>NOTAM 的 B)／C) 時間會自動換算成臺灣時間（+8 小時）。原文有 D) 項寫實際管制時段時，會照 D) 分段寫，例如「D)1300-1518 ON 17, 0220-0438 ON 18」寫成「12月17日2100時至2318時、12月18日1020時至1238時」，每天同一段（例如「D)1000/1300」「DAILY 0100-0300」）寫成「12月26日至12月31日，每日1800時至2100時」。每段寫完整日期時間的（例如「D) 2612211831 TO 2612211908 2612221800 TO 2612221930」）也會一段一段寫。D) 寫星期幾或日出日落這類看不懂的寫法時，照 B)～C) 整段寫，請自己對照原文。</li>
                     <li>中文航警寫了好幾天、日期不連續時（例如「12月22日和24日每天0800時至1700時」「12月22日、24日」），會一天一段寫成「12月22日0800時至1700時、12月24日0800時至1700時」；連續的幾天（例如「12月22日至24日每天…」）寫成「12月22日至12月24日，每日0800時至1700時」。</li>
                     <li>⚠️ 時間可能沒讀完整：原文提到的日期如果沒有都讀進簡報文字的時間，按「繪製禁航區」後會跳出視窗，說是哪一張卡片、漏了哪一天，這筆先不分享到共享禁航區。請對照原文，把日期改成一天一段（例如「12月22日0800時至1700時、12月24日0800時至1700時」），再按一次「繪製禁航區」，不再跳出視窗就會自動分享。</li>
                 </ul>
@@ -1814,7 +1815,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v3.17.3；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v3.18.0；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -2129,10 +2130,11 @@
 <script>
     // 版本號：三段式 v主版本.次版本.修訂號（只修錯升第三碼、加功能升第二碼、大改版升第一碼），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v3.17.4';
+    const APP_VERSION = 'v3.18.0';
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
+        { version: 'v3.18.0', items: ['新增：只貼一組經緯度（例如「40°57′28″N 100°17′30″E」或「40 57 28 100 17 30」）時，會在地圖上畫一個圓點，不再顯示解析失敗。兩組畫成線、三組以上畫成面，跟以前一樣。單點不算飛行路徑，也不分享到共享禁航區。', '修正：同一個區域寫了好幾個時段（例如浙航警「12月23日1130時至1600時、12月25日1230時至1400時在…諸點連線」），不會再被當成多個禁航區擋下，會照常畫出來，時間寫成兩段。', '修正：一則航警裡真的有兩個區域、各有自己的時段時（例如 12月23日和25日一區、12月24日另一區），按「繪製禁航區」會問要不要拆成兩張卡片，兩張都會帶上「進行軍事活動，禁止駛入」。', '修正：NOTAM 的 Q) 和 E) 寫在同一行時（例如 A6669），不會再讀不到座標、誤報「查無航路點 LOCAL、ATC」。', '修正：NOTAM 的 D) 每段都寫完整日期時間時（例如澳洲的 D9067「2612211831 TO 2612211908」三段），時間會照 D) 分成三段，不會再寫成從第一天連續到最後一天。'] },
         { version: 'v3.17.4', items: ['修正：座標只用空格分隔度分秒、沒寫 N 和 E 時（例如「39 47 00 101 29 00」一行一點），前後就算夾著航警編號或時間（例如「ZLHW-A6576」「(12月22日0228至0250時）」），也讀得到了。經度寫在前面（例如「101 29 00 39 47 00」）也會自動判斷。', '修正：上一行是航警編號（例如「ZLHW-A6576」）時，下一行的第一個點不會再被讀壞而少一個點。'] },
         { version: 'v3.17.3', items: ['歷次更新重點裡不再標出舊的版本號，只顯示新的三段式版本號。'] },
         { version: 'v3.17.2', items: ['版本號改成三段式「主版本.次版本.修訂號」：只修錯升第三碼，加新功能升第二碼，大改版升第一碼。以前的版本號也一起換成新寫法。'] },
@@ -3638,6 +3640,7 @@
             const c = area.center || area.points[0], a = area.points[1], z = area.points[area.points.length - 1];
             return { lines: [c, a, z].map(p => fmt(p.lat, p.lon)), note: `圓心＋弧線兩端（半徑 ${area.radiusNM} 浬）` };
         }
+        if (area.type === 'point') return { lines: [fmt(area.points[0].lat, area.points[0].lon)], note: '單點' };
         return { lines: area.points.map(p => fmt(p.lat, p.lon)), note: `${area.points.length} 個端點` };
     }
 
@@ -3647,12 +3650,13 @@
         const labelsHidden = hiddenLabelCards.has(cardId);
         const timeText = String((area.meta && area.meta.timeRange) || '').trim();
         const timeLine = timeText && !/X/.test(timeText) ? `<div class="zp-time">${escapeHtml(timeText)}</div>` : '';
-        return `<div class="zone-pop" data-card="${cardId}"><b>禁航區 #${escapeHtml(String(area.num))}</b>${timeLine}` +
+        const isPoint = area.type === 'point';
+        return `<div class="zone-pop" data-card="${cardId}"><b>${isPoint ? '單點' : '禁航區'} #${escapeHtml(String(area.num))}</b>${timeLine}` +
             `<button type="button" class="zp-btn zp-copy" aria-expanded="false" onclick="toggleZoneCopyPick(this)"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-copy"/></svg>複製座標</button>` +
             zoneCopyPickHtml(k => `copyZoneCoords('${cardId}', '${k}')`) +
-            `<div class="zp-row"><button type="button" class="zp-btn zp-sub" onclick="hideZoneFromPopup('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-eye-off"/></svg>隱藏禁航區</button>` +
-            `<button type="button" class="zp-btn zp-sub zp-lbl" onclick="toggleZoneLabels('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-ruler"/></svg><span class="zp-lbl-text">${labelsHidden ? '顯示尺寸標籤' : '隱藏尺寸標籤'}</span></button></div>` +
-            `<button type="button" class="zp-btn zp-del" onclick="removeAreaCard('${cardId}', true)"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-trash"/></svg>刪除這個禁航區</button></div>`;
+            `<div class="zp-row"><button type="button" class="zp-btn zp-sub" onclick="hideZoneFromPopup('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-eye-off"/></svg>${isPoint ? '隱藏這個點' : '隱藏禁航區'}</button>` +
+            (isPoint ? '' : `<button type="button" class="zp-btn zp-sub zp-lbl" onclick="toggleZoneLabels('${cardId}')"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-ruler"/></svg><span class="zp-lbl-text">${labelsHidden ? '顯示尺寸標籤' : '隱藏尺寸標籤'}</span></button>`) + `</div>` +
+            `<button type="button" class="zp-btn zp-del" onclick="removeAreaCard('${cardId}', true)"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-trash"/></svg>${isPoint ? '刪除這個點' : '刪除這個禁航區'}</button></div>`;
     }
 
     function zoneCoordListHtml(lines) { return lines.map(l => `<li>${escapeHtml(l)}</li>`).join(''); }
@@ -4109,6 +4113,11 @@
             ? { type: 'line', points, radiusNM: 0, invalidCount: 0, hasSelfIntersection: false }
             : { type: 'polygon', points, radiusNM: 0, invalidCount: 0, hasSelfIntersection: checkSelfIntersection(points) };
         const isPlainNumericLine = l => /^[-+\d.\s,，]+$/.test(l);
+        // 只貼一行純數字座標（例如「40 57 28 100 17 30」「26.344 118.234」）：當成單點，在地圖上畫一個點
+        if (plainLines.length === 1 && isPlainNumericLine(plainLines[0])) {
+            const q = parseLatLonInput(plainLines[0]);
+            if (q) return { type: 'point', points: [{ lat: q.lat, lon: q.lon }], radiusNM: 0, invalidCount: 0, hasSelfIntersection: false };
+        }
         if (plainLines.length >= 2 && plainLines.every(isPlainNumericLine)) {
             const parsed = plainLines.map(l => parseLatLonInput(l));
             if (parsed.every(Boolean)) return plainResult(parsed.map(q => ({ lat: q.lat, lon: q.lon })));
@@ -4133,7 +4142,8 @@
         }
         // 先移除 ICAO NOTAM 的 Q) 行：這行內含壓縮座標格式（例如 3112N12342E011，省略秒、精度較低），
         // 如果不排除，可能會被座標擷取規則誤抓成主要座標，蓋掉 E) 行裡真正精確的座標。
-        const textWithoutQLine = stripCoordListNumbering(text.replace(/^\s*Q\)[^\r\n]*(\r?\n)?/im, ''));
+        // 只去掉 Q) 這一欄本身（到第一個空白為止）：有的 NOTAM 把 A) B) C) E) 接在同一行，整行刪掉會連 E) 的座標一起丟掉
+        const textWithoutQLine = stripCoordListNumbering(text.replace(/^(\s*)Q\)\s*\S*[ \t]*(\r?\n)?/im, '$1'));
         let cleanText = normalizeChineseCoordText(textWithoutQLine);
         // 經緯度之間常見的各種圓點分隔符號（• · ‧ ・ ● ▪），一律當成空白
         cleanText = cleanText.replace(/[•·‧・●▪∙]/g, ' ').replace(/、/g, ' ').replace(/，/g, ' ').replace(/\\/g, ' ').replace(/\//g, ' ');
@@ -4263,6 +4273,13 @@
             };
         }
 
+        // 只有一組經緯度、文字也沒有描述區域（「諸點連線」「範圍」「海域」「BOUNDED」等）時，當成單點畫一個點；
+        // 有區域描述卻只讀到一點，代表其他點沒讀到，照舊當成解析失敗，免得把讀錯的資料畫成一個點
+        if (originalPoints.length === 1 && polygonResult.invalidCount === 0 && !(waypointInfo && waypointInfo.unresolved.length) &&
+            !/[點点][連连][線线]|[範范][圍围]|[區区]域|[海水空][域]|[三四五六七八九十多諸诸]\s*[點点]|BOUNDED|\bAREA\b|BACK\s+TO\s+START/i.test(text)) {
+            return { type: 'point', points: originalPoints, radiusNM: 0, invalidCount: 0, hasSelfIntersection: false };
+        }
+
         let hasSelfIntersection = checkSelfIntersection(originalPoints);
         // 用「西北角／東北角／東南角／西南角」逐角列出的四邊形，常照西北→東北→西南→東南列，
         // 直接依序連線會交叉成蝴蝶結；這種情況改依順時針排序
@@ -4331,7 +4348,7 @@
             'SPECIAL','OPS','FLT','ACT','TEMPORARY','DANGER','ESTABLISHED','CIRCLE','CENTERED',
             'WITH','RADIUS','VERTICAL','LIMITS','AIRCRAFT','START','BACK','ISSUE','DATE','END',
             'INTL','AP','NM','KM','SOUTHEAST','NORTHEAST','SOUTHWEST','NORTHWEST','NORTH',
-            'SOUTH','EAST','WEST','MTRS','METERS','IV','BO','NBO','LIMIT',
+            'SOUTH','EAST','WEST','MTRS','METERS','IV','BO','NBO','LIMIT','LOCAL','ATC','INSTRUCTION','INSTRUCTIONS',
             // 助航設施常見全名（真正要查的是引號內的代號，不是這個全名）
             'HOTAN','DUNHUANG','URUMQI','KASHGAR','LANZHOU','BEIJING','SHANGHAI','GUANGZHOU',
             // NOTAM 欄位／FIR／Q 碼等雜訊
@@ -4495,6 +4512,15 @@
         const cYr = 2000 + +icaoC[1];
         const cMs = Date.UTC(cYr, +icaoC[2] - 1, +icaoC[3], +icaoC[4], +icaoC[5]);
         if (!(cMs > bMs)) return null;
+        // 每段都寫完整日期時間（澳洲等地常見）：D) 2612211831 TO 2612211908  2612221800 TO 2612221930 …
+        if (/^(?:[\s,;]*\d{10}\s*(?:-|TO)\s*\d{10})+[\s,;]*$/.test(d)) {
+            const ms = v => Date.UTC(2000 + +v.slice(0, 2), +v.slice(2, 4) - 1, +v.slice(4, 6), +v.slice(6, 8), +v.slice(8, 10));
+            const full = [...d.matchAll(/(\d{10})\s*(?:-|TO)\s*(\d{10})/g)].map(m => [ms(m[1]), ms(m[2])]).sort((p, q) => p[0] - q[0]);
+            // 每段都要在 B)～C) 之內、結束晚於開始，否則多半是讀錯了，照 B)～C) 整段畫
+            if (full.some(([a, b]) => !(b > a) || a < bMs || b > cMs || isNaN(a) || isNaN(b))) return null;
+            if (full.length === 1 && full[0][0] === bMs && full[0][1] === cMs) return null;
+            return full;
+        }
         const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
         // 切成記號：時段 HHMM-HHMM（或 HHMM/HHMM）、日期區間 DD-DD、日期 DD、月份、DAILY；其他（ON、AND、逗號）略過
         const tokens = [];
@@ -4829,6 +4855,10 @@
         const meta = area.meta;
         const timePrefix = meta.timeRange.startsWith('自') ? '' : '自';
 
+        if (area.type === 'point') {
+            const formatted = formatCoordString(area.points[0].lat, area.points[0].lon);
+            return `${formatted.latStr} ${formatted.lonStr}`;
+        }
         if (area.type === 'circle') {
             const formatted = formatCoordString(area.points[0].lat, area.points[0].lon);
             return `${meta.title}，${meta.location}，${timePrefix}${meta.timeRange}，在以${formatted.latStr} ${formatted.lonStr}為中心，${area.radiusNM}海里為半徑的圓形區域內進行${meta.purpose}，禁止駛入。\n(初判：${meta.purpose} )`;
@@ -5121,7 +5151,8 @@
 
     function flightVisibleAreas() {
         // 只用目前顯示在地圖上的禁航區計算（按「隱藏」的不算），畫出來的路徑才會跟畫面一致
-        return allParsedAreas.filter(a => !areaMapObjects[a.cardId] || areaMapObjects[a.cardId].visible !== false);
+        // 單點不是禁航區，不拿來算飛行路徑
+        return allParsedAreas.filter(a => a.type !== 'point' && (!areaMapObjects[a.cardId] || areaMapObjects[a.cardId].visible !== false));
     }
 
     // 按「飛行路徑」。silent：還原專案或復原時重畫，不跳任何提示，也不問發射區（用存起來的）
@@ -5641,8 +5672,9 @@
         // 所以改成：用這些關鍵詞把文字切段，數「有座標的段落」有幾段
         const shapeSegments = rawText.split(/為半徑|为半径|點連線|点连线|扇形/);
         const shapeMarkerCount = shapeSegments.length > 1 ? shapeSegments.filter(seg => COORD_START_REGEX.test(seg)).length : 0;
-        // 「X月X日HHHH時至」是每個獨立時間區段開頭的固定寫法，出現 2 次以上代表疑似有多個時間區段
-        const timeClauseStartCount = (rawText.match(/\d{1,2}月\d{1,2}日\s*\d{4}\s*(?:[時时])?\s*(?:至|-|~|—)/g) || []).length;
+        // 「X月X日HHHH時至」是每個獨立時間區段開頭的固定寫法，出現 2 次以上代表疑似有多個時間區段；
+        // 但兩個時段中間沒有座標（例如「12月23日1130時至1600時、12月25日1230時至1400時在…」）是同一區的兩個時段，只算一段
+        const timeClauseStartCount = timeClauseGroupStarts(rawText).length;
         return shapeMarkerCount >= 2 || timeClauseStartCount >= 2 || splitByAreaLabels(rawText) !== null;
     }
 
@@ -5664,19 +5696,31 @@
         return parts;
     }
 
-    function splitByTimeClauses(text) {
+    // 每個時間段開頭的位置；跟上一個時間段之間沒有座標的（同一區的另一個時段，例如「…1600時、12月25日1230時至…」）
+    // 不算新的一段，跟前面的併在一起
+    function timeClauseGroupStarts(text) {
         const starts = [...text.matchAll(TIME_CLAUSE_START_REGEX)].map(m => m.index);
+        return starts.filter((start, i) => i === 0 || COORD_START_REGEX.test(text.slice(starts[i - 1], start)));
+    }
+
+    function splitByTimeClauses(text) {
+        const starts = timeClauseGroupStarts(text);
         if (starts.length < 2) return null;
 
         const header = text.slice(0, starts[0]);
         if (parseCoordinates(header).points.length > 0) return null;
 
-        const tailMatch = text.match(/(禁止[^。]*。?)\s*$/);
-        const sharedTail = tailMatch ? tailMatch[1] : '';
+        // 各段共用的結尾：最後一段座標後面的「進行軍事活動，禁止駛入。」，找不到就只用「禁止駛入」
+        const lastSeg = text.slice(starts[starts.length - 1]);
+        const actMatch = lastSeg.match(/((?:進行|进行|執行|执行)[^；;]*)$/);
+        const tailMatch = actMatch && !COORD_START_REGEX.test(actMatch[1]) ? actMatch : text.match(/(禁止[^。]*。?)\s*$/);
+        const sharedTail = tailMatch ? tailMatch[1].trim() : '';
 
         return starts.map((start, i) => {
             let segment = text.slice(start, i + 1 < starts.length ? starts[i + 1] : undefined).trim();
-            if (sharedTail && !/禁止/.test(segment)) segment += sharedTail;
+            // 下一段的「2026年」寫在切點前面，留在這一段尾巴；去掉，免得變成「…水域；2026年」
+            segment = segment.replace(/\s*(?:自\s*)?\d{4}\s*年\s*$/, '');
+            if (sharedTail && !/禁止/.test(segment)) segment = segment.replace(/[\s；;，,。]+$/, '') + '，' + sharedTail;
             return (header + segment).trim();
         });
     }
@@ -5883,6 +5927,13 @@
             return;
         }
 
+        if (result.type === 'point') {
+            const f = formatCoordString(result.points[0].lat, result.points[0].lon);
+            statusEl.className = 'parse-status ok';
+            statusEl.innerHTML = `✅ 成功解析【單點】：<div class="coord-preview">${f.latStr} ${f.lonStr}</div><div style="color:#2c5282; margin-top:4px;">只有一組經緯度，會在地圖上畫成一個點。</div>`;
+            return;
+        }
+
         if (result.points.length < 3) {
             statusEl.className = 'parse-status fail';
             if (result.unresolvedIdents && result.unresolvedIdents.length > 0) {
@@ -6013,7 +6064,14 @@
             let shapeLayer = null;
             let currentLabels = [];
 
-            if (result.type === 'circle') {
+            if (result.type === 'point') {
+                // 單點：畫成跟「📍 點位」一樣的圓點，顏色用這張卡片的顏色
+                const p = result.points[0];
+                const dot = L.divIcon({ className: '', html: `<div class="point-marker-dot" style="background:${areaColor}"></div>`, iconSize: [12, 12], iconAnchor: [6, 6] });
+                shapeLayer = L.marker([p.lat, p.lon], { icon: dot }).addTo(map);
+                featureGroup.addLayer(shapeLayer);
+
+            } else if (result.type === 'circle') {
                 const radiusMeters = result.radiusNM * 1852;
                 shapeLayer = L.circle([result.points[0].lat, result.points[0].lon], {
                     radius: radiusMeters,
@@ -6104,7 +6162,7 @@
             }
 
             // 滑鼠移到禁航區框框上時顯示「禁航區 #N」，移開自動消失（Leaflet tooltip 內建行為）
-            shapeLayer.bindTooltip(`禁航區 #${num}`, {
+            shapeLayer.bindTooltip(`${result.type === 'point' ? '單點' : '禁航區'} #${num}`, {
                 sticky: true,
                 direction: 'top',
                 className: 'area-hover-tooltip'
@@ -6133,7 +6191,12 @@
             return;
         }
 
-        if (!crossPending.length) map.fitBounds(featureGroup.getBounds(), { padding: [50, 50] });
+        if (!crossPending.length) {
+            const b = featureGroup.getBounds();
+            // 只有單點時範圍是一個點，fitBounds 會放到最大；改成移到那一點、至少放大到第 9 級
+            if (b.getNorthEast().equals(b.getSouthWest())) map.setView(b.getCenter(), Math.max(map.getZoom(), 9));
+            else map.fitBounds(b, { padding: [50, 50] });
+        }
 
         setTimeout(() => {
             map.invalidateSize();
@@ -6253,6 +6316,7 @@
             if (area.type === 'circle') titleDesc = `圓形 (半徑 ${area.radiusNM} 浬)`;
             if (area.type === 'sector') titleDesc = `扇形 (半徑 ${area.radiusNM} 浬)`;
             if (area.type === 'line') titleDesc = `線段 (航段管制，${area.points.length} 點)`;
+            if (area.type === 'point') titleDesc = '單點';
 
             const html = `
                 <div class="area-output" id="${blockId}" data-card-id="${area.cardId}">
@@ -6349,14 +6413,17 @@
 
             if (area.type === 'circle') {
                 kmlCoords = generateCircleKMLCoords(area.points[0].lat, area.points[0].lon, area.radiusNM);
-            } else if (area.type === 'line') {
+            } else if (area.type === 'line' || area.type === 'point') {
                 kmlCoords = area.points.map(p => `${p.lon},${p.lat},0`).join('\n');
             } else {
                 kmlCoords = area.points.map(p => `${p.lon},${p.lat},0`).join('\n');
                 kmlCoords += `\n${area.points[0].lon},${area.points[0].lat},0`;
             }
 
-            const geometryXml = area.type === 'line' ? `
+            const geometryXml = area.type === 'point' ? `
+      <Point>
+        <coordinates>${kmlCoords}</coordinates>
+      </Point>` : area.type === 'line' ? `
       <LineString>
         <coordinates>
 ${kmlCoords}
@@ -7486,6 +7553,8 @@ ${coords}
     // processAllData 每畫出一個禁航區就呼叫一次
     function sharedOnZoneDrawn(area) {
         if (!SHARED_ZONES_URL) return;
+        // 單點不是禁航區，不分享
+        if (area.type === 'point') return;
         // 線段交叉的多邊形多半是點的順序錯了，先不分享；按「重新排列」或改好座標、不再交叉後才上傳
         if (area.selfCross) return;
         // 原文提到的日期時間沒讀完整（例如「22日和24日」只讀到 22 日），先不分享；原文改寫好、重新繪製後才上傳
@@ -9165,6 +9234,10 @@ ${coords}
         if (!obj) return { level: null, cells: [] };
         const shape = obj.shape;
         const MAX = GARS_CFG.coverMaxCandidates;
+        if (shape instanceof L.Marker) {   // 單點：就是它所在的那一格（最細的 5' 格）
+            const c = shape.getLatLng(), cell = cellOf(c.lat, c.lng, 5);
+            return { level: 5, cells: [cell] };
+        }
         if (shape instanceof L.Circle) {
             const c = shape.getLatLng(), rNM = shape.getRadius() / 1852, poly = [];
             for (let b = 0; b < 360; b += 5) { const p = destinationPoint(c.lat, c.lng, rNM, b); poly.push([p.lat, p.lon]); }
@@ -9254,7 +9327,9 @@ ${coords}
         garsCoverCodes(cov.cells).map(parseGars).filter(Boolean).forEach(c => L.rectangle([[c.south, c.west], [c.south + c.size, c.west + c.size]],
             { renderer: garsCoverRenderer, pane: 'garsGridPane', interactive: false, color: '#0b7285', weight: 1.2, fillColor: '#3bc9db', fillOpacity: 0.18 }).addTo(garsZoneCellLayer));
         if (!keepView) {
-            map.fitBounds(areaMapObjects[cardId].shape.getBounds(), { padding: [30, 30], maxZoom: 12 });
+            const shp = areaMapObjects[cardId].shape;
+            if (shp.getBounds) map.fitBounds(shp.getBounds(), { padding: [30, 30], maxZoom: 12 });
+            else map.setView(shp.getLatLng(), Math.max(map.getZoom(), 10));
             if (isMobileLayout()) toggleMobileSheet(false);
         }
         garsRenderZoneList();
