@@ -175,6 +175,13 @@
         #revokeModal .revoke-note { font-size: 12px; color: #718096; margin-top: 8px; }
         #revokeModal .modal-footer button:disabled { opacity: 0.45; cursor: not-allowed; }
         #flightModal .modal-panel { max-width: 460px; }
+        #adizWarnModal .modal-panel { max-width: 420px; }
+        #adizWarnModal .adiz-warn-box { padding: 10px 12px; border: 1px solid #f6ad55; border-radius: 8px; background: #fffbeb; color: #7b341e; font-size: 14px; line-height: 1.6; }
+        #adizWarnModal .adiz-warn-note { margin-top: 8px; font-size: 12px; line-height: 1.5; color: #718096; }
+        #adizWarnTitle .zx-ico { color: #c05621; }
+        #adizWarnShowBtn[hidden] { display: none; }
+        .flight-pop .fp-adiz { display: flex; align-items: flex-start; gap: 4px; margin: 6px 0 2px; padding: 4px 8px; border: 1px solid #f6ad55; border-radius: 6px; background: #fffbeb; color: #7b341e; font-weight: 600; }
+        .flight-pop .fp-adiz .zx-ico { margin-right: 0; margin-top: 0.15em; }
         #flightModal .flight-intro { font-size: 13px; line-height: 1.6; }
         #flightModal .flight-modes { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
         #flightModal .flight-mode { border: 1px solid #cbd5e0; border-radius: 8px; }
@@ -192,6 +199,9 @@
         .flight-arrow { background: none; border: none; }
         .flight-arrow svg { display: block; overflow: visible; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.55)); }
         html[data-ui^="zx"] #flightModal .flight-mode { border-color: var(--zx-line-strong); }
+        html[data-ui^="zx"] #adizWarnModal .adiz-warn-box, html[data-ui^="zx"] .flight-pop .fp-adiz { background: var(--zx-warn-bg); border-color: var(--zx-warn-line); color: var(--zx-warn-ink); }
+        html[data-ui^="zx"] #adizWarnModal .adiz-warn-note { color: var(--zx-ink-3); }
+        html[data-ui^="zx"] #adizWarnTitle .zx-ico { color: var(--zx-warn-ink); }
         html[data-ui^="zx"] #flightModal .flight-mode.on { border-color: var(--zx-accent); background: rgba(255, 159, 10, 0.12); }
         html[data-ui^="zx"] #flightModal .flight-select, html[data-ui^="zx"] #flightModal .flight-input { background: var(--zx-input); color: var(--zx-ink); border-color: var(--zx-line-strong); }
         html[data-ui^="zx"] #flightModal .flight-input.bad { border-color: var(--zx-danger); }
@@ -309,8 +319,8 @@
             .btn-help { padding: 6px 12px; font-size: 13px; }
             .guide-section > summary { padding: 12px; }
             /* 更新重點、確認視窗在手機上維持置中的小視窗，不佔滿全螢幕 */
-            #whatsNewModal, #confirmModal, #contactModal, #revokeModal, #flightModal, #rawTextModal { padding: 20px 16px; }
-            #contactModal .modal-panel, #whatsNewModal .modal-panel, #confirmModal .modal-panel, #revokeModal .modal-panel, #flightModal .modal-panel, #rawTextModal .modal-panel { height: auto; max-height: 80dvh; border-radius: 12px; }
+            #whatsNewModal, #confirmModal, #contactModal, #revokeModal, #flightModal, #adizWarnModal, #rawTextModal { padding: 20px 16px; }
+            #contactModal .modal-panel, #whatsNewModal .modal-panel, #confirmModal .modal-panel, #revokeModal .modal-panel, #flightModal .modal-panel, #adizWarnModal .modal-panel, #rawTextModal .modal-panel { height: auto; max-height: 80dvh; border-radius: 12px; }
             /* 手機的提示列放在上方，避免被底部控制面板蓋住 */
             .app-toast { top: calc(12px + env(safe-area-inset-top)); bottom: auto; }
             .app-toast .app-toast-action { min-height: 36px; }
@@ -1721,7 +1731,7 @@
                 <summary>🪄 面板底部的按鈕</summary>
                 <ul>
                     <li>🪄 繪製禁航區：解析所有卡片的原文並畫到地圖上。</li>
-                    <li>🚀 飛行路徑：先跳出視窗選首區（發射點），再沿地球弧度畫出火箭路徑，並告訴你穿過哪些禁航區（見「飛行路徑」）。</li>
+                    <li>🚀 飛行路徑：先跳出視窗選首區（發射點），再沿地球弧度畫出火箭路徑，告訴你穿過哪些禁航區，經過臺灣 ADIZ 時會跳出告警（見「飛行路徑」）。</li>
                     <li>🗑️ 清空：清空所有卡片的原文和地圖上的禁航區、飛行路徑，會先跟你確認；已存的專案不會被刪除，清空後 10 秒內可以按「復原」。很窄的手機上只顯示垃圾桶圖示。</li>
                     <li>⋯ 更多：匯出禁航區 KML、匯出測量與標記 KML、匯入 KML。</li>
                     <li>這排按鈕固定在面板最下面，往下捲也一直看得到。</li>
@@ -1828,6 +1838,7 @@
                     <li>自訂經緯度：自己輸入一組經緯度當首區，十進位、度分秒都可以（例如 40.96 100.29 或 40°57′28″N, 100°17′30″E），格式不對視窗裡會提示。</li>
                     <li>按「畫出路徑」後，路徑從首區出發，沿地球弧度（大圓，地球表面上的最短路線）朝禁航區的方向畫出去，取最貼近禁航區的方向，是一整條不轉折的弧線。地圖是平面的，所以長路徑看起來會微微彎曲。</li>
                     <li>黃色圓點是發射點，實線是飛行方向，末端的箭頭指向火箭飛去的方向；虛線是從發射點往反方向延伸 2,500 公里，火箭如果是從後方陸地上的發射場打出來的，可以看虛線有沒有經過發射場。</li>
+                    <li>路徑（實線）經過臺灣防空識別區（ADIZ）時，會跳出告警，寫大約在發射後幾公里進入、在 ADIZ 內約幾公里；ADIZ 圖層沒開的話，可以按「在地圖上顯示 ADIZ」打開。點路徑的小視窗也會標出來。ADIZ 範圍跟圖層畫的藍線相同。</li>
                     <li>畫好後下方會告訴你路徑穿過哪些禁航區。點一下路徑可以看每個禁航區有沒有穿過、沒穿過的最近相距幾公里。想換首區，按提示列或小視窗的「換首區」，視窗會記得上次選的。</li>
                     <li>只用地圖上顯示中的禁航區計算，按「🙈 隱藏」的不算。只有一個禁航區時，選發射場或自訂經緯度，會從那裡往這個禁航區畫；選它自己當首區，則沿它的長邊方向往兩邊畫（單一圓形看不出方向，不能這樣選）。</li>
                     <li>飛行路徑和選的首區會跟著專案一起儲存，重新打開專案時會自動畫回來。</li>
@@ -2151,6 +2162,24 @@
     </div>
 </div>
 
+<!-- 飛行路徑經過臺灣 ADIZ 的告警 -->
+<div id="adizWarnModal" class="modal-overlay" hidden onclick="if (event.target === this) closeAdizWarn(false)">
+    <div class="modal-panel" role="alertdialog" aria-modal="true" aria-labelledby="adizWarnTitle" aria-describedby="adizWarnMsg">
+        <div class="modal-header">
+            <h3 id="adizWarnTitle"><svg class="zx-ico" aria-hidden="true"><use href="#zxi-alert"/></svg>飛行路徑經過臺灣 ADIZ</h3>
+            <button class="modal-close" onclick="closeAdizWarn(false)" aria-label="關閉">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="adiz-warn-box" id="adizWarnMsg"></div>
+            <div class="adiz-warn-note">ADIZ 範圍跟圖層「顯示防空識別區 (ADIZ)」畫的藍線相同。只看實線（飛行方向），不看往反方向的虛線。</div>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-btn-secondary" id="adizWarnShowBtn" onclick="closeAdizWarn(true)">在地圖上顯示 ADIZ</button>
+            <button class="modal-btn-primary" onclick="closeAdizWarn(false)">知道了</button>
+        </div>
+    </div>
+</div>
+
 <!-- 共享禁航區：撤銷時選原因 -->
 <div id="revokeModal" class="modal-overlay" hidden onclick="if (event.target === this) closeRevokeDialog(false)">
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="revokeTitle">
@@ -2260,7 +2289,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v3.22.0', items: ['新增：按「飛行路徑」會先跳出視窗，讓你選首區（發射點）在哪裡：可以從下拉選單選地圖上的航天發射場或火箭軍發射陣地、選一個禁航區，或自己輸入一組經緯度（十進位、度分秒都可以）。', '改進：選發射場或自訂經緯度當首區時，地圖上全部的禁航區都會檢查有沒有被路徑穿過；只有一個禁航區時，也能看從發射場打過來會不會穿過它。', '改進：小視窗和提示列的「換發射區」改名為「換首區」，再打開視窗會記得上次選的首區。']},
+        { version: 'v3.22.0', items: ['新增：按「飛行路徑」會先跳出視窗，讓你選首區（發射點）在哪裡：可以從下拉選單選地圖上的航天發射場或火箭軍發射陣地、選一個禁航區，或自己輸入一組經緯度（十進位、度分秒都可以）。', '改進：選發射場或自訂經緯度當首區時，地圖上全部的禁航區都會檢查有沒有被路徑穿過；只有一個禁航區時，也能看從發射場打過來會不會穿過它。', '新增：飛行路徑經過臺灣防空識別區（ADIZ）時會跳出告警，寫大約在發射後幾公里進入、在 ADIZ 內約幾公里，可以一鍵打開 ADIZ 圖層；點路徑的小視窗也會標出來。', '改進：小視窗和提示列的「換發射區」改名為「換首區」，再打開視窗會記得上次選的首區。']},
         { version: 'v3.21.0', items: ['新增：每張卡片都能更改點位。讀成功的卡片下方有「更改點位」，以防讀錯或漏點；帶入讀到的點，可以改、刪、加，多邊形、線、圓（圓心和半徑，浬或公里）、單點都可以。改過的點一樣檢查有沒有哪一點特別遠、有沒有超出 Q) 的範圍，卡片會標「這些點有手動修改」。原本已經分享的，更改點位後會再分享改好的一筆，視窗裡會提醒原本那筆可以撤銷。', '新增：「座標可能沒讀完整」和「超出 NOTAM Q) 的範圍」的提醒也有「手動補點」。打開後讀到的點都帶好，原文裡讀不懂的那段會照原文順序放在原本的位置（黃底），改成正確的寫法（例如補上漏掉的 E）就能畫。', '改善：這幾版新加的提醒、按鈕和視窗都改用網站統一的線條圖示和配色，深色外觀也跟著變深。', '改善：點地圖上的禁航區，小視窗一打開就列出座標（預設度分秒）。按「複製座標」選格式時，上面的座標會換成那種寫法，看過再按「複製」；按「取消」就改回原本的格式。'] },
         { version: 'v3.20.0', items: ['預覽版不再寫入共享地圖：只有正式網址（roysph1013.github.io、x-zone.roysph1013.workers.dev）畫成功才會分享、讀不到才會送錯誤回報。預覽版仍看得到大家分享的禁航區，畫面上會標「預覽版：不會分享到共享地圖」。', '新增：手動補點。原文讀不到足夠的點時，卡片下方會出現「手動補點」，一行填一個點（原文的寫法都可以，邊填邊顯示讀成什麼），按「畫出來」就照常畫圖和分享，原文不會被改掉。原文裡讀不懂的片段會列在上面，點一下就加成一行再改寫。手填的點一樣會檢查有沒有哪一點特別遠，存專案時也會一起記住。', '新增：用 NOTAM 的 Q) 範圍檢查座標。Q) 最後一段寫了整個管制範圍的中心和半徑（例如 3753N09422E032 是半徑 32 浬），讀到的點離中心比半徑遠很多時，會先擋下提醒是哪一點，多半是度數打錯或讀錯。'] },
         { version: 'v3.19.0', items: ['新增：座標對帳。原文裡看起來像座標的每一組，都會核對有沒有讀進去；有沒讀到的（例如一則航警寫了 4 點、只讀到 3 點），卡片下方會標出是哪一段，按「繪製禁航區」也會跳出視窗提醒，這筆先不分享到共享禁航區。那幾段如果本來就不是禁航區的點（例如參考位置），按卡片下方的「照常分享」。', '新增：解析失敗時，如果原文裡有看起來像座標、卻讀不懂的片段，會直接列出來，比較好找哪裡寫法不一樣。', '改進：只有寫成航路格式的代號（例如「W271: GOVSA - BOTKI」「VOR \'HTN\'」），或文字在講航路、對照表也查得到的代號，才會當成航路點。其他英文說明字（例如「ALL ACFT FLW LOCAL ATC INSTRUCTION」「GPS JAMMING TEST」）不會再被當成查不到的航路點，整筆擋下。', '新增：航路點對照表多了臺北飛航情報區 75 個、香港飛航情報區 69 個航路點（來源 OpenNav）。不同地區有同名的代號時（例如 BAKER），會照原文 A)／Q) 寫的飛航情報區，或同一段其他代號所在的地區來判斷；判斷不出來就列成「同名代號」，不會亂猜。'] },
@@ -5369,6 +5398,7 @@
         const samples = [];
         for (let k = 0; k <= totalKm; k += 1) samples.push(gcAlong(L, d, k));
         const samp = unwrapLatLngs(samples);
+        const adiz = flightAdizCrossing(samp, 1);
 
         const results = others.map((area, i) => {
             const behind = alongKm(otherCenters[i]) < 0;
@@ -5377,7 +5407,19 @@
         });
         // 依沿路徑的先後順序排（穿過的在前面）
         results.sort((a, b) => (b.crossed - a.crossed) || (alongKm(getAreaCenterPoint(a.area)) - alongKm(getAreaCenterPoint(b.area))));
-        return { start: L0, line, backLine, backKm: FLIGHT_BACK_KM, results, totalKm };
+        return { start: L0, line, backLine, backKm: FLIGHT_BACK_KM, results, totalKm, adiz };
+    }
+
+    // 路徑有沒有經過臺灣防空識別區（ADIZ，跟地圖上 ADIZ 圖層同一組轉角點）。
+    // samples：沿路徑每 stepKm 公里一個點（經度已接成連續）。回傳 null（沒經過），或 { entryKm 第一次進入是第幾公里, insideKm 在 ADIZ 內約幾公里 }
+    function flightAdizCrossing(samples, stepKm) {
+        if (typeof adizCoords === 'undefined' || !samples.length) return null;
+        const ring = adizCoords.map(([lat, lon]) => ({ lat, lon: lonNear(lon, samples[0].lon) }));
+        let entryKm = null, inside = 0;
+        samples.forEach((pt, i) => {
+            if (pointInRing(pt, ring)) { if (entryKm === null) entryKm = i * stepKm; inside++; }
+        });
+        return entryKm === null ? null : { entryKm, insideKm: inside * stepKm };
     }
 
     // 單一禁航區：沿它自己的長軸方向畫大圓，往兩邊各延伸
@@ -5388,7 +5430,8 @@
         const L = gcVec(c.lat, c.lon);
         const pts = [];
         for (let k = -FLIGHT_SINGLE_HALF_KM; k <= FLIGHT_SINGLE_HALF_KM; k += 10) pts.push(gcAlong(L, d, k));
-        return { line: unwrapLatLngs(pts) };
+        const line = unwrapLatLngs(pts);
+        return { line, adiz: flightAdizCrossing(line, 10) };
     }
 
     function flightVisibleAreas() {
@@ -5548,8 +5591,11 @@
         }
         flightLaunchNum = String(area.num);
         flightLaunchPoint = null;
-        drawFlightPathLayer(res.line, null, null);
-        if (!quiet) showToast('只有一個禁航區：沿它的長邊方向往兩邊畫出路徑。改選發射場或自訂經緯度當首區，可以看從那裡發射會不會穿過它。', '換首區', changeFlightLaunch, 7000);
+        drawFlightPathLayer(res.line, null, res);
+        if (!quiet) {
+            showToast('只有一個禁航區：沿它的長邊方向往兩邊畫出路徑。改選發射場或自訂經緯度當首區，可以看從那裡發射會不會穿過它。', '換首區', changeFlightLaunch, 7000);
+            if (res.adiz) showAdizWarn(`沿 ${flightZoneLabel(area)} 長邊方向畫的路徑經過臺灣防空識別區（ADIZ），在 ADIZ 內約 ${Math.round(res.adiz.insideKm).toLocaleString()} 公里。`);
+        }
         scheduleWorkspaceSave();
         return '';
     }
@@ -5578,14 +5624,42 @@
                 ? `${from}，路徑穿過 ${hit.length} 個禁航區：${hit.map(r => '#' + r.area.num).join('、')}。`
                 : `${from}，路徑沒有穿過${launch.isPoint ? '' : '其他'}禁航區。點路徑看各區相距多遠。`,
                 '換首區', changeFlightLaunch, 8000);
+            if (res.adiz) showAdizWarn(flightAdizText(launch, res.adiz));
         }
         scheduleWorkspaceSave();
         return '';
     }
 
+    // 告警和小視窗用的說明：「從 X 發射的路徑，約在發射後 320 公里進入臺灣防空識別區（ADIZ），在 ADIZ 內約 540 公里。」
+    function flightAdizText(launch, adiz) {
+        const km = v => Math.round(v).toLocaleString();
+        const where = adiz.entryKm === 0 ? '首區就在臺灣防空識別區（ADIZ）內，' : `約在發射後 ${km(adiz.entryKm)} 公里進入臺灣防空識別區（ADIZ），`;
+        return `從 ${flightLaunchLabel(launch)} 發射的路徑，${where}在 ADIZ 內約 ${km(adiz.insideKm)} 公里。`;
+    }
+
+    function showAdizWarn(text) {
+        document.getElementById('adizWarnMsg').textContent = text;
+        document.getElementById('adizWarnShowBtn').hidden = !!document.getElementById('toggleADIZ').checked;
+        document.getElementById('adizWarnModal').hidden = false;
+    }
+
+    // showLayer：按「在地圖上顯示 ADIZ」時，順便打開 ADIZ 圖層
+    function closeAdizWarn(showLayer) {
+        const modal = document.getElementById('adizWarnModal');
+        if (modal.hidden) return;
+        modal.hidden = true;
+        if (showLayer) {
+            const box = document.getElementById('toggleADIZ');
+            box.checked = true;
+            toggleADIZVisibility();
+        }
+    }
+
     function flightPopupHtml(launch, res) {
         const del = '<button class="btn-label-del" onclick="deleteFlightPath()">🗑️ 刪除飛行路徑</button>';
+        const alertIco = '<svg class="zx-ico" aria-hidden="true"><use href="#zxi-alert"/></svg>';
         if (!launch) return `<div class="flight-pop"><b>🚀 飛行路徑</b><div>沿禁航區長邊方向畫的大圓。</div>` +
+            (res && res.adiz ? `<div class="fp-adiz">${alertIco}<span>經過臺灣 ADIZ，在 ADIZ 內約 ${Math.round(res.adiz.insideKm).toLocaleString()} 公里</span></div>` : '') +
             `<div class="zp-row"><button class="zp-btn zp-sub" onclick="changeFlightLaunch()">換首區</button></div>${del}</div>`;
         const rows = res.results.map(r => {
             const name = escapeHtml(flightZoneLabel(r.area));
@@ -5596,6 +5670,7 @@
         return `<div class="flight-pop"><b>🚀 從 ${escapeHtml(flightLaunchLabel(launch))} 發射</b>` +
                `<div class="fp-sub">實線：沿地球弧度（大圓）往飛行方向畫 ${Math.round(res.totalKm).toLocaleString()} 公里，箭頭是飛行方向。` +
                `虛線：從發射點往反方向延伸 ${Math.round(res.backKm).toLocaleString()} 公里，可以看是不是從陸上的發射場發射。</div>` +
+               (res.adiz ? `<div class="fp-adiz">${alertIco}<span>經過臺灣 ADIZ：${res.adiz.entryKm === 0 ? '首區就在 ADIZ 內' : `發射後約 ${Math.round(res.adiz.entryKm).toLocaleString()} 公里進入`}，在 ADIZ 內約 ${Math.round(res.adiz.insideKm).toLocaleString()} 公里</span></div>` : '') +
                `<ul>${rows}</ul>` +
                `<div class="zp-row"><button class="zp-btn zp-sub" onclick="changeFlightLaunch()">換首區</button>` +
                `<button class="zp-btn zp-sub fp-del" onclick="deleteFlightPath()">刪除路徑</button></div></div>`;
@@ -7837,6 +7912,7 @@ ${coords}
             if (!document.getElementById('revokeModal').hidden) closeRevokeDialog(false);
             if (!document.getElementById('rawTextModal').hidden) closeRawText();
             if (!document.getElementById('flightModal').hidden) closeFlightLaunchPicker(false);
+            if (!document.getElementById('adizWarnModal').hidden) closeAdizWarn(false);
         }
     });
 

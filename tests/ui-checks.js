@@ -195,6 +195,13 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     P.run('closeFlightLaunchPicker(true)');
     check('選發射場畫出路徑、視窗關掉', modal().hidden && drawn() && P.run('flightLaunchPoint && flightLaunchPoint.kind') === 'site' && /海南文昌航天發射場 發射/.test(popup()), popup().slice(0, 200));
     check('選發射場時兩個禁航區都會檢查', (popup().match(/穿過/g) || []).length >= 2, popup().slice(0, 400));
+    const adizModal = () => d.getElementById('adizWarnModal');
+    check('路徑經過臺灣 ADIZ 會跳出告警', !adizModal().hidden && /海南文昌航天發射場 發射的路徑，約在發射後 [\d,]+ 公里進入臺灣防空識別區/.test(d.getElementById('adizWarnMsg').textContent), d.getElementById('adizWarnMsg').textContent);
+    check('小視窗也標出經過 ADIZ', /經過臺灣 ADIZ：發射後約/.test(popup()) && /#zxi-alert/.test(popup()));
+    check('ADIZ 圖層沒開時有「在地圖上顯示 ADIZ」', !d.getElementById('adizWarnShowBtn').hidden && !d.getElementById('toggleADIZ').checked);
+    P.run('closeAdizWarn(true)');
+    check('按「在地圖上顯示 ADIZ」會打開 ADIZ 圖層', adizModal().hidden && d.getElementById('toggleADIZ').checked && P.run('map.hasLayer(adizLayer)'));
+    check('ADIZ 告警用線條圖示、沒有 emoji', !/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(adizModal().querySelector('.modal-body').innerHTML + d.getElementById('adizWarnTitle').innerHTML) && /#zxi-alert/.test(d.getElementById('adizWarnTitle').innerHTML));
     P.run('changeFlightLaunch()');
     check('再打開會記得上次選的發射場', mode() === 'site' && sel.selectedOptions[0].textContent === '海南文昌航天發射場');
     pick('custom');
@@ -205,9 +212,10 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     P.run('closeFlightLaunchPicker(true)');
     const lp = P.run('JSON.stringify(flightLaunchPoint)');
     check('自訂經緯度（度分秒）畫出路徑', modal().hidden && drawn() && /"kind":"custom"/.test(lp) && /"lat":22\.5,/.test(lp) && /自訂首區 22\.5000°N 118\.0000°E 發射/.test(popup()), lp);
+    P.run('closeAdizWarn(false)');
     const ws = P.run('JSON.stringify(collectWorkspace())');
     P.run(`loadWorkspace(${ws})`);
-    check('存專案再打開，自訂首區的路徑會畫回來', drawn() && /自訂首區 22\.5000°N/.test(popup()), P.run('JSON.stringify(flightLaunchPoint)'));
+    check('存專案再打開，自訂首區的路徑會畫回來、不重跳告警', drawn() && /自訂首區 22\.5000°N/.test(popup()) && adizModal().hidden, P.run('JSON.stringify(flightLaunchPoint)'));
     P.run('changeFlightLaunch()');
     check('再打開會帶回上次輸入的經緯度', mode() === 'custom' && d.getElementById('flightCustomInput').value === '22 30 00 118 00 00');
     pick('zone');
@@ -230,6 +238,18 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     pick('zone');
     P.run('closeFlightLaunchPicker(true)');
     check('選唯一的禁航區沿長邊往兩邊畫', modal().hidden && drawn() && /長邊方向/.test(popup()));
+    // 遠離臺灣的路徑不告警：黃海的禁航區、從最近的發射場（煙臺）出發
+    P.run('closeAdizWarn(false)');
+    P.draw([`魯航警9996/26，黃海，12月23日1130時至1600時在35-30N 123-30E、35-00N 124-00E、34-30N 123-30E諸點連線範圍內水域，禁止駛入。`], { now: Date.UTC(2026, 11, 20) });
+    P.run('deleteFlightPath(); flightLaunchNum = null; flightLaunchPoint = null;');
+    P.run('generateFlightPath()');
+    P.run('closeFlightLaunchPicker(true)');
+    check('沒經過 ADIZ 的路徑不告警', drawn() && adizModal().hidden && !/ADIZ/.test(popup()), popup().slice(0, 200));
+    P.run('changeFlightLaunch()'); pick('custom');
+    d.getElementById('flightCustomInput').value = '25 119.5';
+    P.run('closeFlightLaunchPicker(true)');
+    check('首區就在 ADIZ 內也會告警', !adizModal().hidden && /首區就在臺灣防空識別區（ADIZ）內/.test(d.getElementById('adizWarnMsg').textContent), d.getElementById('adizWarnMsg').textContent);
+    P.run('closeAdizWarn(false)');
     check('沒有程式錯誤（飛行路徑）', P.state.errors.length === 0 && P.state.alerts.length === 0, [P.state.errors, P.state.alerts]);
   }
   let bad = 0;
