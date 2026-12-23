@@ -171,6 +171,67 @@ const posts = (P, id) => P.state.fetches.filter(f => f.method === 'POST' && f.ur
     check('按複製就複製預覽的格式', P.run('window.__copied') === list().join('\n') && list()[0] === notamFirst && P.run('zoneCoordFmt') === 'notam', [P.run('window.__copied'), list()]);
     check('沒有程式錯誤（座標預覽）', P.state.errors.length === 0, P.state.errors);
   }
+  // 7. 飛行路徑：按下去先跳出選首區的視窗（發射場或發射陣地、禁航區、自訂經緯度）
+  {
+    const P = loadPage(HTML);
+    await wait(400);
+    const d = P.w.document;
+    const ZONE2 = `浙航警9997/26，東海，12月23日1130時至1600時在24-00N 125-00E、23-30N 125-30E、23-00N 125-00E諸點連線範圍內水域，禁止駛入。`;
+    P.draw([ZONE, ZONE2], { now: Date.UTC(2026, 11, 20) });
+    const modal = () => d.getElementById('flightModal');
+    const mode = () => (d.querySelector('#flightModal input[name="flightMode"]:checked') || {}).value;
+    const pick = m => { const r = d.querySelector(`#flightModal input[name="flightMode"][value="${m}"]`); r.checked = true; P.run('flightModeSync(true)'); };
+    const drawn = () => P.run('!!(flightPathLayer && map.hasLayer(flightPathLayer))');
+    const popup = () => P.run('flightPathLayer.getPopup().getContent()');
+    P.run('generateFlightPath()');
+    check('按飛行路徑先跳出選首區的視窗、還沒畫', !modal().hidden && !drawn());
+    check('兩個以上禁航區時預選推測的禁航區', mode() === 'zone' && /推測/.test(d.getElementById('flightZoneSelect').selectedOptions[0].textContent), d.getElementById('flightZoneSelect').innerHTML);
+    const groups = [...d.querySelectorAll('#flightSiteSelect optgroup')].map(g => g.label + ':' + g.querySelectorAll('option').length);
+    check('發射場下拉選單分航天發射場和火箭軍發射陣地、不含靶標區', JSON.stringify(groups) === '["航天發射場:6","火箭軍發射陣地:6"]' && !/靶標/.test(d.getElementById('flightSiteSelect').textContent), groups);
+    check('只打開選中那一種的選單', d.querySelector('.flight-mode[data-mode="zone"] .flight-mode-body').hidden === false && d.querySelector('.flight-mode[data-mode="site"] .flight-mode-body').hidden === true);
+    pick('site');
+    const sel = d.getElementById('flightSiteSelect');
+    sel.value = [...sel.options].find(o => o.textContent === '海南文昌航天發射場').value;
+    P.run('closeFlightLaunchPicker(true)');
+    check('選發射場畫出路徑、視窗關掉', modal().hidden && drawn() && P.run('flightLaunchPoint && flightLaunchPoint.kind') === 'site' && /海南文昌航天發射場 發射/.test(popup()), popup().slice(0, 200));
+    check('選發射場時兩個禁航區都會檢查', (popup().match(/穿過/g) || []).length >= 2, popup().slice(0, 400));
+    P.run('changeFlightLaunch()');
+    check('再打開會記得上次選的發射場', mode() === 'site' && sel.selectedOptions[0].textContent === '海南文昌航天發射場');
+    pick('custom');
+    d.getElementById('flightCustomInput').value = '甲點';
+    P.run('closeFlightLaunchPicker(true)');
+    check('自訂經緯度打錯會在視窗裡提示、不關視窗', !modal().hidden && !d.getElementById('flightErr').hidden && d.getElementById('flightCustomInput').classList.contains('bad') && P.run('flightLaunchPoint.kind') === 'site');
+    d.getElementById('flightCustomInput').value = '22 30 00 118 00 00';
+    P.run('closeFlightLaunchPicker(true)');
+    const lp = P.run('JSON.stringify(flightLaunchPoint)');
+    check('自訂經緯度（度分秒）畫出路徑', modal().hidden && drawn() && /"kind":"custom"/.test(lp) && /"lat":22\.5,/.test(lp) && /自訂首區 22\.5000°N 118\.0000°E 發射/.test(popup()), lp);
+    const ws = P.run('JSON.stringify(collectWorkspace())');
+    P.run(`loadWorkspace(${ws})`);
+    check('存專案再打開，自訂首區的路徑會畫回來', drawn() && /自訂首區 22\.5000°N/.test(popup()), P.run('JSON.stringify(flightLaunchPoint)'));
+    P.run('changeFlightLaunch()');
+    check('再打開會帶回上次輸入的經緯度', mode() === 'custom' && d.getElementById('flightCustomInput').value === '22 30 00 118 00 00');
+    pick('zone');
+    d.getElementById('flightZoneSelect').value = '1';
+    P.run('closeFlightLaunchPicker(true)');
+    check('選禁航區當首區', modal().hidden && P.run('flightLaunchPoint') === null && P.run('flightLaunchNum') === '2' && /從 #2/.test(popup()), popup().slice(0, 120));
+    P.run('generateFlightPath()');
+    P.run('closeFlightLaunchPicker(false)');
+    check('按取消不改原本的路徑', modal().hidden && drawn() && P.run('flightLaunchNum') === '2');
+    const EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+    check('選首區視窗用線條圖示、沒有 emoji', !EMO.test(d.querySelector('#flightModal .modal-body').innerHTML) && /#zxi-rocket/.test(d.getElementById('flightTitle').innerHTML));
+    // 只有一個禁航區：預選最近的發射場；選它自己沿長邊畫
+    P.draw([ZONE], { now: Date.UTC(2026, 11, 20) });
+    P.run('deleteFlightPath(); flightLaunchNum = null; flightLaunchPoint = null;');
+    P.run('generateFlightPath()');
+    check('只有一個禁航區時預選最近的發射場', !modal().hidden && mode() === 'site', mode());
+    P.run('closeFlightLaunchPicker(true)');
+    check('從發射場往唯一的禁航區畫', drawn() && /穿過/.test(popup()), popup().slice(0, 300));
+    P.run('changeFlightLaunch()');
+    pick('zone');
+    P.run('closeFlightLaunchPicker(true)');
+    check('選唯一的禁航區沿長邊往兩邊畫', modal().hidden && drawn() && /長邊方向/.test(popup()));
+    check('沒有程式錯誤（飛行路徑）', P.state.errors.length === 0 && P.state.alerts.length === 0, [P.state.errors, P.state.alerts]);
+  }
   let bad = 0;
   for (const r of results) { console.log((r.ok ? '✓ ' : '✗ ') + r.name); if (!r.ok) { bad++; if (r.detail !== undefined) console.log('   ', JSON.stringify(r.detail).slice(0, 400)); } }
   console.log(bad ? `\n${bad} 項不對` : `\n介面流程 ${results.length} 項都對 ✓`);
