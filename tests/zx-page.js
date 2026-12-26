@@ -59,6 +59,7 @@ function loadPage(htmlPath, opts = {}) {
       if (a.type === 'circle' || a.type === 'sector') o.radiusNM = a.radiusNM;
       if (a.meta && a.meta.timeRange) o.time = a.meta.timeRange;
       if (a.timeMissing && a.timeMissing.length) o.timeMissing = a.timeMissing.slice();
+      if (a.timeConflict && a.timeConflict.length) o.timeConflict = a.timeConflict.slice();
       if (a.coordMissing && a.coordMissing.length) o.coordMissing = a.coordMissing.slice();
       if (a.qRangeOut && a.qRangeOut.length) o.qRangeOut = a.qRangeOut.map(q => [r5(q.lat), r5(q.lon)]);
       return o;

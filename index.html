@@ -1751,6 +1751,7 @@
                 <ul>
                     <li>同一個區域有好幾個時段（例如「12月23日1130時至1600時、12月25日1230時至1400時在…諸點連線」）不算多個禁航區，會照常畫出來，時間寫成兩段。</li>
                     <li>按「繪製禁航區」時，如果偵測到多個時間段或多個區域（包括「1.…四點連線；2.…四點連線」這種條列式、圓形和多邊形寫在同一句（例如「…為半徑的圓形水域內和由…三點連線圍成的區域內」），以及英文、日本航警用「AREA1:」「AREA2:」或「（１）」「（２）」分開列出的多區），會詢問是否自動拆成多張卡片，並列出每張的時間和形狀；每張卡片都會帶上開頭的航警編號、時間和禁止事項。</li>
+                    <li>拆分時先找每塊區域的結尾字（區域、水域、海域、空域、海區、空區、範圍、海面、地區、地帶，繁簡都可以）；都沒寫的話，改看每組座標前後的「為中心、半徑」「三點連線」來切，點數要對得上才切，對不上就照樣擋下來。</li>
                     <li>按「確定」就自動拆開並繪製，每張用原文裡屬於它的時段（例如發射區是整則的時段、殘骸落區只標它自己那段），請逐張確認結果；按「取消」則不拆，之後可按警告裡的「自動拆分」。</li>
                     <li>無法自動拆的，請按「➕ 新增禁航區」，把每個區域分別貼到不同卡片。</li>
                 </ul>
@@ -1790,6 +1791,7 @@
                     <li>NOTAM 的 B)／C) 時間會自動換算成臺灣時間（+8 小時）。原文有 D) 項寫實際管制時段時，會照 D) 分段寫，例如「D)1300-1518 ON 17, 0220-0438 ON 18」寫成「12月17日2100時至2318時、12月18日1020時至1238時」，每天同一段（例如「D)1000/1300」「DAILY 0100-0300」）寫成「12月26日至12月31日，每日1800時至2100時」。每段寫完整日期時間的（例如「D) 2612211831 TO 2612211908 2612221800 TO 2612221930」）也會一段一段寫。D) 寫星期幾或日出日落這類看不懂的寫法時，照 B)～C) 整段寫，請自己對照原文。</li>
                     <li>中文航警寫了好幾天、日期不連續時（例如「12月22日和24日每天0800時至1700時」「12月22日、24日」），會一天一段寫成「12月22日0800時至1700時、12月24日0800時至1700時」；連續的幾天（例如「12月22日至24日每天…」）寫成「12月22日至12月24日，每日0800時至1700時」。</li>
                     <li>原文只寫日期、沒寫幾點（例如「2026年12月23日至2027年1月5日」）時，當成整天管制，寫成「12月23日0000時至1月5日2400時」。原文裡的「2026年」「2027年」是年份，不會被當成時刻。</li>
+                    <li>時間可能套錯：一張卡片的座標前面如果寫了兩個不同的時段（例如整則的「自12月26日0830時至27日1000時」加上殘骸區自己的「12月27日0830時至1000時」），時間只會讀第一個，按「繪製禁航區」後會跳出視窗提醒，這筆先不分享到共享禁航區。請把不屬於這一塊的時段刪掉，再按一次「繪製禁航區」。同一區寫好幾個時段、中間只隔頓號（例如「12月23日1130時至1600時、12月25日1230時至1400時在…」）是正常寫法，不會提醒。</li>
                     <li>⚠️ 時間可能沒讀完整：原文提到的日期如果沒有都讀進簡報文字的時間，按「繪製禁航區」後會跳出視窗，說是哪一張卡片、漏了哪一天，這筆先不分享到共享禁航區。請對照原文，把日期改成一天一段（例如「12月22日0800時至1700時、12月24日0800時至1700時」），再按一次「繪製禁航區」，不再跳出視窗就會自動分享。</li>
                 </ul>
             </details>
@@ -1819,7 +1821,7 @@
                     <li><b>撤銷：</b>航警發布後又臨時取消時，按那筆右上角紅色的「撤銷」，會跳出視窗請你選原因：「官方已公佈撤銷禁航區」「此禁航區資訊有誤」或「其他」（選「其他」要自己寫原因），選好後按「撤銷」，它就不會再畫在所有使用者的共享地圖上；清單裡會留在最後面、變淡，標「已撤銷」並寫出撤銷原因。按錯了可以按提示列的「復原」，或之後按那筆的「恢復」。撤銷會影響所有人，請確認真的取消了再按。地圖上的小視窗也有「撤銷」。</li>
                     <li><b>地圖上：</b>滑鼠移到共享的框上會顯示「共享：標題」；點一下會跳出跟你自己的禁航區一樣的小視窗：標題下面寫著管制時間，一樣先列出座標，按「複製座標」選格式（度-分、度分秒、十進位、NOTAM）看過再按「複製」，下面一排可以按「隱藏」把它隱藏（跳出的提示可以按「取消隱藏」），或按「原文」「加到專案」「撤銷」。取消勾選「在地圖上顯示」就把共享的框全部收起來；關掉面板後，框仍會留在地圖上。勾選「顯示邊長／半徑」會像你自己的禁航區一樣標出每邊幾浬、圓形和扇形的半徑；勾選「顯示時間」會在禁航區正下方用狀態顏色標出管制時間，例如「12/13 0800–12/15 1800」，每日管制的寫成「12/16–12/18 每日0800–1600」，分段管制的一段一行（例如「12/17 2100–2318」「12/18 1020–1238」，超過 3 段只列前 2 段和共幾段）。「顯示時間」預設打開、「顯示邊長／半徑」預設關閉，可以自己勾選，你的選擇會記住。這些標籤可以拖曳移位（重新整理網頁後回到原位），但不能刪除。</li>
                     <li><b>過期：</b>看「今天」時，今天已經結束的不會顯示。資料保留到結束後 30 天，期間選過去的日期還查得到，之後自動刪除。</li>
-                    <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆；端點一樣只是連線順序不同的，清單和地圖也只顯示一筆（留下線段沒有交叉的那筆）。偵測到「線段交叉」的禁航區不會分享，按「重新排列」或改好座標、不再交叉後才會上傳；出現「⚠️ 時間可能沒讀完整」的也先不分享，把原文的日期改好、重新繪製後才會上傳；出現「⚠️ 座標可能沒讀完整」或「⚠️ 超出 NOTAM Q) 的範圍」的一樣先不分享，改好原文或按「照常分享」後才會上傳。沒有網路時會先記著，連上網路再自動上傳。只有正式網址會分享和送出錯誤回報；預覽版網址看得到大家分享的禁航區，但自己畫的不會分享，畫面上會標「預覽版：不會分享到共享地圖」。</li>
+                    <li><b>自動分享：</b>你按「繪製禁航區」成功畫出、而且起訖時間都有抓到（時間裡沒有 X）的禁航區，會自動上傳分享給所有使用者，內容包括形狀、時間、標題、海域、用途和貼上的原文。同一個禁航區（形狀和時間都一樣）不管多少人畫，只會存一筆；端點一樣只是連線順序不同的，清單和地圖也只顯示一筆（留下線段沒有交叉的那筆）。偵測到「線段交叉」的禁航區不會分享，按「重新排列」或改好座標、不再交叉後才會上傳；出現「⚠️ 時間可能沒讀完整」或「時間可能套錯」的也先不分享，把原文的日期改好、重新繪製後才會上傳；出現「⚠️ 座標可能沒讀完整」或「⚠️ 超出 NOTAM Q) 的範圍」的一樣先不分享，改好原文或按「照常分享」後才會上傳。沒有網路時會先記著，連上網路再自動上傳。只有正式網址會分享和送出錯誤回報；預覽版網址看得到大家分享的禁航區，但自己畫的不會分享，畫面上會標「預覽版：不會分享到共享地圖」。</li>
                     <li><b>更新：</b>面板打開或共享的框顯示在地圖上時，每 5 分鐘自動更新一次，也可以按面板右上角的 ↻ 立刻更新。沒有網路時會顯示上次下載的資料。</li>
                 </ul>
             </details>
@@ -1940,7 +1942,7 @@
                 <summary>ℹ️ 版本與其他</summary>
                 <ul>
                     <li>「說明」按鈕在標題列第二排（手機要展開面板才看得到），按一下打開這份使用說明。</li>
-                    <li>ZONE X 標誌旁的版本號（例如 v3.23.3；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
+                    <li>ZONE X 標誌旁的版本號（例如 v3.24.0；手機要展開面板才看得到）是目前版本，點一下可以看歷次所有的更新重點；有更新時，打開網站會在歡迎卡上列出這次的更新重點。</li>
                     <li>如果版本號沒變，可能是瀏覽器快取：電腦按 Ctrl+F5，手機重新整理一次。</li>
                     <li>圖資與航路點資料僅供參考，不是官方航行資料。使用 Esri 衛星圖時，圖資來源為 Esri、Maxar、Earthstar Geographics。</li>
                 </ul>
@@ -2339,7 +2341,7 @@
 <script>
     // 版本號：三段式 v主版本.次版本.修訂號（只修錯升第三碼、加功能升第二碼、大改版升第一碼），顯示在網頁分頁標題與側邊欄標題後面，
     // 讓使用者能確認拿到的是最新版
-    const APP_VERSION = 'v3.23.3';
+    const APP_VERSION = 'v3.24.0';
     // 只有正式網址會寫入「共享禁航區」和「錯誤回報」兩個試算表；預覽版（raw.githack 等）只讀共享地圖，不上傳、不回報、不撤銷。
     // Cloudflare 上的 Worker 叫 zone-x，網址是 zone-x.roysph1013.workers.dev（v3.20.0 誤寫成 x-zone，那個網址並不存在）
     const OFFICIAL_HOSTS = ['roysph1013.github.io', 'zone-x.roysph1013.workers.dev'];
@@ -2347,7 +2349,7 @@
 
     // 更新紀錄：每次改版在最前面加一筆，用淺顯的口語條列重點；使用者打開新版時會跳出比上次看到的版本更新的項目
     const CHANGELOG = [
-        { version: 'v3.23.3', items: ['修正：圓形和多邊形寫在同一句的航警（例如鲁航警1133「…為半徑的圓形水域內和由…三點連線圍成的區域內」），以前只會擋下說「疑似多個禁航區」，卻不給「自動拆分」，只能自己拆。現在按「繪製禁航區」會問要不要拆開，拆完每張都用自己的時段：發射區是整則的時段，殘骸落區只標它自己那段（例如 12月27日0830時至1000時），不會再被記成早一天開始。', '多區警告和「自動拆分」按鈕改用網站的線條圖示和提醒配色，淺色、深色外觀都一致。'] },
+        { version: 'v3.24.0', items: ['修正：圓形和多邊形寫在同一句的航警（例如鲁航警1133「…為半徑的圓形水域內和由…三點連線圍成的區域內」），以前只擋下說「疑似多個禁航區」，卻不給「自動拆分」，只能自己拆。現在按「繪製禁航區」會問要不要拆開，拆完每張用原文裡屬於它的時段：發射區是整則的時段，殘骸落區只標它自己那段（例如 12月27日0830時至1000時）。', '改善：拆分時認得更多區域的寫法，區域、水域、海域、空域、海區、空區、範圍、海面、地區、地帶都算（繁簡都可以）。', '新增：這些字都沒寫時，改看每組座標前後的「為中心、半徑」「三點連線」來切；點數對不上就不切，照樣擋下來請你看。', '新增：一張卡片的座標前面如果寫了兩個不同的時段（例如整則的「自12月26日…」加上殘骸區的「12月27日0830時至1000時」），會跳出「時間可能套錯」提醒，這筆先不分享；把不屬於這一塊的時段刪掉，再按一次「繪製禁航區」就好。', '多區警告和「自動拆分」按鈕改用網站的線條圖示和提醒配色，淺色、深色外觀都一致。'] },
         { version: 'v3.23.2', items: ['修正：中文航警只寫日期、沒寫幾點時（例如琼航警「2026年12月23日至2027年1月5日」），不會再把「2026年」「2027年」讀成 2026時、2027時，變成晚上 8 點 26 分才開始。現在當成整天管制，寫成「12月23日0000時至1月5日2400時」。'] },
         { version: 'v3.23.1', items: ['禁航區卡片上的「顯示」「刪除」「⋯」改小，跟「說明」「外觀」一樣大，字也改成粗體，跟網站其他按鈕一致。', '「⋯」選單裡的字級按鈕、選首區視窗的選項和飛行路徑的 ADIZ 提醒，字也統一成粗體。'] },
         { version: 'v3.23.0', items: ['新增：選首區的視窗多了「只留首區，隱藏其他發射場、發射陣地和靶標區」，預設勾選：首區是發射場或發射陣地時地圖上只留那一個，畫面比較乾淨；不想隱藏就取消勾選。刪除路徑或清空，隱藏的就會自動出現。', '新增：自己標記的點位（測量與繪圖工具標的點，或只貼一組經緯度畫出的單點）也可以選來當首區。']},
@@ -6357,7 +6359,7 @@
         // 代表文字裡疑似描述了不只一個形狀
         // 但同一組座標前後各提到一次（例如「在以下四點連線設置管制區：(1)…(4)… 諸點連線範圍」）不算兩個，
         // 所以改成：用這些關鍵詞把文字切段，數「有座標的段落」有幾段
-        const shapeSegments = rawText.split(/為半徑|为半径|點連線|点连线|扇形/);
+        const shapeSegments = rawText.split(/半[径徑]|[点點][连連][线線]|扇形/);
         const shapeMarkerCount = shapeSegments.length > 1 ? shapeSegments.filter(seg => COORD_START_REGEX.test(seg)).length : 0;
         // 「X月X日HHHH時至」是每個獨立時間區段開頭的固定寫法，出現 2 次以上代表疑似有多個時間區段；
         // 但兩個時段中間沒有座標（例如「12月23日1130時至1600時、12月25日1230時至1400時在…」）是同一區的兩個時段，只算一段
@@ -6376,7 +6378,9 @@
 
     function splitMultiAreaText(text) {
         const timeParts = splitByTimeClauses(text) || [text];
-        const parts = timeParts.flatMap(part => splitByShapeDescriptions(part) || [part])
+        // 找結尾字切不開、但看得出有多區時，改用座標分組再試一次（點數對得上才切）
+        const multi = detectMultipleAreasHint(text);
+        const parts = timeParts.flatMap(part => splitByShapeDescriptions(part) || (multi && splitByCoordGroups(part)) || [part])
             .flatMap(part => splitByAreaLabels(part) || [part]);
         if (parts.length < 2) return null;
         if (parts.some(part => parseCoordinates(part).points.length === 0)) return null;
@@ -6415,8 +6419,11 @@
     // 同一時段內列出多個區域（例如「區域一為…圓形區域，區域二為…三點連線圍成的區域。殘骸落區為…四點連線圍成的區域」）：
     // 以每個形狀描述的結尾當切點，每段補上開頭（編號、海域、時間）與最後一個形狀之後的共同結尾（性質、禁止駛入）
     // 最後一種：條列式「1.…四点连线；2.…四点连线。」，「点连线」後面直接接句號、分號或換行
-    // 圓形寫成「…為半徑的圓形水域內和由…三點連線圍成的區域」（鲁航警1133）：半徑那段到「水域」就算結束，中間遇到下一組座標也停，不會一路吃到下一個形狀的「區域」
-    const SHAPE_END_REGEX = /半[径徑](?:(?!\d{1,3}\s*[-°度]\s*\d)[^。；，])*?(?:[区區]域|[范範][围圍]|水域(?![范範区區]))|[圆圓]形[区區]域|扇形[区區]域|[点點][连連][线線][^。；，]*?(?:[区區]域|[范範][围圍])|[点點][连連][线線](?=\s*(?:[。；;]|$))/gm;
+    // 圓形寫成「…為半徑的圓形水域內和由…三點連線圍成的區域」（鲁航警1133）：半徑那段到「水域」這類結尾字就算結束，中間遇到下一組座標也停，不會一路吃到下一個形狀的「區域」
+    // 一塊區域描述的結尾字：區域、水域、海域、空域、海區、空區、範圍、海面、地區、地帶（繁簡都算），
+    // 後面緊接「範圍」「區域」的（例如「水域範圍」）讀到範圍才算結束
+    const AREA_WORD_SRC = '(?:[区區]域|[水海空]域|[海空][区區]|[范範][围圍]|海面|地[区區]|地[带帶])(?![范範][围圍]|[区區]域)';
+    const SHAPE_END_REGEX = new RegExp(`半[径徑](?:(?!\\d{1,3}\\s*[-°度]\\s*\\d)[^。；，])*?${AREA_WORD_SRC}|[圆圓]形${AREA_WORD_SRC}|扇形${AREA_WORD_SRC}|[点點][连連][线線][^。；，]*?${AREA_WORD_SRC}|[点點][连連][线線](?=\\s*(?:[。；;]|$))`, 'gm');
     const COORD_START_REGEX = /[北南][緯纬]\s*\d|\d{1,3}\s*[-°度]\s*\d{1,2}(?:\.\d+)?\s*['′’分]?[\s\d.'′’″"”秒]*[NSns北南]|\d{4,7}\s*[NS]\s*\d/;
     const SHAPE_PART_LEADING_REGEX = /^[\s，。、；,;]*(?:[内內](?=[\s，。、；和及与與並并]))?[\s，。、；,;]*(?:以及|和|及|与|與|並|并|另)?[\s，、]*/;
 
@@ -6471,6 +6478,65 @@
         };
         if (!bodies.every(body => isWholeShape(body))) return null;
         return parts;
+    }
+
+    // 備援切法：不看結尾字，改看每組座標前後的形狀字。
+    // 一組座標＝中間只隔著頓號、逗號、「和」或條列編號的連續座標；
+    // 一組只有 1 點、後面寫「為中心／為圓心／半徑」就是圓；後面寫「N點連線」就要剛好 N 點（或 N+1 點、回到起點）；
+    // 寫「諸點連線」或 3 點以上當多邊形。有一組說不清楚、點數對不上，就不切（照樣擋下來請使用者看）。
+    // 只在同一個時段裡切，時段仍由 splitByTimeClauses 依原文分好，所以不會把別區的時段套過來。
+    const CN_NUM = { 一: 1, 二: 2, 两: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+    const GROUP_LAT_REGEX = /(?<![\d.])\d{1,2}\s*[-°度]\s*\d{1,2}(?:\.\d+)?\s*['′’分]?\s*(?:\d{1,2}(?:\.\d+)?\s*["″”秒])?\s*[NS北南]|(?<![A-Za-z\d])[NS]\s*\d{4,6}(?:\.\d+)?(?=\s*[EW]\s*\d)|(?<!\d)\d{4,6}(?:\.\d+)?\s*[NS](?=\s*\d{5,7})/g;
+    const GROUP_LON_AFTER_REGEX = /^[\s,，、\/]*(?:\d{1,3}\s*[-°度]\s*\d{1,2}(?:\.\d+)?\s*['′’分]?\s*(?:\d{1,2}(?:\.\d+)?\s*["″”秒])?\s*[EW东東]?|[EW]\s*\d{5,7}(?:\.\d+)?|\d{5,7}(?:\.\d+)?\s*[EW])/;
+    const GROUP_JOIN_REGEX = /^[\s,，、；;\/和及与與-]*(?:[（(]?\d{1,2}[)）.、]\s*)?[\s,，、和及与與]*$/;
+
+    function coordGroups(t) {
+        const gs = [];
+        for (const m of t.matchAll(GROUP_LAT_REGEX)) {
+            const lm = t.slice(m.index + m[0].length).match(GROUP_LON_AFTER_REGEX);
+            const k = { s: m.index, e: m.index + m[0].length + (lm ? lm[0].length : 0) };
+            const g = gs[gs.length - 1];
+            if (g && GROUP_JOIN_REGEX.test(t.slice(g.e, k.s))) { g.e = k.e; g.n++; }
+            else gs.push({ s: k.s, e: k.e, n: 1 });
+        }
+        return gs;
+    }
+
+    function coordGroupShapeOk(t, g, nextStart) {
+        const after = t.slice(g.e, Math.min(nextStart, g.e + 40));
+        if (g.n === 1) return /[为為][中圆圓]心|半[径徑]|CENTER|RADIUS/i.test(after);
+        const m = after.match(/([一二两兩三四五六七八九十\d]{1,2})\s*[点點]\s*[连連][线線]/);
+        if (m) { const want = CN_NUM[m[1]] || +m[1]; return g.n === want || g.n === want + 1; }
+        return g.n >= 3;
+    }
+
+    function splitByCoordGroups(text) {
+        const t = text;
+        const gs = coordGroups(t);
+        if (gs.length < 2) return null;
+        if (!gs.every((g, i) => coordGroupShapeOk(t, g, i + 1 < gs.length ? gs[i + 1].s : t.length))) return null;
+        // 切點：從下一組座標往前退到最近的句讀、連接詞，或「區域二」「殘骸」這種新段落的開頭
+        const cutBefore = (g, floor) => {
+            let best = -1;
+            for (const m of t.slice(floor, g.s).matchAll(/[。；;\n，]|和|以及|及|与|與|并|並|安全管控[区區]域|[区區]域[一二三四五六七八九十\d]|[残殘]骸/g)) best = m.index;
+            return best === -1 ? floor : floor + best;
+        };
+        const ends = gs.slice(1).map((g, i) => cutBefore(g, gs[i].e));
+        const lastAfter = t.slice(gs[gs.length - 1].e);
+        const lm = lastAfter.match(new RegExp(`^[^。；;\\n]{0,40}?${AREA_WORD_SRC}`)) || lastAfter.match(/^[^。；;\n]{0,20}?[点點]\s*[连連][线線]/);
+        ends.push(gs[gs.length - 1].e + (lm ? lm[0].length : 0));
+        const before = t.slice(0, gs[0].s);
+        let headerEnd = Math.max(before.lastIndexOf('。'), before.lastIndexOf('；'));
+        if (headerEnd === -1) headerEnd = before.lastIndexOf('，');
+        const header = t.slice(0, headerEnd + 1);
+        const tail = t.slice(ends[ends.length - 1]);
+        const tailHasNei = /^[内內]/.test(tail);
+        return ends.map((end, i) => {
+            const start = i === 0 ? headerEnd + 1 : ends[i - 1];
+            let body = t.slice(start, end).replace(SHAPE_PART_LEADING_REGEX, '').replace(/^(?:[。；;，]|安全管控)*/, '').replace(/[\s，、；;,]+$/, '');
+            if (tailHasNei) body = body.replace(/[内內]$/, '');
+            return (header + body + tail).trim();
+        });
     }
 
     function describeSplitPart(text) {
@@ -6949,9 +7015,11 @@
             const meta = extractMetadata(text);
             let timeMissing = [];
             try { timeMissing = timeTextMissingDays(text, meta.timeRange); } catch (e) {}
+            let timeConflict = [];
+            try { timeConflict = timeTextConflicts(text); } catch (e) {}
             const coordMissing = result.coordMissingOk ? [] : (result.coordMissing || []).slice();
             const qRangeOut = result.coordMissingOk ? [] : (result.qRangeOut || []).slice();
-            const areaData = { cardId, num, text, type: result.type, points: result.points, center: result.center, radiusNM: result.radiusNM, meta, selfCross: result.type === 'polygon' && !!result.hasSelfIntersection, timeMissing, coordMissing, qRangeOut };
+            const areaData = { cardId, num, text, type: result.type, points: result.points, center: result.center, radiusNM: result.radiusNM, meta, selfCross: result.type === 'polygon' && !!result.hasSelfIntersection, timeMissing, timeConflict, coordMissing, qRangeOut };
             allParsedAreas.push(areaData);
             try { sharedOnZoneDrawn(areaData); } catch (e) {}
 
@@ -7105,20 +7173,22 @@
     // 原文提到的日期沒有都讀進時間（例如「22日和24日」只讀到 22 日）：按「繪製禁航區」後跳出視窗，說是哪一張、漏了哪天
     // 原文裡有座標沒讀到時一併列出（例如少讀一點），標題改成「座標可能沒讀完整」或「可能沒讀完整」
     function showTimeWarnModal() {
-        const timeList = allParsedAreas.filter(a => a.timeMissing && a.timeMissing.length);
+        const timeList = allParsedAreas.filter(a => (a.timeMissing && a.timeMissing.length) || (a.timeConflict && a.timeConflict.length));
         const coordList = allParsedAreas.filter(a => (a.coordMissing && a.coordMissing.length) || (a.qRangeOut && a.qRangeOut.length));
         if (!timeList.length && !coordList.length) return;
         const items = [
             ...coordList.filter(a => a.coordMissing && a.coordMissing.length).map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：原文還有 ${a.coordMissing.length} 組座標沒讀到：${a.coordMissing.map(f => `「${escapeHtml(f)}」`).join('、')}，地圖上畫的只有讀到的 ${a.points.length} 點。</li>`),
             ...coordList.filter(a => a.qRangeOut && a.qRangeOut.length).map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：有 ${a.qRangeOut.length} 個點離 NOTAM Q) 寫的範圍中心太遠（Q) 半徑 ${a.qRangeOut[0].r} 浬），可能打錯或讀錯。</li>`),
-            ...timeList.map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：原文還提到 ${a.timeMissing.map(escapeHtml).join('、')}，但時間只讀到「${escapeHtml(a.meta.timeRange)}」。</li>`)
+            ...timeList.filter(a => a.timeMissing && a.timeMissing.length).map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：原文還提到 ${a.timeMissing.map(escapeHtml).join('、')}，但時間只讀到「${escapeHtml(a.meta.timeRange)}」。</li>`),
+            ...timeList.filter(a => a.timeConflict && a.timeConflict.length).map(a => `<li><b>禁航區 #${escapeHtml(a.num)}</b>：座標前面寫了兩個不同的時段，時間用的是「${escapeHtml(a.meta.timeRange)}」，原文還有「${a.timeConflict.map(escapeHtml).join('」「')}」，可能套錯。</li>`)
         ].join('');
         const n = new Set([...timeList, ...coordList]).size;
-        document.getElementById('timeWarnTitle').innerHTML = '<svg class="zx-ico" aria-hidden="true"><use href="#zxi-alert"/></svg>' + (timeList.length && coordList.length ? '可能沒讀完整' : coordList.length ? '座標可能沒讀完整' : '時間可能沒讀完整');
+        document.getElementById('timeWarnTitle').innerHTML = '<svg class="zx-ico" aria-hidden="true"><use href="#zxi-alert"/></svg>' + (timeList.length && coordList.length ? '可能沒讀完整' : coordList.length ? '座標可能沒讀完整' : timeList.every(a => !(a.timeMissing && a.timeMissing.length)) ? '時間可能套錯' : '時間可能沒讀完整');
         document.getElementById('timeWarnBody').innerHTML = `<ul class="time-warn-list">${items}</ul>
             <p>${n > 1 ? '這幾筆' : '這筆'}先不分享到共享禁航區，複製簡報文字前也請對照原文。</p>
             ${coordList.length ? '<p>座標沒讀到或超出範圍：請對照原文檢查，改好再按一次「繪製禁航區」。確定沒錯（例如那幾段只是參考位置），在卡片下方按「照常分享」。</p>' : ''}
-            ${timeList.length ? '<p>時間沒讀完整：把原文的日期改成一天一段，例如「12月22日0800時至1700時、12月24日0800時至1700時」，再按一次「繪製禁航區」。</p>' : ''}
+            ${timeList.some(a => a.timeMissing && a.timeMissing.length) ? '<p>時間沒讀完整：把原文的日期改成一天一段，例如「12月22日0800時至1700時、12月24日0800時至1700時」，再按一次「繪製禁航區」。</p>' : ''}
+            ${timeList.some(a => a.timeConflict && a.timeConflict.length) ? '<p>兩個時段：對照原文，把不屬於這一塊的時段刪掉（通常是整則航警開頭的總時段），再按一次「繪製禁航區」。</p>' : ''}
             <p>不再跳出這個視窗，就會自動分享。</p>`;
         openModal('timeWarnModal');
     }
@@ -8459,6 +8529,27 @@ ${coords}
         return missing;
     }
 
+    // 防呆：同一塊座標前面寫了兩個不同的時段（例如「自12月26日0830時至27日1000時，…在12月27日0830時至1000時，火箭殘骸落於…」），
+    // 時間只會讀第一個，很可能套錯（鲁航警1133 殘骸區就被記成早一天）。回傳沒被採用的那幾個時段；
+    // 同一區寫好幾個時段、中間只隔頓號或「和」的（例如「12月23日1130時至1600時、12月25日1230時至1400時在…」）是正常寫法，不算。NOTAM 不檢查。
+    function timeTextConflicts(rawText) {
+        const text = fixLetterOAsZero(String(rawText || ''))
+            .replace(/([\u4e00-\u9fa5])[ \t]*\r?\n[ \t]*(?=[\u4e00-\u9fa5\d])/g, '$1')
+            .replace(/(\d)[ \t]*\r?\n[ \t]*(?=[\u4e00-\u9fa5])/g, '$1');
+        if (/B\)\s*\d{10}/.test(text) && /C\)\s*\d{10}/.test(text)) return [];
+        const cut = text.search(COORD_START_REGEX);
+        const head = cut > 0 ? text.slice(0, cut) : text;
+        const clauses = [...head.matchAll(/(?:自\s*)?\d{1,2}月\d{1,2}日\s*\d{4}\s*[時时]?\s*(?:至|-|~|—)\s*(?:\d{1,2}月)?(?:\d{1,2}日)?\s*\d{4}\s*[時时]?/g)];
+        const out = [];
+        for (let i = 1; i < clauses.length; i++) {
+            const gap = head.slice(clauses[i - 1].index + clauses[i - 1][0].length, clauses[i].index);
+            if (/^[\s、，,和及与與;；]*(?:\d{4}\s*年)?\s*$/.test(gap)) continue;
+            const c = clauses[i][0].replace(/^自\s*/, '').replace(/\s+/g, '');
+            if (!out.includes(c)) out.push(c);
+        }
+        return out;
+    }
+
     function sharedGeom(area) {
         const r5 = v => Math.round(v * 1e5) / 1e5;
         if (area.type === 'circle') return { c: [r5(area.points[0].lat), r5(area.points[0].lon)], r: +area.radiusNM };
@@ -8481,6 +8572,8 @@ ${coords}
         if (area.selfCross) return;
         // 原文提到的日期時間沒讀完整（例如「22日和24日」只讀到 22 日），先不分享；原文改寫好、重新繪製後才上傳
         if (area.timeMissing && area.timeMissing.length) return;
+        // 同一塊座標前面寫了兩個不同的時段，先不分享；把不屬於這一塊的時段刪掉、重新繪製後才上傳
+        if (area.timeConflict && area.timeConflict.length) return;
         // 原文裡有座標沒讀到（例如少讀一點），先不分享；改好原文或按「不是禁航區的點」後才上傳
         if (area.coordMissing && area.coordMissing.length) return;
         // 線、圓超出 NOTAM Q) 的範圍，先不分享
