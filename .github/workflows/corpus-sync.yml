@@ -1,0 +1,43 @@
+# 每天臺北時間 08:30 自動執行：把「共享禁航區」新的真實原文補進 tests/corpus.json。
+# 只補沒撤銷、上傳滿 2 天、而且重新畫出來跟共享表完全一致的（細節見 tests/sync-shared.js）。
+# 有補進才會 commit；只改 tests/corpus.json，不動網站本身。
+# 執行結果（補了哪些、哪些對不上）在 Actions 分頁這個工作的摘要裡。也可以在 Actions 分頁按「Run workflow」手動執行。
+name: 語料庫自動補進
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: corpus-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 安裝測試工具
+        working-directory: tests
+        run: npm ci --no-audit --no-fund
+      - name: 從共享禁航區補進新原文
+        id: sync
+        working-directory: tests
+        run: node sync-shared.js
+      - name: 跑語料庫，確認全部通過
+        if: steps.sync.outputs.added != '0'
+        working-directory: tests
+        run: node run-corpus.js
+      - name: 有補進就 commit
+        if: steps.sync.outputs.added != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/corpus.json
+          git diff --cached --quiet && exit 0
+          git commit -m "語料庫自動補進 ${{ steps.sync.outputs.added }} 則共享禁航區原文"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

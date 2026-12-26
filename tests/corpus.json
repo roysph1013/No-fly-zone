@@ -5188,5 +5188,243 @@
     }
    ]
   }
+ },
+ {
+  "id": "shared-adc82fb3",
+  "source": "共享禁航區 adc82fb31091d355f85b1cac",
+  "note": "12/26 補進：P6508 AREA2（日本 NOTAM，方位在後的緊湊寫法）；座標、半徑、時間和表上一致",
+  "now": "2026-12-24T08:00+08:00",
+  "text": "P6508/26 NOTAMN\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2652N13212E064\nA)RJJJ B)2612270043 C)2612270117\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 27 2026.\n\nAREA2:\n2656N13133E - 2728N13205E - 2629N13317E - 2557N13245E - 2656N13133E\n\nALTITUDE:\nSFC - UNL\n\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\nF)SFC G)UNL",
+  "expect": {
+   "areas": [
+    {
+     "type": "polygon",
+     "points": [
+      [
+       26.93333,
+       131.55
+      ],
+      [
+       27.46667,
+       132.08333
+      ],
+      [
+       26.48333,
+       133.28333
+      ],
+      [
+       25.95,
+       132.75
+      ]
+     ],
+     "time": "12月27日0843時至12月27日0917時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "shared-1a054f72",
+  "source": "共享禁航區 1a054f720414b6fbb8351f8a",
+  "note": "12/26 補進：B6779 跨年 1 月、D) 每日時段跨午夜；座標、半徑、時間和表上一致",
+  "now": "2026-12-24T08:00+08:00",
+  "text": "B6779/26 NOTAMN\nQ) RPHI/QWMLW/IV/BO /W /000/999/0907N11917E023\nA) RPHI B) 2701161400 C) 2701201800\nD) 1400-1800\nE) SPECIAL OPS (AEROSPACE FLT ACT) WILL BE CONDUCTED BY CHINA. \nEST FALL AREA OF UNBURNED DEBRIS WI:\n091600N 1185700E - \n092800N 1191300E - \n085700N 1193600E - \n084500N 1192000E - \n091600N 1185700E\n(30NM SOUTHEAST OF RPVP).\nF) SFC G) UNL",
+  "expect": {
+   "areas": [
+    {
+     "type": "polygon",
+     "points": [
+      [
+       9.26667,
+       118.95
+      ],
+      [
+       9.46667,
+       119.21667
+      ],
+      [
+       8.95,
+       119.6
+      ],
+      [
+       8.75,
+       119.33333
+      ]
+     ],
+     "time": "1月16日至1月20日，每日2200時至0200時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "shared-c12f8803",
+  "source": "共享禁航區 c12f88037bc32e0b20582957",
+  "note": "12/26 補進：P6508 AREA1；座標、半徑、時間和表上一致",
+  "now": "2026-12-24T08:00+08:00",
+  "text": "P6508/26 NOTAMN\nQ)RJJJ/QXXXX/IV/NBO/E/000/999/2652N13212E064\nA)RJJJ B)2612270043 C)2612270117\nE)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE\nAIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 27 2026.\n\nAREA1:\n2716N13107E - 2748N13139E - 2649N13252E - 2616N13219E - 2716N13107E\n\nALTITUDE:\nSFC - UNL\n\nRMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.\nF)SFC G)UNL",
+  "expect": {
+   "areas": [
+    {
+     "type": "polygon",
+     "points": [
+      [
+       27.26667,
+       131.11667
+      ],
+      [
+       27.8,
+       131.65
+      ],
+      [
+       26.81667,
+       132.86667
+      ],
+      [
+       26.26667,
+       132.31667
+      ]
+     ],
+     "time": "12月27日0843時至12月27日0917時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "shared-306b37ef",
+  "source": "共享禁航區 306b37ef35121580d4223af9",
+  "note": "12/26 補進：浙1169 第 5 點回到起點；座標、半徑、時間和表上一致",
+  "now": "2026-12-24T08:00+08:00",
+  "text": "浙航警1169/26，东海，12月26日1940时至2017时在30-34.68N 125-59.82E，30-04.08N 126-51.3E，29-37.32N 126-30.18E，30-07.74N 125-38.82E和30-34.68N 125-59.82E诸点连线范围内水域，有火箭残骸掉落，禁止驶入。",
+  "expect": {
+   "areas": [
+    {
+     "type": "polygon",
+     "points": [
+      [
+       30.578,
+       125.997
+      ],
+      [
+       30.068,
+       126.855
+      ],
+      [
+       29.622,
+       126.503
+      ],
+      [
+       30.129,
+       125.647
+      ]
+     ],
+     "time": "12月26日1940時至2017時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "shared-a65192b7",
+  "source": "共享禁航區 a65192b767595d3d0ff09fdb",
+  "note": "12/26 補進：鲁1133 殘骸區（「由…四点连线围成」）；座標、半徑、時間和表上一致",
+  "now": "2026-12-24T08:00+08:00",
+  "text": "鲁航警1133/26，黄海，12月27日0830时至1000时，火箭残骸落于由36-06.28N 121-30.52E、36-16.28N 121-46.27E、35-55.00N 122-06.73E、35-45.00N 121-51.02E四点连线围成的区域内。其他船舶禁止驶入。",
+  "expect": {
+   "areas": [
+    {
+     "type": "polygon",
+     "points": [
+      [
+       36.10467,
+       121.50867
+      ],
+      [
+       36.27133,
+       121.77117
+      ],
+      [
+       35.91667,
+       122.11217
+      ],
+      [
+       35.75,
+       121.85033
+      ]
+     ],
+     "time": "12月27日0830時至1000時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "shared-49504023",
+  "source": "共享禁航區 495040235304582cfb9a1df8",
+  "note": "12/26 補進：鲁1133 圓形（2 千米半徑）；座標、半徑、時間和表上一致",
+  "now": "2026-12-24T08:00+08:00",
+  "text": "鲁航警1133/26，黄海，自12月26日0830时至27日1000时，东方航天港轮在以36-37.86N 121-11.88E为中心，2千米为半径的圆形水域内",
+  "expect": {
+   "areas": [
+    {
+     "type": "circle",
+     "points": [
+      [
+       36.631,
+       121.198
+      ]
+     ],
+     "radiusNM": 1.08,
+     "time": "12月26日0830時至12月27日1000時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "shared-72982a3d",
+  "source": "共享禁航區 72982a3d1087eba27aeb987f",
+  "note": "12/26 補進：鲁1133 三角形（「在和由…三点连线」）；座標、半徑、時間和表上一致",
+  "now": "2026-12-24T08:00+08:00",
+  "text": "鲁航警1133/26，黄海，自12月26日0830时至27日1000时，东方航天港轮在和由36-37.86N 121-11.88E、36-36.70N 121-14.93E、36-35.48N 121-13.50E三点连线围成的区域内进行火箭发射。",
+  "expect": {
+   "areas": [
+    {
+     "type": "polygon",
+     "points": [
+      [
+       36.631,
+       121.198
+      ],
+      [
+       36.61167,
+       121.24883
+      ],
+      [
+       36.59133,
+       121.225
+      ]
+     ],
+     "time": "12月26日0830時至12月27日1000時"
+    }
+   ]
+  }
+ },
+ {
+  "id": "shared-f6dc4ed1",
+  "source": "共享禁航區 f6dc4ed17c8c7e1e40184d49",
+  "note": "12/26 補進：A6723 圓形，Issue Date 行黏在一起；座標、半徑、時間和表上一致",
+  "now": "2026-12-24T08:00+08:00",
+  "text": "Issue Date UTC: 12/25/2026 1647Start Date UTC: 12/26/2026 1200End Date UTC: 12/26/2026 1230\nA6723/26 NOTAMN\nQ)ZWUQ/QRTCA/IV/BO/W/000/999/4137N08608E044\nA)ZWUQ B)2612261200 C)2612261230 \nE) THE AREA WITHIN A CIRCLE CENTERED AT N413637E0860822 WITH \nRADIUS OF 80KM CLSD。\nF) GND G) UNL",
+  "expect": {
+   "areas": [
+    {
+     "type": "circle",
+     "points": [
+      [
+       41.61028,
+       86.13944
+      ]
+     ],
+     "radiusNM": 43.2,
+     "time": "12月26日2000時至12月26日2030時"
+    }
+   ]
+  }
  }
 ]

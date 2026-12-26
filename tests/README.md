@@ -24,3 +24,12 @@ node ui-checks.js   # 介面流程：預覽版不分享、正式版照常分享�
 ## 改了解析、有筆結果「應該」要變
 
 跑 `node run-corpus.js --show <id>`，確認新結果是對的，再更新那一筆的 `expect`，並在 commit 說明為什麼改。
+
+## 每天自動補進（GitHub 排程）
+
+`.github/workflows/corpus-sync.yml` 每天臺北時間 08:30 執行 `node sync-shared.js`：從共享禁航區下載最近 30 天的資料，
+把沒撤銷、上傳滿 2 天、語料庫還沒有的原文，用現在的網頁重畫一次；形狀、每個點、半徑、起訖時間都跟共享表一樣，
+而且沒有任何提醒的，才補進 `corpus.json` 並自動 commit。對不上的不補，列在 Actions 分頁那次執行的摘要裡。
+也可以在 Actions 分頁選「語料庫自動補進」按「Run workflow」手動跑。
+
+本機測試可以用檔案代替下載：`ZX_SHARED_JSON=某個檔案.json node sync-shared.js`。
